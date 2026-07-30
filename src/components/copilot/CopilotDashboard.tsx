@@ -1034,10 +1034,10 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
           {/* chat bar */}
           <div style={{ padding: '10px 12px 14px', borderTop: `1px solid ${C.borderSoft}` }}>
             <div style={{
-              display: 'flex', alignItems: 'center', gap: 10,
+              display: 'flex', alignItems: 'center', gap: 8,
               background: 'rgba(0,0,0,0.3)',
               border: `1px solid ${C.teal}44`,
-              borderRadius: 8, padding: '8px 8px 8px 16px',
+              borderRadius: 8, padding: '8px 8px 8px 13px',
             }}>
               <input
                 value={draftText}
@@ -1045,24 +1045,23 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
                 placeholder="描述調參需求…"
                 style={{
                   flex: 1, background: 'transparent', border: 'none', outline: 'none',
-                  color: C.textHi, fontSize: 12.5, fontFamily: FONT, minWidth: 0,
+                  color: C.textHi, fontSize: 12, fontFamily: FONT, minWidth: 0,
                 }}
               />
-              <ScanSearch size={16} color={C.textLow} style={{ flexShrink: 0 }} />
               <button
                 style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  display: 'inline-flex', alignItems: 'center', gap: 5,
                   /* inactive until something is typed — muted, not the go-green */
                   background: draftText.length > 0 ? C.teal : 'rgba(255,255,255,0.06)',
                   color: draftText.length > 0 ? '#0B1210' : C.textLow,
-                  border: draftText.length > 0 ? 'none' : `1px solid ${C.borderSoft}`,
-                  borderRadius: 8, padding: '8px 18px', letterSpacing: '0.08em',
-                  fontSize: 12.5, fontFamily: FONT, fontWeight: 700,
+                  border: 'none',
+                  borderRadius: 7, padding: '7px 11px', letterSpacing: 'normal',
+                  fontSize: 11, fontFamily: FONT, fontWeight: 700,
                   cursor: 'default',
                   transition: `background-color 0.35s ${EASE_EXPO}, color 0.35s ${EASE_EXPO}, border-color 0.35s ${EASE_EXPO}`,
                 }}
               >
-                送出 <SendHorizonal size={13} />
+                送出 <SendHorizonal size={12} />
               </button>
             </div>
           </div>
@@ -1194,6 +1193,33 @@ function wbTaskText(wb: WbState) {
     case 'rejected': return '已否決 · 理由已歸檔';
     case 'rolledback': return '已回滾至原參數';
   }
+}
+
+function CopilotAgentInput({
+  value,
+  onChange,
+  onSubmit,
+  placeholder,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  onSubmit: () => void;
+  placeholder: string;
+}) {
+  const canSubmit = value.trim().length > 0;
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(0,0,0,0.3)', border: `1px solid ${C.teal}44`, borderRadius: 8, padding: '8px 8px 8px 13px' }}>
+      <input
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={(event) => { if (event.key === 'Enter') onSubmit(); }}
+        placeholder={placeholder}
+        style={{ flex: 1, minWidth: 0, background: 'transparent', border: 'none', outline: 'none', color: C.textHi, fontSize: 12, fontFamily: FONT }}
+      />
+      <button type="button" onClick={onSubmit} disabled={!canSubmit} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: canSubmit ? C.teal : 'rgba(255,255,255,0.06)', color: canSubmit ? '#0B1210' : C.textLow, border: 'none', borderRadius: 7, padding: '7px 11px', fontSize: 11, fontWeight: 700, cursor: canSubmit ? 'pointer' : 'default', fontFamily: FONT }}>送出 <SendHorizonal size={12} /></button>
+    </div>
+  );
 }
 
 function InteractiveCopilot({
@@ -1609,41 +1635,7 @@ function InteractiveCopilot({
 
           {/* input */}
           <div style={{ padding: '10px 12px 14px', borderTop: `1px solid ${C.borderSoft}` }}>
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: 10,
-              background: 'rgba(0,0,0,0.3)',
-              border: `1px solid ${C.teal}44`,
-              borderRadius: 8, padding: '8px 8px 8px 16px',
-            }}>
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && onSend()}
-                placeholder="描述調參需求，或點擊預警消息…"
-                style={{
-                  flex: 1, background: 'transparent', border: 'none', outline: 'none',
-                  color: C.textHi, fontSize: 12.5, fontFamily: FONT, minWidth: 0,
-                }}
-              />
-              <ScanSearch size={16} color={C.textLow} style={{ flexShrink: 0, cursor: 'pointer' }} />
-              <button
-                onClick={() => onSend()}
-                disabled={input.trim().length === 0}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  /* inactive until something is typed — muted, not the go-green */
-                  background: input.trim().length > 0 ? C.teal : 'rgba(255,255,255,0.06)',
-                  color: input.trim().length > 0 ? '#0B1210' : C.textLow,
-                  border: input.trim().length > 0 ? 'none' : `1px solid ${C.borderSoft}`,
-                  borderRadius: 8, padding: '8px 18px', letterSpacing: '0.08em',
-                  fontSize: 12.5, fontFamily: FONT, fontWeight: 700,
-                  cursor: input.trim().length > 0 ? 'pointer' : 'default',
-                  transition: `background-color 0.35s ${EASE_EXPO}, color 0.35s ${EASE_EXPO}, border-color 0.35s ${EASE_EXPO}`,
-                }}
-              >
-                送出 <SendHorizonal size={13} />
-              </button>
-            </div>
+            <CopilotAgentInput value={input} onChange={setInput} onSubmit={onSend} placeholder="描述調參需求，或點擊預警消息…" />
           </div>
         </div>
       </div>
@@ -1895,7 +1887,9 @@ function SchedulingWorkbench({ handoff }: { handoff: boolean }) {
         </div>
         <div className="copilot-agent-scroll" data-lenis-prevent style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8, padding: '14px 14px 8px' }}>
           {messages.length === 0 ? <div style={{ padding: '6px 2px' }}><div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 9.5, color: C.teal, letterSpacing: '0.12em' }}><Sparkles size={11} /> SYS READY · 已整合訂單、設備與物料約束</div><div style={{ fontSize: 16, color: C.textHi, fontWeight: 600, marginTop: 12 }}>您好，我是智能排產 AI 助手</div><div style={{ color: C.textMid, fontSize: 12, lineHeight: 1.8, marginTop: 8 }}>我會解釋每個方案的取捨與不可違反的約束；計畫不會自動改寫，最終發布權仍在您手上。</div><div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 13 }}>{['目前有哪些硬約束？', '為什麼推薦方案 A？', '哪些訂單有延誤風險？'].map((question) => <button key={question} onClick={() => reply(question)} style={{ background: 'rgba(0,0,0,0.25)', border: `1px solid ${C.border}`, borderRadius: 6, color: C.textMid, fontSize: 10.5, padding: '6px 10px', cursor: 'pointer', fontFamily: FONT }}><span style={{ color: C.teal, marginRight: 5 }}>»</span>{question}</button>)}</div></div> : messages.map((message, index) => <div key={`${message.role}-${index}`} style={{ alignSelf: message.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%', background: message.role === 'user' ? C.tealDim : C.bgCard, border: `1px solid ${message.role === 'user' ? `${C.teal}44` : C.borderSoft}`, borderLeft: message.role === 'ai' ? `2px solid ${C.teal}55` : undefined, borderRadius: message.role === 'user' ? '9px 9px 3px 9px' : '9px 9px 9px 3px', padding: '8px 11px' }}><div style={{ fontSize: 8.5, letterSpacing: '0.12em', color: message.role === 'user' ? C.textLow : C.teal, marginBottom: 4 }}>{message.role === 'user' ? 'PLANNER · 計畫員' : `COPILOT · LOG ${String(index + 1).padStart(2, '0')}`}</div><div style={{ fontSize: 12, color: C.textHi, lineHeight: 1.6 }}>{message.text}</div></div>)}</div>
-        <div style={{ padding: '10px 12px 14px', borderTop: `1px solid ${C.borderSoft}` }}><div style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'rgba(0,0,0,0.3)', border: `1px solid ${C.teal}44`, borderRadius: 8, padding: '8px 8px 8px 13px' }}><input value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') reply(input); }} placeholder="詢問約束、方案或影響…" style={{ flex: 1, minWidth: 0, background: 'transparent', border: 'none', outline: 'none', color: C.textHi, fontSize: 12, fontFamily: FONT }} /><button onClick={() => reply(input)} disabled={!input.trim()} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, background: input.trim() ? C.teal : 'rgba(255,255,255,0.06)', color: input.trim() ? '#0B1210' : C.textLow, border: 'none', borderRadius: 7, padding: '7px 11px', fontSize: 11, fontWeight: 700, cursor: input.trim() ? 'pointer' : 'default', fontFamily: FONT }}>送出 <SendHorizonal size={12} /></button></div></div>
+        <div style={{ padding: '10px 12px 14px', borderTop: `1px solid ${C.borderSoft}` }}>
+          <CopilotAgentInput value={input} onChange={setInput} onSubmit={() => reply(input)} placeholder="詢問約束、方案或影響…" />
+        </div>
       </div>
 
       {reviewOpen && (
@@ -1963,6 +1957,8 @@ function ProductionAppCenter({ onOpen }: { onOpen: (target: Exclude<Workspace, '
   const [category, setCategory] = useState<ProductionAppCategory>('全部');
   const [selectedId, setSelectedId] = useState<ProductionAppId>('tuning');
   const [requestedIds, setRequestedIds] = useState<Set<ProductionAppId>>(new Set());
+  const [hubInput, setHubInput] = useState('');
+  const [hubMessages, setHubMessages] = useState<{ role: 'user' | 'ai'; text: string }[]>([]);
   const visibleApps = PRODUCTION_APPS.filter((app) => {
     if (category === '全部') return true;
     if (category === '我的常用') return app.status === '已啟用';
@@ -1972,6 +1968,12 @@ function ProductionAppCenter({ onOpen }: { onOpen: (target: Exclude<Workspace, '
   const requestAccess = (id: ProductionAppId) => {
     setSelectedId(id);
     setRequestedIds((current) => new Set(current).add(id));
+  };
+  const askHub = () => {
+    const question = hubInput.trim();
+    if (!question) return;
+    setHubMessages((current) => [...current, { role: 'user', text: question }, { role: 'ai', text: `已記錄「${question}」。我會依您的角色、資料權限與現場責任，整理可用應用與下一步。` }]);
+    setHubInput('');
   };
 
   return (
@@ -2040,8 +2042,11 @@ function ProductionAppCenter({ onOpen }: { onOpen: (target: Exclude<Workspace, '
             <button type="button" onClick={() => onOpen('tuning')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', textAlign: 'left', background: 'rgba(0,0,0,0.2)', border: `1px solid ${C.border}`, borderRadius: 8, padding: '9px 10px', color: C.textMid, cursor: 'pointer', fontFamily: FONT, fontSize: 10.5 }}><span><Activity size={12} color={C.teal} style={{ verticalAlign: -2, marginRight: 6 }} />開啟智能量產調參</span><ChevronRight size={13} color={C.textLow} /></button>
             <button type="button" onClick={() => onOpen('scheduling')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', textAlign: 'left', background: 'rgba(0,0,0,0.2)', border: `1px solid ${C.border}`, borderRadius: 8, padding: '9px 10px', color: C.textMid, cursor: 'pointer', fontFamily: FONT, fontSize: 10.5 }}><span><Route size={12} color={C.info} style={{ verticalAlign: -2, marginRight: 6 }} />查看智能排產推演</span><ChevronRight size={13} color={C.textLow} /></button>
           </div>
+          {hubMessages.map((message, index) => <div key={`${message.role}-${index}`} style={{ alignSelf: message.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '92%', background: message.role === 'user' ? C.tealDim : C.bgCard, border: `1px solid ${message.role === 'user' ? `${C.teal}44` : C.borderSoft}`, borderLeft: message.role === 'ai' ? `2px solid ${C.teal}55` : undefined, borderRadius: message.role === 'user' ? '9px 9px 3px 9px' : '9px 9px 9px 3px', padding: '8px 10px', color: C.textHi, fontSize: 10.5, lineHeight: 1.6 }}>{message.text}</div>)}
         </div>
-        <div style={{ padding: '10px 14px 14px', borderTop: `1px solid ${C.borderSoft}`, color: requestedIds.size > 0 ? C.info : C.textLow, fontSize: 10.5 }}>{requestedIds.size > 0 ? `已提交 ${requestedIds.size} 項接入申請 · 等待管理員審核` : '從應用到決策，全程可追溯'}</div>
+        <div style={{ padding: '10px 12px 14px', borderTop: `1px solid ${C.borderSoft}` }}>
+          <CopilotAgentInput value={hubInput} onChange={setHubInput} onSubmit={askHub} placeholder="詢問應用、權限或接入申請…" />
+        </div>
       </div>
     </div>
   );
