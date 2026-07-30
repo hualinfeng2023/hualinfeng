@@ -73,8 +73,8 @@ await sleep(9000); // loader curtain + font settle
 
 /* --- font availability --- */
 const fonts = await evalJs(`({
-  cormorant300: document.fonts.check('300 100px "Cormorant Garamond"', 'E'),
-  cormorant400: document.fonts.check('400 100px "Cormorant Garamond"', 'E'),
+  newsreader300: document.fonts.check('300 100px "Newsreader"', 'E'),
+  newsreader400: document.fonts.check('400 100px "Newsreader"', 'E'),
   notoSerifSC300: document.fonts.check('300 40px "Noto Serif SC"', '经'),
   notoSerifSC400: document.fonts.check('400 40px "Noto Serif SC"', '历'),
   inter400: document.fonts.check('400 16px "Inter"', 'a'),

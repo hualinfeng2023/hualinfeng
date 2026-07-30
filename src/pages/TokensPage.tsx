@@ -16,7 +16,7 @@ const CSS = `
 }
 .tk-root .label { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(242,237,228,0.52); }
 .tk-root h1 {
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Georgia', serif;
+  font-family: 'Newsreader', 'Noto Serif SC', 'Georgia', serif;
   font-size: clamp(40px, 6vw, 72px); font-weight: 400; letter-spacing: -0.01em;
   line-height: 1.05; margin: 16px 0 12px;
 }

@@ -299,7 +299,7 @@ const JourneyCanvas = forwardRef<JourneyCanvasHandle, Props>(function JourneyCan
         const latinPx = 8.5 * SU;
         const coordPx = 7.5 * SU;
 
-        ctx.font = `${namePx}px 'Cormorant Garamond', 'Noto Serif SC', serif`;
+        ctx.font = `${namePx}px 'Newsreader', 'Noto Serif SC', serif`;
         ctx.textAlign = side === 'left' ? 'right' : 'left';
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = `rgba(${INK},${alpha})`;

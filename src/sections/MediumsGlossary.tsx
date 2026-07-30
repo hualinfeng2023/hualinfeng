@@ -168,7 +168,7 @@ function GooeyTextRow({ item, filterId, isMobile, children, onHover, onLeaveHove
             x="0"
             y="35"
             fill="#F2EDE4"
-            fontFamily="'Cormorant Garamond', 'Noto Serif SC', Georgia, serif"
+            fontFamily="'Newsreader', 'Noto Serif SC', Georgia, serif"
             fontSize="32"
             fontWeight="300"
             letterSpacing="0.08em"

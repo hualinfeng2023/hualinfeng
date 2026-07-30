@@ -164,6 +164,7 @@ export const galleryConfig: GalleryConfig = {
         { label: "Role", value: "Product Lead" },
         { label: "Client", value: "Leading consultancy · Internal product" },
         { label: "Domain", value: "AI Workflow · Presentation Production" },
+        { label: "Duration", value: "5 months" },
         { label: "Outcome", value: "Higher throughput & consistency" },
       ],
       sections: [
@@ -405,7 +406,7 @@ export const galleryConfig: GalleryConfig = {
       image: "images/cases/icustomer.jpg",
       subtitle: "A CRM that fits in a medical rep's pocket.",
       meta: [
-        { label: "Role", value: "UX/UI Designer" },
+        { label: "Role", value: "UX Lead" },
         { label: "Client", value: "AstraZeneca" },
         { label: "Domain", value: "Mobile CRM · Pharma Digital" },
         { label: "Outcome", value: "One mobile platform for 14 user types" },
@@ -758,7 +759,7 @@ export const projectDetailConfig: ProjectDetailConfig = {
   koraDemoLabel: "Interactive demo — open a candidate profile, or chat with HireNow",
   briefingDemoLabel: "Interactive demo — pick a role, brief it well, then let the AI draft",
   dramaDemoLabel: "Interactive demo — one sentence to a finished short drama, five gates approved by you",
-  icustomerDemoLabel: "Interactive H5 — find a client, open the profile, then create a visit",
+  icustomerDemoLabel: "Find a client, open the profile, then create a visit",
   playLabel: "Try it live",
   collapseLabel: "Back to poster",
   decisionsLabel: "Design decisions — every detail has a reason",

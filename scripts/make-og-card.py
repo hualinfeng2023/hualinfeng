@@ -3,7 +3,7 @@
 
 Palette / type are taken from the live site, not the old brand iteration:
   bg #1C1C1C, ivory #F2EDE4, bone #C8C7BB
-  serif display = Cormorant Garamond 300 (Latin) + Noto Serif SC 300 (CJK)
+  serif display = Newsreader 300 (Latin) + Noto Serif SC 300 (CJK)
   sans body     = Inter 300/400 (Latin) + Noto Sans SC 400 (CJK)
 Fonts are converted from the project's own @fontsource woff files (woff1/zlib,
 fontTools handles them without brotli). No QR on the og-card: it renders on
@@ -43,7 +43,7 @@ def load_font(rel, size):
     return ImageFont.truetype(str(ttf), size)
 
 
-F_NAME_LATIN = load_font("cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff", 60)
+F_NAME_LATIN = load_font("newsreader/files/newsreader-latin-300-normal.woff", 60)
 F_NAME_CJK = load_font("noto-serif-sc/files/noto-serif-sc-chinese-simplified-300-normal.woff", 46)
 F_ROLE = load_font("inter/files/inter-latin-300-normal.woff", 27)
 F_URL = load_font("inter/files/inter-latin-400-normal.woff", 30)

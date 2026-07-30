@@ -563,16 +563,111 @@ export default function ProjectDetail({ project, onBack }: Props) {
             <div className="font-sans-body" style={{ fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.52)', marginBottom: 18 }}>
               {lang === 'zh' ? '90 秒案例速览' : '90-second case read'}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, 1fr)', gap: isMobile ? 18 : 22 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, minmax(0, 1fr))',
+                gap: isMobile ? 24 : 0,
+              }}
+            >
               {([
                 [lang === 'zh' ? '问题' : 'Problem', caseSummary.problem],
                 [lang === 'zh' ? '行动' : 'Action', caseSummary.action],
                 [lang === 'zh' ? '证据' : 'Evidence', caseSummary.evidence],
                 [lang === 'zh' ? '结果' : 'Result', caseSummary.result],
               ] as const).map(([label, value], index) => (
-                <div key={label} style={index > 0 && !isMobile ? { borderLeft: '1px solid rgba(255,255,255,0.14)', paddingLeft: 22 } : undefined}>
-                  <div className="font-sans-body" style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(200,199,187,0.75)', marginBottom: 8 }}>{label}</div>
-                  <p className="font-sans-body" style={{ fontSize: 13, lineHeight: 1.7, color: 'rgba(255,255,255,0.86)', margin: 0 }}>{value}</p>
+                <div
+                  key={label}
+                  style={{
+                    position: 'relative',
+                    minWidth: 0,
+                    paddingRight: isMobile || index === 3 ? 0 : 22,
+                  }}
+                >
+                  {isMobile && index < 3 && (
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        left: 10,
+                        top: 23,
+                        bottom: -24,
+                        width: 1,
+                        background: 'rgba(200,199,187,0.3)',
+                      }}
+                    />
+                  )}
+                  <div style={{ display: 'flex', alignItems: 'center', minHeight: 22, marginBottom: 12 }}>
+                    <span
+                      aria-hidden="true"
+                      className="font-sans-body"
+                      style={{
+                        width: 22,
+                        height: 22,
+                        flex: '0 0 22px',
+                        borderRadius: '50%',
+                        border: '1px solid rgba(200,199,187,0.56)',
+                        background: index === 3 ? 'rgba(200,199,187,0.16)' : 'rgba(255,255,255,0.03)',
+                        display: 'grid',
+                        placeItems: 'center',
+                        fontSize: 8,
+                        letterSpacing: '0.04em',
+                        color: 'rgba(255,255,255,0.72)',
+                      }}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className="font-sans-body"
+                      style={{
+                        marginLeft: 9,
+                        fontSize: 10,
+                        letterSpacing: '0.18em',
+                        textTransform: 'uppercase',
+                        color: 'rgba(200,199,187,0.78)',
+                      }}
+                    >
+                      {label}
+                    </span>
+                    {!isMobile && index < 3 && (
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: 'relative',
+                          height: 1,
+                          flex: 1,
+                          minWidth: 18,
+                          marginLeft: 12,
+                          background: 'rgba(200,199,187,0.3)',
+                        }}
+                      >
+                        <span
+                          style={{
+                            position: 'absolute',
+                            right: -1,
+                            top: -3,
+                            width: 7,
+                            height: 7,
+                            borderTop: '1px solid rgba(200,199,187,0.56)',
+                            borderRight: '1px solid rgba(200,199,187,0.56)',
+                            transform: 'rotate(45deg)',
+                          }}
+                        />
+                      </span>
+                    )}
+                  </div>
+                  <p
+                    className="font-sans-body"
+                    style={{
+                      fontSize: 13,
+                      lineHeight: 1.7,
+                      color: 'rgba(255,255,255,0.86)',
+                      margin: 0,
+                      paddingLeft: isMobile ? 31 : 0,
+                    }}
+                  >
+                    {value}
+                  </p>
                 </div>
               ))}
             </div>
@@ -714,6 +809,65 @@ export default function ProjectDetail({ project, onBack }: Props) {
                 <CaseFigure projectId={project.id} sectionIndex={i} caption={section.label} />
               </div>
               <div style={{ gridColumn: isMobile ? 'auto' : '4 / 10' }}>
+                {section.governance && section.governance.length > 0 && (
+                  <div
+                    aria-label="治理边界"
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))',
+                      borderTop: '1px solid rgba(255,255,255,0.16)',
+                      borderBottom: '1px solid rgba(255,255,255,0.16)',
+                      marginBottom: isMobile ? 28 : 34,
+                    }}
+                  >
+                    {section.governance.map((item, idx) => (
+                      <div
+                        key={item.label}
+                        style={{
+                          padding: isMobile ? '20px 0' : '22px 18px 24px',
+                          borderTop: isMobile && idx > 0 ? '1px solid rgba(255,255,255,0.1)' : undefined,
+                          borderLeft: !isMobile && idx > 0 ? '1px solid rgba(255,255,255,0.1)' : undefined,
+                        }}
+                      >
+                        <div
+                          className="font-sans-body"
+                          style={{
+                            color: 'rgba(255,255,255,0.45)',
+                            fontSize: 9,
+                            letterSpacing: '0.2em',
+                            marginBottom: 12,
+                          }}
+                        >
+                          {item.label}
+                        </div>
+                        <div
+                          className="font-sans-body"
+                          style={{
+                            color: 'rgba(255,255,255,0.94)',
+                            fontSize: 13.5,
+                            lineHeight: 1.55,
+                            fontWeight: 400,
+                            marginBottom: 10,
+                          }}
+                        >
+                          {item.title}
+                        </div>
+                        <p
+                          className="font-sans-body"
+                          style={{
+                            color: 'rgba(255,255,255,0.68)',
+                            fontSize: 12.5,
+                            lineHeight: 1.8,
+                            fontWeight: 300,
+                            margin: 0,
+                          }}
+                        >
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {section.paragraphs.map((p, idx) => (
                   <p
                     key={idx}

@@ -50,7 +50,7 @@ function staticPageContent(route) {
     ];
   return `<main id="prerendered-content" lang="${localeCode}" style="max-width:980px;margin:0 auto;padding:72px 24px 96px;color:#F2EDE4;font-family:Inter,'Noto Sans SC',Arial,sans-serif;line-height:1.7">
       <p style="margin:0 0 16px;color:#C8C7BB;font-size:12px;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(copy.eyebrow ?? labels.overview)}</p>
-      <h1 style="margin:0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:300;font-size:clamp(42px,7vw,82px);line-height:1.08">${escapeHtml(copy.headline ?? route.title)}</h1>
+      <h1 style="margin:0;font-family:'Newsreader','Noto Serif SC',serif;font-weight:300;font-size:clamp(42px,7vw,82px);line-height:1.08">${escapeHtml(copy.headline ?? route.title)}</h1>
       <p style="max-width:680px;margin:28px 0 44px;font-size:20px;color:rgba(242,237,228,.82)">${escapeHtml(copy.summary ?? route.description)}</p>
       <section aria-label="${escapeHtml(route.locale === 'zh' ? '案例概要' : 'Case overview')}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-top:1px solid rgba(242,237,228,.25);padding-top:24px">
         ${blocks.map(([label, value]) => `<article><h2 style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C8C7BB">${escapeHtml(label)}</h2><p style="margin:0;font-size:16px">${escapeHtml(value)}</p></article>`).join('')}

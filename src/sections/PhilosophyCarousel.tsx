@@ -236,7 +236,7 @@ export default function PhilosophyCarousel() {
                     <span
                       style={{
                         display: 'inline-block',
-                        fontFamily: "'Cormorant Garamond', 'Noto Serif SC', Georgia, serif",
+                        fontFamily: "'Newsreader', 'Noto Serif SC', Georgia, serif",
                         fontSize: 'clamp(42px, 8vw, 100px)',
                         fontWeight: 300,
                         color: '#F2EDE4',

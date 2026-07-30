@@ -52,7 +52,21 @@ export default function CopilotShowcase({ onSelect }: { onSelect: (id: string) =
         targetRef.current = self.progress;
       },
     });
-    return () => st.kill();
+    const syncProgress = () => {
+      const p = st.progress;
+      targetRef.current = p;
+      smoothRef.current = p;
+      setProgress(Math.round(p * 1000) / 1000);
+    };
+    const frame = requestAnimationFrame(() => {
+      st.refresh();
+      syncProgress();
+    });
+    syncProgress();
+    return () => {
+      cancelAnimationFrame(frame);
+      st.kill();
+    };
   }, []);
 
   /* cache board geometry via ResizeObserver — reading offsetHeight inside the

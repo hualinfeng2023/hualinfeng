@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type LazyExoticComponent } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type LazyExoticComponent } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { useConfigs } from '../i18n-hooks';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -39,6 +40,26 @@ function DeferredLiveDemo({
     observer.observe(host);
     return () => observer.disconnect();
   }, []);
+
+  /* A deferred demo replaces its one-viewport placeholder with a long pinned
+     track. Refresh after that real height is committed, otherwise triggers
+     created during the import can retain the placeholder's scroll geometry. */
+  useLayoutEffect(() => {
+    const host = hostRef.current;
+    if (!host || !shouldLoad) return;
+    let frame = 0;
+    const refresh = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    const ro = new ResizeObserver(refresh);
+    ro.observe(host);
+    refresh();
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
+  }, [shouldLoad]);
 
   return (
     <div ref={hostRef} aria-busy={!shouldLoad} style={{ minHeight: shouldLoad ? undefined : '105svh' }}>

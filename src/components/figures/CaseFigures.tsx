@@ -276,32 +276,32 @@ function FigBarrier({ active, rm }: FigProps) {
   );
 }
 
-/* 筛选：四道评估闸门，唯二场景穿过（排产 · 调参） */
+/* 筛选：五道评估闸门，唯二场景穿过（排产 · 调参） */
 function FigScreen({ active, rm }: FigProps) {
   const { lang } = useLang();
   const L =
     lang === 'en'
       ? {
-          gates: ['task value', 'business', 'data maturity', 'feasibility'],
+          gates: ['pain', 'impact', 'frequency', 'data', 'feasibility'],
           lanes: ['scheduling', 'tuning'],
-          gateSize: 5.4,
+          gateSize: 4.8,
           laneSize: 6,
         }
       : {
-          gates: ['任务价值', '业务价值', '数据成熟度', '技术与风险'],
+          gates: ['用户痛点', '业务影响', '任务频次', '数据成熟度', '技术可行性'],
           lanes: ['排产', '调参'],
-          gateSize: 6.4,
+          gateSize: 5.4,
           laneSize: 7,
         };
-  const gates = [64, 100, 136, 172];
+  const gates = [50, 82, 114, 146, 178];
   const lanes = [62, 98]; /* 排产 / 调参 — the two survivors */
   const stops = [
-    { y: 34, x: 64 },
-    { y: 46, x: 100 },
-    { y: 80, x: 64 },
-    { y: 114, x: 136 },
-    { y: 128, x: 100 },
-    { y: 132, x: 64 },
+    { y: 34, x: 50 },
+    { y: 46, x: 82 },
+    { y: 80, x: 50 },
+    { y: 114, x: 146 },
+    { y: 128, x: 114 },
+    { y: 132, x: 82 },
   ];
   return (
     <Svg active={active} rm={rm}>

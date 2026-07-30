@@ -23,6 +23,12 @@ async function filesIn(directory) {
 
 try {
   await mkdir(outputRoot, { recursive: true });
+  await Promise.all([
+    'cormorant-garamond-300.woff2',
+    'cormorant-garamond-300-italic.woff2',
+    'cormorant-garamond-400.woff2',
+    'cormorant-garamond-400-italic.woff2',
+  ].map((font) => rm(path.join(outputRoot, font), { force: true })));
   const sourceFiles = [...await filesIn(sourceRoot), path.join(root, 'index.html')];
   const copy = (await Promise.all(sourceFiles.map((file) => readFile(file, 'utf8')))).join('\n');
   const characters = [...new Set(Array.from(copy).filter((character) => character.codePointAt(0) > 0x7f))].sort().join('');
@@ -48,10 +54,10 @@ try {
     ['inter/files/inter-latin-400-normal.woff2', 'inter-400.woff2'],
     ['inter/files/inter-latin-500-normal.woff2', 'inter-500.woff2'],
     ['inter/files/inter-latin-700-normal.woff2', 'inter-700.woff2'],
-    ['cormorant-garamond/files/cormorant-garamond-latin-300-normal.woff2', 'cormorant-garamond-300.woff2'],
-    ['cormorant-garamond/files/cormorant-garamond-latin-300-italic.woff2', 'cormorant-garamond-300-italic.woff2'],
-    ['cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2', 'cormorant-garamond-400.woff2'],
-    ['cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2', 'cormorant-garamond-400-italic.woff2'],
+    ['newsreader/files/newsreader-latin-300-normal.woff2', 'newsreader-300.woff2'],
+    ['newsreader/files/newsreader-latin-300-italic.woff2', 'newsreader-300-italic.woff2'],
+    ['newsreader/files/newsreader-latin-400-normal.woff2', 'newsreader-400.woff2'],
+    ['newsreader/files/newsreader-latin-400-italic.woff2', 'newsreader-400-italic.woff2'],
   ];
   await Promise.all(webFaces.map(([source, destination]) => cp(
     path.join(root, 'node_modules/@fontsource', source),
