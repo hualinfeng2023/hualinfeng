@@ -623,23 +623,26 @@ function FigCarousel({ active, rm }: FigProps) {
   );
 }
 
-/* 用户：三层角色，逐层点亮 */
+/* 用户：三层职责，逐层点亮 */
 function FigTiers({ active, rm }: FigProps) {
   const tiers = [
-    { x: 50, w: 140, y: 106, no: '01', role: 'Associate' },
-    { x: 72, w: 96, y: 72, no: '02', role: 'Consultant' },
-    { x: 94, w: 52, y: 38, no: '03', role: 'PL · Principal' },
+    { x: 36, w: 168, y: 108, no: '01', level: '执行层', role: 'Associate · Consultant' },
+    { x: 56, w: 128, y: 72, no: '02', level: '管理层', role: 'PL · Principal' },
+    { x: 76, w: 88, y: 36, no: '03', level: '决策层', role: 'Partner' },
   ];
   return (
     <Svg active={active} rm={rm}>
+      <text className="fp" style={fd(0.1)} x="120" y="20" fontSize={6.5} fontFamily={MONO} letterSpacing={0.8} fill={S2} textAnchor="middle">
+        AI 以不同深度介入
+      </text>
       {tiers.map((t, i) => (
         <g key={t.no}>
-          <rect className="fd" style={fd(i * 0.2)} pathLength={1} x={t.x} y={t.y} width={t.w} height="28" stroke={S} fill={F} />
+          <rect className="fd" style={fd(i * 0.2)} pathLength={1} x={t.x} y={t.y} width={t.w} height="30" stroke={S} fill={F} />
           <text
             className="fblink"
             style={fd(i * 0.9)}
             x={t.x - 10}
-            y={t.y + 18}
+            y={t.y + 19}
             fontSize={7}
             fontFamily={MONO}
             letterSpacing={1}
@@ -650,24 +653,41 @@ function FigTiers({ active, rm }: FigProps) {
           </text>
           <text
             className="fp"
-            style={fd(0.6 + i * 0.25)}
-            x={t.x + t.w + 6}
-            y={t.y + 18}
-            fontSize={6.2}
+            style={fd(0.35 + i * 0.24)}
+            x={t.x + 9}
+            y={t.y + 12}
+            fontSize={7}
+            fontWeight={600}
+            letterSpacing={0.6}
+            fill={T}
+          >
+            {t.level}
+          </text>
+          <text
+            className="fp"
+            style={fd(0.5 + i * 0.24)}
+            x={t.x + 9}
+            y={t.y + 23}
+            fontSize={5.6}
             fontFamily={MONO}
-            letterSpacing={0.8}
+            letterSpacing={0.45}
             fill={S2}
           >
             {t.role}
           </text>
         </g>
       ))}
-      {[62, 92, 122].map((x, i) => (
-        <rect key={x} className="fp" style={fd(0.5 + i * 0.1)} x={x} y="114" width="22" height="12" stroke={S3} fill={F2} />
+      {tiers.map((t, i) => (
+        <path
+          key={t.no}
+          className="fd"
+          style={fd(0.9 + i * 0.2)}
+          pathLength={1}
+          d={`M${t.x + t.w / 2} ${t.y - 6} v-7`}
+          stroke={i === 2 ? T : S3}
+        />
       ))}
-      <rect className="fp" style={fd(0.8)} x="84" y="80" width="30" height="12" stroke={S3} fill={F2} />
-      <rect className="fp" style={fd(0.9)} x="126" y="80" width="30" height="12" stroke={S3} fill={F2} />
-      <rect className="fp" style={fd(1.0)} x="108" y="46" width="24" height="12" stroke={S3} fill={F2} />
+      <SignalDot cx={120} cy={29} delay={1.25} />
     </Svg>
   );
 }

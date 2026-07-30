@@ -572,6 +572,19 @@ const BODY_H = 620;
     wrap), so the two stages can never drift apart. */
 function CopilotWindowBar() {
   const isMobile = useIsMobile();
+  const [systemTime, setSystemTime] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setSystemTime(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentTime = systemTime.toLocaleTimeString('zh-TW', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+
   return (
     <div
       style={{
@@ -589,7 +602,26 @@ function CopilotWindowBar() {
         智造 AI Copilot<span className="copilot-brand-cap"> · 生產智能工作台</span>
       </span>
       <span className="copilot-systime-board copilot-systime" style={{ marginLeft: 'auto', fontSize: 10, color: C.textLow, letterSpacing: '0.08em' }}>
-        系統時間：2023-12-22, 15:22
+        系統時間：今日, {currentTime}
+      </span>
+      <span
+        aria-label="當前使用者：李師傅，班長"
+        title="李師傅 · 班長"
+        style={{
+          position: 'relative', display: 'inline-flex', width: 26, height: 26, flexShrink: 0,
+          alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.24)',
+          borderRadius: '50%', background: 'linear-gradient(135deg, rgba(47,212,167,0.92), rgba(27,102,126,0.98))',
+          boxShadow: '0 0 0 2px rgba(47,212,167,0.12)', color: '#08120F', fontFamily: FONT, fontSize: 11, fontWeight: 800,
+        }}
+      >
+        李
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute', right: -1, bottom: -1, width: 7, height: 7,
+            border: `2px solid ${C.bgDeep}`, borderRadius: '50%', background: C.teal,
+          }}
+        />
       </span>
     </div>
   );

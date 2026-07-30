@@ -91,7 +91,7 @@ export const GEN_STEPS = [
 /* ==================================================================
    Interactive demo (project detail page)
    The two-layer story the showcase can't hold: AI 先澄清 brief，再动笔生成。
-   Three personas, three depths of ask — 同一个工具，三种交付深度。
+   Four personas, four depths of ask — 同一个工具，四种交付深度。
    ================================================================== */
 
 export interface BriefQuestion {
@@ -101,7 +101,7 @@ export interface BriefQuestion {
 }
 
 export interface Persona {
-  id: 'associate' | 'consultant' | 'partner';
+  id: 'associate' | 'consultant' | 'pl' | 'partner';
   label: string;
   request: string;
   askIntro: string;
@@ -162,6 +162,30 @@ export const PERSONAS: Persona[] = [
     fileName: '客户进展汇报-初稿-v3.pptx',
   },
   {
+    id: 'pl',
+    label: 'PL',
+    request: '下周要和客户指导委员会对齐——帮我把项目主线和关键取舍讲清楚。',
+    askIntro: '明白。先把推进目标、风险和决策人对齐，再组织整套叙事：',
+    questions: [
+      { id: 'goal', q: '这次最希望推动什么决定？', options: ['确认下一阶段投入', '批准试点范围与节奏'] },
+      { id: 'risk', q: '最可能被追问的风险是？', options: ['收益测算与回报周期', '落地资源与时间表'] },
+      { id: 'decider', q: '谁是最终拍板人？', options: ['客户项目负责人', '指导委员会'] },
+    ],
+    bridges: [
+      '收到——整套叙事会围绕这个决定收束。',
+      '明白，风险会在结论前主动回应，不留到 Q&A。',
+      '好，阅读节奏与决策页会按这位受众来安排。',
+    ],
+    confirmCta: '生成项目主线',
+    outlineTitle: '项目主线 · AI 生成',
+    outlineNote: '先对齐结论、取舍与潜在追问，再展开证据：',
+    decisionLine: '第 03 页聚焦关键取舍，结论仍由你拍板：',
+    exportLine: '项目推进版已就绪 —— 决策要点与待办已标注',
+    exportCta: '导出项目推进版',
+    exportDone: '已导出 · 决策要点与待办随附',
+    fileName: '项目推进简报-PL版-v3.pptx',
+  },
+  {
     id: 'partner',
     label: 'Partner',
     request: '客户对方案还有顾虑——帮我把汇报的叙事做得更有信服力，促成签单。',
@@ -194,6 +218,12 @@ export const INTERACTIVE_OUTLINES: Record<Persona['id'], OutlineRow[]> = {
     { no: '04', title: '配色与版式对齐品牌模板 v3', type: '视觉', note: '自动套用，可追溯', src: '全篇' },
   ],
   consultant: OUTLINE,
+  pl: [
+    { no: '01', title: '先明确：本次需要客户拍板什么', type: '结论页', note: '把决策请求放在开场', src: '项目周报.docx' },
+    { no: '02', title: '推进路径：收益、投入与节奏', type: '路径页', note: '按取舍关系组织证据', src: '市场数据.xlsx' },
+    { no: '03', title: '关键取舍：风险、对策与决策点', type: '决策页', note: '高价值页 · 需人工确认', src: '访谈纪要.docx · 资源计划.xlsx', flagship: true },
+    { no: '04', title: '下一步：责任人、时间表与追踪机制', type: '行动页', note: '让决定落到行动', src: '项目计划.pdf' },
+  ],
   partner: [
     { no: '01', title: '开场：把客户的成本焦虑前置', type: '叙事', note: '先共情，再给答案', src: '访谈纪要.docx' },
     { no: '02', title: '代价透明化——把反对点写成章节', type: '叙事', note: '化质疑为议程', src: '市场数据.xlsx' },

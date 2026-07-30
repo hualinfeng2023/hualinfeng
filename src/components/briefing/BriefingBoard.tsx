@@ -239,7 +239,7 @@ export function MiniSlide({ variant, dimmed, maxW = 360 }: { variant: 'A' | 'B';
   return (
     <div
       style={{
-        aspectRatio: '4 / 3',
+        aspectRatio: '16 / 9',
         /* bound the thumbnail so wide stages (detail facade) and the pinned
            showcase agree on one panel height — the decision zone below is
            reserved against this size */
@@ -381,7 +381,10 @@ function DecisionPanel({ p }: { p: number }) {
             <div
               key={key}
               style={{
-                flex: 1,
+                // The slide thumbnail is intentionally compact; on desktop
+                // keep its selection card close to the content instead of
+                // stretching both candidates across the whole decision row.
+                flex: isMobile ? 1 : '0 1 296px',
                 minWidth: 0,
                 position: 'relative',
                 border: `1.5px solid ${active ? B.accent : B.borderSoft}`,
@@ -439,7 +442,7 @@ function DecisionPanel({ p }: { p: number }) {
         })}
 
         {/* confirm — disabled until a layout is chosen */}
-        <div className="briefing-confirm" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 104 }}>
+        <div className="briefing-confirm" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 104, marginLeft: isMobile ? 0 : 'auto' }}>
           {stamped > 0.5 ? (
             <span
               style={{
@@ -623,7 +626,7 @@ export default function BriefingBoard({ progress = 1 }: { progress?: number }) {
             {/* fixed px per tier — a vw clamp would resize with the viewport
                 inside the fixed StageFrame canvas and break the locked AR */}
             <div style={{ fontSize: isMobile ? 15 : 18, color: B.textHi, fontWeight: 600, letterSpacing: '0.02em' }}>
-              把碎片素材给我，还你一份有逻辑的初稿
+              把散落的信息，变成咨询公司级别的演示文稿
             </div>
             <div style={{ fontSize: 12, color: B.textMid, marginTop: 4 }}>
               素材自动整理 · 大纲自动生成 · 高价值页面永远由人确认

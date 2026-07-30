@@ -383,7 +383,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
                 position: 'relative',
                 /* Demo UI is deliberately narrower than the reading column on
                    desktop; ordinary case covers keep their full-width frame. */
-                maxWidth: hasDemo && !isMobile ? iCustomerDemo ? 430 : 1040 : undefined,
+                maxWidth: hasDemo && !isMobile ? iCustomerDemo ? 430 : project.id === 'manufacturing-copilot' || project.id === 'nora-hiring' || project.id === 'briefing-agent' ? 1200 : 1040 : undefined,
                 marginInline: hasDemo && !isMobile ? 'auto' : undefined,
                 /* The invitation overlay belongs to the same 18px stage as
                    the mounted demo, so the facade cannot square off its UI. */
