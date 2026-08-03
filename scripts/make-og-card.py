@@ -111,7 +111,7 @@ d.text((MX, 386), "让复杂系统被理解、被信任、被采用。", font=F_
 d.line([(MX, 452), (MX + 560, 452)], fill=HAIRLINE, width=1)
 
 # URL + sub line
-tracked(MX, 502, "hualinfeng.vercel.app", F_URL, BONE, tracking=2)
+tracked(MX, 502, "hualinfeng.com", F_URL, BONE, tracking=2)
 d.text((MX, 552), "八年企业级体验设计 · 专注 AI 与商业转型", font=F_SMALL, fill=FAINT, anchor="ls")
 
 # ---------- portrait panel (right) — the bio section's grammar ----------

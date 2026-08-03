@@ -750,6 +750,10 @@ export const footerConfig: FooterConfig = {
     },
   ],
   copyright: "© 2026 HUA LINFENG · 华临风",
+  registration: {
+    text: "苏ICP备2026052919号",
+    href: "https://beian.miit.gov.cn/",
+  },
   videoPath: "",
 }
 

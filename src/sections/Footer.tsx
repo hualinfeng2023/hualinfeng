@@ -22,7 +22,12 @@ export default function Footer() {
   const { lang } = useLang();
   const isMobile = useIsMobile();
 
-  if (!footerConfig.visionText && !footerConfig.brandName && footerConfig.columns.length === 0) {
+  if (
+    !footerConfig.visionText
+    && !footerConfig.brandName
+    && footerConfig.columns.length === 0
+    && !footerConfig.registration
+  ) {
     return null;
   }
 
@@ -271,6 +276,33 @@ export default function Footer() {
             <ArrowUp size={16} strokeWidth={1.5} />
           </button>
         </div>
+        {footerConfig.registration && (
+          <a
+            href={footerConfig.registration.href}
+            target="_blank"
+            rel="noreferrer"
+            className="font-sans-body"
+            style={{
+              display: 'block',
+              width: 'fit-content',
+              margin: '20px auto 0',
+              color: 'rgba(242,237,228,0.52)',
+              fontSize: '12px',
+              lineHeight: 1.8,
+              textAlign: 'center',
+              textDecoration: 'none',
+              transition: 'color 0.3s ease',
+            }}
+            onMouseEnter={(event) => {
+              event.currentTarget.style.color = 'rgba(242,237,228,0.8)';
+            }}
+            onMouseLeave={(event) => {
+              event.currentTarget.style.color = 'rgba(242,237,228,0.52)';
+            }}
+          >
+            {footerConfig.registration.text}
+          </a>
+        )}
       </div>
     </footer>
   );
