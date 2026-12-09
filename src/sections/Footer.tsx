@@ -77,15 +77,24 @@ export default function Footer() {
         }}
       >
         {footerConfig.visionText && (
-          /* The coda: the invitation set large, then the two ways to act on it.
-             Email leads; the résumé and the AI twin follow. */
-          <div className="coda" data-coda>
-            <p className="coda-line font-serif-display">{keepWords(footerConfig.visionText)}</p>
+          /* The coda: the invitation set large on one sheet of paper, then the
+             ways to act on it. The email address itself is the primary action,
+             so the footer list below leaves it out. */
+          <div className="coda coda--card" data-coda>
+            {/* Drafting-sheet crop marks at the corners. Decoration only. */}
+            <span className="coda-crop coda-crop--tl" aria-hidden="true" />
+            <span className="coda-crop coda-crop--tr" aria-hidden="true" />
+            <span className="coda-crop coda-crop--bl" aria-hidden="true" />
+            <span className="coda-crop coda-crop--br" aria-hidden="true" />
+            <div className="coda-body">
+              <p className="coda-line font-serif-display">{keepWords(footerConfig.visionText)}</p>
+              <span className="coda-seal font-serif-display" aria-hidden="true">临风</span>
+            </div>
             <div className="coda-actions">
               {email && (
                 <a className="cta-signal font-sans-body" href={email}>
                   <Mail size={15} strokeWidth={1.6} aria-hidden="true" />
-                  {footerConfig.emailCta ?? email.replace('mailto:', '')}
+                  {email.replace('mailto:', '')}
                 </a>
               )}
               {heroConfig.resumeLabel && (
@@ -110,6 +119,10 @@ export default function Footer() {
                 ? '1fr'
                 : 'repeat(auto-fit, minmax(200px, 1fr))',
               gap: isMobile ? '36px' : '48px',
+              /* same measure as the contact sheet above, so the card, the
+                 columns and the closing rule share one left and right edge */
+              maxWidth: 1180,
+              margin: '0 auto',
               paddingBottom: '60px',
               borderBottom: '1px solid rgba(237, 234, 227,0.06)',
             }}
@@ -138,7 +151,7 @@ export default function Footer() {
                   {col.heading}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '14px' : '8px' }}>
-                  {col.entries.map((entry, idx) => {
+                  {col.entries.filter((entry) => !entry.href?.startsWith('mailto:')).map((entry, idx) => {
                     const EntryIcon = pickEntryIcon(entry.text, entry.href, entry.icon);
                     const isMultiLine = entry.text.includes('\n');
                     return entry.href ? (
@@ -205,34 +218,48 @@ export default function Footer() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            flexWrap: 'wrap',
             gap: '20px',
+            maxWidth: 1180,
+            margin: '0 auto',
             paddingTop: '32px',
           }}
         >
-          {footerConfig.brandName && (
-            <p
-              className="font-serif-display"
-              style={{
-                fontSize: '16px',
-                letterSpacing: '0.15em',
-                color: 'rgba(237, 234, 227,0.6)',
-              }}
-            >
-              {footerConfig.brandName}
-            </p>
-          )}
-          {footerConfig.copyright && (
-            <p
-              className="font-sans-body"
-              style={{
-                fontSize: '12px',
-                color: 'rgba(237, 234, 227,0.6)',
-              }}
-            >
-              {footerConfig.copyright}
-            </p>
-          )}
+          {/* On a phone the name and the copyright stack on the left and the
+              back-to-top control keeps its place on the right, instead of
+              wrapping onto a row of its own. */}
+          <div
+            style={
+              isMobile
+                ? { display: 'flex', flexDirection: 'column', gap: 6 }
+                : { display: 'contents' }
+            }
+          >
+            {footerConfig.brandName && (
+              <p
+                className="font-serif-display"
+                style={{
+                  margin: 0,
+                  fontSize: '16px',
+                  letterSpacing: '0.15em',
+                  color: 'rgba(237, 234, 227,0.6)',
+                }}
+              >
+                {footerConfig.brandName}
+              </p>
+            )}
+            {footerConfig.copyright && (
+              <p
+                className="font-sans-body"
+                style={{
+                  margin: 0,
+                  fontSize: '12px',
+                  color: 'rgba(237, 234, 227,0.6)',
+                }}
+              >
+                {footerConfig.copyright}
+              </p>
+            )}
+          </div>
           <button
             aria-label={lang === 'en' ? 'Back to top' : '回到顶部'}
             className="to-top"
@@ -254,6 +281,7 @@ export default function Footer() {
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
+              flex: '0 0 auto',
             }}
           >
             <ArrowUp size={16} strokeWidth={1.5} />

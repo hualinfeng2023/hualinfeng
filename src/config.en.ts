@@ -185,7 +185,7 @@ export const galleryConfig: GalleryConfig = {
           label: "Current status",
           tone: "reflection",
           paragraphs: [
-            "Sympo's website went live on 27 November 2026, the first macOS version was released on 28 November, and the Windows version has since been adapted. Ten one-person companies (OPCs) are using it as seed users. The browser demo is available now: the board holds a decision an AI video-editing agent has already made. Add a new piece of beta data and watch the four roles re-examine that decision, then choose whether to keep it or reopen it. The demo replays a real recorded run (local Qwen3.5 9B, 29 November 2026), not hand-written mock data.",
+            "Sympo's website went live on 27 November 2026, the first macOS version was released on 28 November, and the Windows version has since been adapted. Ten one-person companies (OPCs) are in the private beta. The browser demo is available now: the board holds a decision an AI video-editing agent has already made. Add a new piece of beta data and watch the four roles re-examine that decision, then choose whether to keep it or reopen it. The demo replays a real recorded run (local Qwen3.5 9B, 29 November 2026), not hand-written mock data.",
           ],
         },
       ],
@@ -203,7 +203,7 @@ export const galleryConfig: GalleryConfig = {
       title: "Manufacturing Copilot",
       location: "Shanghai",
       year: "2024",
-      image: "images/cases/factory-ai-copilot.jpg",
+      image: "images/cases/copilot-ui.jpg",
       subtitle: "Designing AI assistance for production scheduling and process tuning, two tasks that depend heavily on senior expertise.",
       meta: [
         { label: "Role", value: "UX Lead" },
@@ -280,8 +280,8 @@ export const galleryConfig: GalleryConfig = {
       title: "DeckBuddy",
       location: "Shanghai",
       year: "2026",
-      image: "images/project-4.jpg",
-      subtitle: "Get the request clear first, then generate the deck. An AI product I initiated and secured internal investment for, and why it stopped.",
+      image: "images/cases/deckbuddy.jpg",
+      subtitle: "A deck-generation tool for consulting teams. Up-front request clarification and role-based levels of AI support solve unclear briefs and repeated rework.",
       meta: [
         { label: "Role", value: "Initiator, Product Lead" },
         { label: "Client", value: "Leading consultancy, internal product" },
@@ -635,7 +635,6 @@ export const mediumsConfig: MediumsConfig = {
 }
 
 export const experienceConfig: ExperienceConfig = {
-  sectionLabel: "Career",
   title: "Career",
   jobs: [
     {
@@ -675,7 +674,6 @@ export const experienceConfig: ExperienceConfig = {
       logoPath: "images/logos/frog.svg",
     },
   ],
-  clientsLabel: "CLIENTS",
   clientsTitle: "Clients served",
   clients: [
     { name: "Ant Group", industry: "Fintech" },
@@ -693,7 +691,6 @@ export const experienceConfig: ExperienceConfig = {
 
 export const aboutConfig: AboutConfig = {
   backLabel: "Back",
-  eyebrow: "Experience",
   heroTitle: "Nanjing, Raleigh, San Francisco, Shanghai",
   scrollHint: "Scroll down",
   cities: [
@@ -732,7 +729,6 @@ export const aboutConfig: AboutConfig = {
   ],
   presentLabel: "Present",
   clusterLabel: "Origin and destination, about 300 km apart",
-  bioLabel: "About",
   bioTitle: "Linfeng Hua",
   bioParagraphs: [
     "Linfeng moved to the U.S. at 17 and studied at California College of the Arts (CCA), majoring in Industrial Design with a minor in Human-Computer Interaction.",
@@ -758,7 +754,6 @@ export const aboutConfig: AboutConfig = {
 export const footerConfig: FooterConfig = {
   visionText:
     "If your team is building AI\u00A0agent products and looking for a design lead with both product judgment and hands-on build skills, I would welcome a conversation.",
-  emailCta: "Email me",
   brandName: "HUA LINFENG",
   columns: [
     {
@@ -781,7 +776,7 @@ export const footerConfig: FooterConfig = {
       ],
     },
     {
-      heading: "Based in",
+      heading: "Location & education",
       entries: [
         { text: "Shanghai, China", icon: "pin" },
         { text: "High school and college in the US", icon: "globe" },
@@ -818,12 +813,12 @@ export const worksIndexConfig: WorksIndexConfig = {
   chaptersLabel: "Chapters",
   overviewLabel: "Overview",
   demoEntryLabel: "Live demo",
+  progressEntryLabel: "Progress & architecture",
   decisionsEntryLabel: "Decisions",
   nextEntryLabel: "Next project",
 }
 
 export const copilotShowcaseConfig: CopilotShowcaseConfig = {
-  sectionLabel: "BCG, for a leading EMS manufacturer",
   title: "Manufacturing Copilot demo",
   caption: "From a broad initial question to a recommendation on the floor that can be accepted or rejected.",
   scenes: [
@@ -839,32 +834,57 @@ export const copilotShowcaseConfig: CopilotShowcaseConfig = {
 }
 
 export const agentMethodConfig: AgentMethodConfig = {
-  eyebrow: "Design philosophy",
-  title: "Four principles for designing AI products",
-  intro: "Most of my work is deciding which steps go to the AI and which must stay with people, then building that boundary into the interface. All four come from shipped products.",
+  title: "Attention Orchestration",
+  teaser: [
+    "A user's attention is a limited design resource.",
+    "Designing AI products also means deciding when the AI steps in, when it goes into detail, and when it stays silent."
+  ],
+  teaserCta: "See the principles",
+  intro: "A user's attention is a limited design resource. The goal is the clearest, most natural and efficient experience at the minimum necessary cognitive load.",
   principles: [
     {
-      title: "What the AI produces is a draft by default",
-      body: "AI output lands in a draft area and takes effect only after a person confirms it.",
-      projectId: "sympo",
+      "title": "Restraint",
+      "body": "Every design element has to justify its existence. Elements that don't serve the current goal are removed, merged or toned down."
     },
     {
-      title: "People must always be able to say no",
-      body: "Every recommendation shows its evidence, and rejecting one costs nothing extra.",
-      projectId: "manufacturing-copilot",
+      "title": "Attention hierarchy",
+      "body": "Each interaction state has one primary focus. Everything else supports it rather than competing with it."
     },
     {
-      title: "Failed directions stay on the record",
-      body: "A failed direction is kept with its reason, so the AI does not propose it again.",
-      projectId: "sympo",
+      "title": "Progressive disclosure",
+      "body": "Information and features appear step by step, following the user's goal, progress and actual needs. Never expose every capability at once."
     },
     {
-      title: "Reasons for rejection feed back",
-      body: "Employers pick a reason when they reject a candidate, and the matching weights adjust to it.",
-      projectId: "recruiting-platform",
+      "title": "Attention transition",
+      "body": "When the user moves to the next stage, composition, hierarchy, state change and restrained motion guide attention there."
     },
+    {
+      "title": "Context continuity",
+      "body": "Simplicity never comes at the cost of hiding key context, breaking the links between information, or adding needless steps."
+    }
   ],
-  toolkitLabel: "AI workflow",
+  scenarioTitle: "In AI products",
+  scenarioIntro: "Traditional software responds to what people do. An AI agent thinks, speaks and acts on its own, so designing one also means deciding when the AI steps in, when it goes into detail, and when it stays silent.",
+  attention: {
+    "project": "AI editing agent",
+    "stage": "Prototype",
+    "directionLabel": "Current direction",
+    "direction": "Rough cut with key moments marked",
+    "speaker": "critic",
+    "silent": "The other 4 agents stay silent",
+    "focus": {
+      "label": "Critic objects",
+      "text": "4 of the 5 creators interviewed still rewatch every segment after the rough cut, so marking key moments may not save time.",
+      "actions": [
+        "Test with 3 clips",
+        "Keep direction"
+      ]
+    },
+    "quiet": "5 new interview notes, added to the board as drafts.",
+    "caption": "Five agents are working. The user handles one decision."
+  },
+  sympoLine: "These rules are written into Sympo's stage contract: AI output is a draft by default, Critic speaks only when it disagrees, and any AI feature that breaks the contract is treated as a bug.",
+  sympoCta: "Read the Sympo case",
   toolkitTitle: "How I build products with AI",
   toolkitIntro: "Each stage goes to the model best suited to it; important judgments are cross-checked across models.",
   toolkit: [
@@ -924,19 +944,18 @@ export const agentMethodConfig: AgentMethodConfig = {
 
 export const sympoConfig: SympoConfig = {
   projectId: "sympo",
-  eyebrow: "No. 01",
-  domain: "Multi-agent canvas",
   title: "Sympo",
   tagline: "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context.",
   keyFacts: [
-    { icon: "solo", lead: "Solo.", text: "Research, interaction, visual design and front end" },
-    { icon: "days", lead: "4 days.", text: "From kickoff to a shipped MVP" },
-    { icon: "beta", lead: "In use.", text: "10 one-person companies in the private beta" },
+    { label: "Built solo", value: "1", unit: "person", text: "Research, interaction, visual design and front end" },
+    { label: "Website live", value: "3", unit: "days", text: "After work began on 24 November" },
+    { label: "macOS v1", value: "4", unit: "days", text: "From kickoff to first release" },
+    { label: "Private beta", value: "10", unit: "companies", text: "One-person companies testing it" },
   ],
   milestonesLabel: "Progress",
   milestones: [
     { date: "2026.11.27", title: "Website live", notes: ["sympoai.com"], gap: "1 day" },
-    { date: "2026.11.28", title: "MVP live", notes: ["First macOS release, four days after work began on November 24"] },
+    { date: "2026.11.28", title: "MVP live", notes: ["First macOS release, four days after work began on 24 November"] },
     { date: "2026.12", title: "Windows version adapted" },
     { date: "As of 2026.12", title: "In private beta", notes: ["10 one-person companies (OPCs) in the beta"], now: true },
   ],
@@ -979,8 +998,6 @@ export const sympoConfig: SympoConfig = {
     { name: "Wright", job: "Builds prototypes", line: "“The moment-marker prototype for B is ready. Keep it?”" },
     { name: "Critic", job: "Reviews against sources", line: "“Nothing here says editors want one click.”" },
   ],
-  crewFoot: "Quotes are sample lines from the Sympo site, set around a product decision for an AI video-editing agent.",
-  orchLabel: "Orchestration",
   orchTitle: "Copilot orchestrates. Each subagent sees only the context its role needs.",
   orchHub: { label: "Orchestrator", name: "Copilot", body: "Decides which roles a request needs, assigns at most two, and writes each a task. When the person names a role, only that role works. Every subagent reads a brief on the current stage before it speaks." },
   orchRoles: [
@@ -993,7 +1010,6 @@ export const sympoConfig: SympoConfig = {
   orchHandoffTag: "Reviews handed-off drafts",
   orchHandoff: "Handoff review: in planning mode, or when a review is requested, a subagent's draft goes to Critic to be checked against the sources on the board.",
   orchOut: { label: "Synthesis", name: "One answer", body: "Copilot combines the subagents' reports into a single answer." },
-  orchFoot: "Drawn from the dispatch logic in Sympo's code. The interface for orchestration is still being built and will replace this diagram.",
   rulesLabel: "Rules for the AI",
   rulesTitle: "These rules are written down as a contract. Any AI feature that breaks it is treated as a defect.",
   rules: [
