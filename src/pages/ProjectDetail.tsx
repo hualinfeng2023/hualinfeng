@@ -534,9 +534,9 @@ export default function ProjectDetail({ project, onBack }: Props) {
           ))}
         </div>
         {caseSummary && (
-          <section aria-label={lang === 'zh' ? '案例速览' : 'Case at a glance'} style={{ borderTop: '1px solid rgba(255,255,255,0.16)', paddingTop: isMobile ? 24 : 30 }}>
+          <section aria-label={lang === 'zh' ? '案例概要' : 'Case overview'} style={{ borderTop: '1px solid rgba(255,255,255,0.16)', paddingTop: isMobile ? 24 : 30 }}>
             <div className="font-sans-body" style={{ fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: 18 }}>
-              {lang === 'zh' ? '90 秒案例速览' : '90-second case read'}
+              {lang === 'zh' ? '案例概要' : 'Case overview'}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, 1fr)', gap: isMobile ? 18 : 22 }}>
               {([

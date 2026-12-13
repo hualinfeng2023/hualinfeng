@@ -906,7 +906,7 @@ function FigRing({ active, rm }: FigProps) {
   const L =
     lang === 'en'
       ? { seekers: 'seekers wait', employers: 'employers trust', loop: 'loop closed', stepSize: 6.5 }
-      : { seekers: '求职者敢等', employers: '雇主敢信', loop: '双边闭环', stepSize: 8 };
+      : { seekers: '求职者敢等', employers: '雇主敢信', loop: '双边循环', stepSize: 8 };
   return (
     <Svg active={active} rm={rm}>
       {/* the ring they complete together */}
@@ -1242,7 +1242,7 @@ function FigHalve({ active, rm }: FigProps) {
         4h
       </text>
       <text className="fp" style={fd(1.3)} x="177" y="142" fontSize={7} fontFamily={lang === 'en' ? MONO : undefined} letterSpacing={1} fill={TX2} textAnchor="middle">
-        {lang === 'en' ? 'per task' : '单次任务'}
+        {lang === 'en' ? 'per person / mo' : '每人每月'}
       </text>
     </Svg>
   );

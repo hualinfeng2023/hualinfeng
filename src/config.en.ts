@@ -73,7 +73,7 @@ export const heroConfig: HeroConfig = {
 
 export const philosophyConfig: PhilosophyConfig = {
   eyebrow: "PHILOSOPHY",
-  title: "Less is more.",
+  title: "Attention orchestration.",
   body: "My design training began in industrial design at CCA; today I am a Senior Digital Expert at BCG. For eight years my focus has stayed on one question: what experience do users need? In the age of AI the answer has not changed, but the boundary between people and AI must be drawn more clearly: AI proposes, people decide. Good human–AI collaboration lets users concentrate on their own goals rather than spend effort managing the system.",
   rollingWords: ["EMPATHY", "CLARITY", "RHYTHM", "SYSTEM", "DELIGHT"],
   avatarPath: "/images/avatar.jpg",
@@ -102,7 +102,7 @@ export const galleryConfig: GalleryConfig = {
   title: "Selected work",
   lede: "",
   exhibitIds: ["manufacturing-copilot", "briefing-agent", "recruiting-platform"],
-  exhibitDemoLabel: "Open the demo",
+  exhibitDemoLabel: "Try the demo",
   exhibitReadLabel: "Read the case",
   exhibitRoleLabel: "Role",
   exhibitKindLabel: "Type",
@@ -414,7 +414,7 @@ export const galleryConfig: GalleryConfig = {
       subtitle: "A framework for measuring experience that is comparable across businesses and linked to commercial value.",
       meta: [
         { label: "Role", value: "Senior UX Strategy Consultant" },
-        { label: "Client", value: "A global digital tech company" },
+        { label: "Client", value: "Research arm of a global digital tech company" },
         { label: "Domain", value: "Experience Strategy, Measurement" },
         { label: "Outcome", value: "Strategy proposal, unshipped" },
       ],
@@ -430,7 +430,7 @@ export const galleryConfig: GalleryConfig = {
           label: "Scope & Status",
           statement: "This project ended at the proposal stage and was not implemented.",
           paragraphs: [
-            "This was a four-week strategic engagement: as senior UX strategy consultant, I led stakeholder interviews, research synthesis, the experience-metrics framework, and the pilot plan. The engagement ended at the proposal stage when the client's budget priorities shifted, so this case presents a strategic proposal and its reasoning, not a shipped system.",
+            "This was a four-week strategic engagement: as senior UX strategy consultant, I led stakeholder interviews, research synthesis, the experience-metrics framework, and the pilot plan. The engagement ended at the proposal stage when the client's budget priorities shifted, before implementation or live tracking.",
           ],
         },
         {
@@ -452,7 +452,7 @@ export const galleryConfig: GalleryConfig = {
           label: "Outcomes",
           statement: "The framework and sample dashboards were delivered in four weeks. After a budget change on the client side, the work did not continue, and the framework was never tested on live data.",
           paragraphs: [
-            "In four weeks we delivered the complete two-layer framework, the benchmark metric-pool analysis, key insights, and sample dashboards for both business-value and product dimensions (illustrative interfaces with anonymized data). The system was never validated against live data.",
+            "In four weeks we delivered the complete two-layer framework, the benchmark metric-pool analysis, key insights, and sample dashboards for both business-value and product dimensions. The system was never validated against live data.",
           ],
         },
         {
@@ -481,7 +481,7 @@ export const galleryConfig: GalleryConfig = {
       meta: [
         { label: "Role", value: "Product & Experience Design" },
         { label: "Client", value: "L'ORÉAL" },
-        { label: "Domain", value: "Data Platform, Enablement" },
+        { label: "Domain", value: "Data Platform, Data Governance" },
         { label: "Outcome", value: "Up to -50% data-handling time" },
       ],
       sections: [
@@ -540,7 +540,7 @@ export const galleryConfig: GalleryConfig = {
           label: "Design & Users",
           statement: "The design followed a representative's working day and organized features by when they are needed.",
           paragraphs: [
-            "We ran a full design audit of the legacy system, identified four main pain points, then designed complete journeys and flows for 14 user types across 5 business units, validating and iterating with stakeholders over several rounds. The final design is organised around a rep's day: a home page aggregating KPIs and frequent actions, client management with pinning and potential grading, and approvals whose status is visible to both sides, plus a help center for a high-turnover team.",
+            "We ran a full design audit of the legacy system, identified four main pain points, then designed complete journeys and flows for 14 user types across 5 business units, validating and iterating with stakeholders over several rounds. The final design is organized around a rep's day: a home page aggregating KPIs and frequent actions, client management with pinning and potential grading, and approvals whose status is visible to both sides, plus a help center for a high-turnover team.",
           ],
         },
         {
@@ -577,15 +577,15 @@ export const galleryConfig: GalleryConfig = {
           label: "Background & Challenge",
           statement: "The system was built around operational control, and sales staff faced frequent breaks in the flow and repeated work.",
           paragraphs: [
-            "The store system served local teams in the three Baltic states but kept an SAP setup built mainly for operational control. Its focus was operational review, process control and back-office data maintenance, and its pages and steps were organised by internal function. Salespeople, by contrast, worked along one continuous chain: before a store visit, while talking with customers, and after closing a sale. Quotes, orders, payment and shipping were connected, yet the information and actions they needed were spread across separate steps, so salespeople kept switching between system rules, customer questions and the pace of the shop floor.",
-            "Front-line staff found the system hard to use for more than the number of steps. Any missing information, unsynchronised status or delayed approval held up the next action: salespeople had to re-check, fill in and chase details, while customers could not see what would happen next. To complete one order, salespeople first had to understand back-office screens and process language. The system added daily communication and rework instead of helping them move deals forward.",
+            "The store system served local teams in the three Baltic states but kept an SAP setup built mainly for operational control. Its focus was operational review, process control and back-office data maintenance, and its pages and steps were organized by internal function. Salespeople, by contrast, worked along one continuous chain: before a store visit, while talking with customers, and after closing a sale. Quotes, orders, payment and shipping were connected, yet the information and actions they needed were spread across separate steps, so salespeople kept switching between system rules, customer questions and the pace of the shop floor.",
+            "Front-line staff found the system hard to use for more than the number of steps. Any missing information, unsynchronized status or delayed approval held up the next action: salespeople had to re-check, fill in and chase details, while customers could not see what would happen next. To complete one order, salespeople first had to understand back-office screens and process language. The system added daily communication and rework instead of helping them move deals forward.",
           ],
         },
         {
           label: "Design & Users",
           statement: "SAP and WMS remain in the back end; the front end follows the sales workflow of quotation, ordering, payment and shipping.",
           paragraphs: [
-            "Starting from a gap analysis, we re-layered the architecture into front-end sales scenarios, a central data platform and the SAP/WMS back end, then mapped end-to-end journeys and information architecture along the three main flows: quotation, ordering, and fulfillment. Four principles governed the design: minimalism, efficiency, readability and modularity. Each screen keeps only what the current task needs.",
+            "The entry point was keeping the complex rules of SAP and WMS in the back end while giving sales staff across the three Baltic states a clear, smooth front end. Starting from a gap analysis, we redefined the boundaries between front-end sales scenarios, central data capabilities and back-end systems, then mapped end-to-end journeys and information architecture along quotation, ordering, payment and shipping. Each screen keeps only what the current task requires, readable in a single view.",
           ],
         },
         {
@@ -646,7 +646,7 @@ export const experienceConfig: ExperienceConfig = {
       role: "Senior Digital Expert",
       location: "Shanghai",
       summary:
-        "Delivers AI and digital transformation work for large enterprises, mostly Fortune 500 companies in manufacturing, finance and insurance. Over the past two years, responsible for experience design of enterprise AI workflows and for building AI creative workflows, owning experience strategy and product design from opportunity identification to a testable PoC.",
+        "Leading AI and digital transformation work for large enterprises, mostly Fortune 500 companies in manufacturing, finance and insurance. Over the past two years, focused on experience design for enterprise AI workflows and AI creative workflows, owning experience strategy and product design from opportunity identification to a testable PoC.",
       logoPath: "images/logos/bcg.svg",
     },
     {
@@ -686,7 +686,7 @@ export const experienceConfig: ExperienceConfig = {
     { name: "BMW", industry: "Automotive" },
     { name: "Hikvision", industry: "AIoT" },
     { name: "Huawei", industry: "Telecom & Tech" },
-    { name: "Foxconn (Hon Hai)", industry: "Electronics Manufacturing" },
+    { name: "Leading Global EMS Manufacturer", industry: "Electronics Manufacturing" },
   ],
   resumeLabel: "Download Full Résumé",
   resumePath: "resume-linfeng-hua.pdf",
@@ -731,13 +731,13 @@ export const aboutConfig: AboutConfig = {
     },
   ],
   presentLabel: "Present",
-  clusterLabel: "Origin and destination, about 300 km apart",
+  clusterLabel: "Nanjing and Shanghai, about 300 km apart",
   bioTitle: "Linfeng Hua",
   bioLead: "I design, build and ship digital products and AI applications.",
   bioParagraphs: [
     "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Human-Computer Interaction. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
     "My work spans business, design and technology. I take a project from a complex business problem through product definition, technical validation and delivery, and my focus throughout is on turning the idea into something people can actually use.",
-    "Outside of work, I keep testing the limits of what AI can be used for. Since 2024 I have been working with local models and AI workflows, and I have designed and built several products on my own. Three of them are live and open to the public.",
+    "Outside of work, I keep exploring the boundaries of AI applications. Since 2024 I have been working with local models and AI workflows, designing and building several AI products on my own, including Sympo, which is now live and in beta testing.",
     "I am especially interested in how people and AI work together: how AI can help people understand a problem, form a judgment and act on it, while the final decision stays with them.",
   ],
   portraitAlt: "Linfeng Hua",
@@ -753,7 +753,7 @@ export const aboutConfig: AboutConfig = {
   contactCtaHref: "mailto:hualinfeng2020@gmail.com",
   teaserLabel: "Experience",
   teaserTitle: "Experience",
-  teaserLine: "Linfeng grew up in Nanjing, studied in the US from the age of 17, and returned to work in Shanghai in 2018.",
+  teaserLine: "I grew up in Nanjing, studied in the US from the age of 17, and returned to work in Shanghai in 2018.",
   teaserCta: "View full background",
 }
 
@@ -769,7 +769,7 @@ export const footerConfig: FooterConfig = {
           text: "hualinfeng2020@gmail.com",
           href: "mailto:hualinfeng2020@gmail.com",
         },
-        { text: "bananash1208", href: "", icon: "wechat" },
+        { text: "WeChat: bananash1208", href: "", icon: "wechat" },
         { text: "+86 180 5196 0860", href: "tel:+8618051960860" },
       ],
     },
@@ -801,8 +801,8 @@ export const projectDetailConfig: ProjectDetailConfig = {
   briefingDemoLabel: "Choose a role and clarify the brief, then the AI drafts",
   dramaDemoLabel: "One sentence to a finished short drama, five gates approved by you",
   icustomerDemoLabel: "Search for a client, view the profile and create a visit",
-  playLabel: "Open the demo",
-  collapseLabel: "Back to poster",
+  playLabel: "Try the demo",
+  collapseLabel: "Exit demo",
   decisionsLabel: "Design decisions",
   nextLabel: "Next project",
 }
@@ -812,7 +812,7 @@ export const worksIndexConfig: WorksIndexConfig = {
   indexAriaLabel: "Works index: open any case directly",
   closeLabel: "Close",
   currentLabel: "Reading now",
-  browseGalleryLabel: "Back to the gallery, in narrative order",
+  browseGalleryLabel: "Back to all work",
   featuredLabel: "Company work: AI products",
   moreLabel: "Company work: enterprise systems and platforms",
   personalLabel: "Independent",
