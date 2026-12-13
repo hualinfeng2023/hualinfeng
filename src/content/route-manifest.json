@@ -5,7 +5,7 @@
       "name": "华临风",
       "siteName": "华临风 HUA LINFENG",
       "jobTitle": "资深数字专家",
-      "description": "BCG 资深数字专家，前凯捷高级数字产品经理，拥有 8 年产品与设计经验，做 AI Agent 产品，解决真实业务里的问题。",
+      "description": "BCG 资深数字专家、前凯捷高级数字产品经理，8 年产品与体验设计经验，专注面向真实业务的 AI Agent 产品。",
       "knowsAbout": [
         "AI Agent 产品设计",
         "多 Agent 协作",
@@ -60,8 +60,8 @@
       "path": "/zh",
       "locale": "zh",
       "kind": "home",
-      "title": "华临风 HUA LINFENG｜资深数字专家，做 AI Agent 产品",
-      "description": "华临风的作品集。BCG 资深数字专家，前凯捷高级数字产品经理，拥有 8 年产品与设计经验。做 AI Agent 产品，解决真实业务里的问题，独立完成从产品定义到上线的全流程；代表项目为多 Agent 空间画布 Sympo。常驻上海。"
+      "title": "华临风 HUA LINFENG｜资深数字专家，设计并交付 AI Agent 产品",
+      "description": "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年产品与体验设计经验。专注面向真实业务的 AI Agent 产品，独立完成多 Agent 空间画布 Sympo 从产品定义到上线。常驻上海。"
     },
     {
       "path": "/en",
@@ -104,7 +104,7 @@
       "kind": "work",
       "projectId": "sympo",
       "title": "Sympo｜华临风作品集",
-      "description": "面向前期产品决策的多 Agent 空间画布。通过版本留痕与细粒度回退，解决 AI 改稿即覆盖、决策被长对话淹没的痛点。"
+      "description": "面向前期产品决策的多 Agent 空间画布。通过版本留痕与细粒度回退，解决 AI 改稿直接覆盖、关键决策被长对话淹没的痛点。"
     },
     {
       "path": "/en/work/sympo",
