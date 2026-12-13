@@ -1061,7 +1061,7 @@ export const experienceConfig: ExperienceConfig = {
     { name: "宝马", industry: "汽车出行" },
     { name: "海康威视", industry: "智能物联" },
     { name: "华为", industry: "通信科技" },
-    { name: "鸿海集团", industry: "电子制造" },
+    { name: "某全球头部电子制造企业", industry: "电子制造" },
   ],
   resumeLabel: "下载完整简历",
   resumePath: "resume-linfeng-hua.pdf",
@@ -1152,7 +1152,7 @@ export const aboutConfig: AboutConfig = {
   bioParagraphs: [
     "17 岁赴美求学，在加州艺术学院主修工业设计，辅修人机交互。2018 年回国后，先后从事服务设计、数字产品管理和企业数字化咨询，于 2022 年加入 BCG。",
     "我的工作横跨业务、设计与技术。从理解复杂的业务问题，到产品定义、技术验证和实际交付，我始终关注如何将想法转化为真正可用的产品。",
-    "工作之外，我持续探索 AI 的应用边界。自 2024 年起，我开始研究本地模型与 AI 工作流，并独立设计和开发多款产品，目前已有三款上线并开放使用。",
+    "工作之外，我持续探索 AI 的应用边界。自 2024 年起，我开始研究本地模型与 AI 工作流，独立设计和开发了多款 AI 产品，其中代表作品 Sympo 已上线并开放内测。",
     "我尤其关注人与 AI 的协作关系：如何让 AI 帮助人更好地理解问题、形成判断和采取行动，同时保留人对最终决策的掌控权。",
   ],
   portraitAlt: "华临风",

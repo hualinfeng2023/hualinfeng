@@ -686,7 +686,7 @@ export const experienceConfig: ExperienceConfig = {
     { name: "BMW", industry: "Automotive" },
     { name: "Hikvision", industry: "AIoT" },
     { name: "Huawei", industry: "Telecom & Tech" },
-    { name: "Foxconn (Hon Hai)", industry: "Electronics Manufacturing" },
+    { name: "Leading Global EMS Manufacturer", industry: "Electronics Manufacturing" },
   ],
   resumeLabel: "Download Full Résumé",
   resumePath: "resume-linfeng-hua.pdf",
@@ -737,7 +737,7 @@ export const aboutConfig: AboutConfig = {
   bioParagraphs: [
     "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Human-Computer Interaction. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
     "My work spans business, design and technology. I take a project from a complex business problem through product definition, technical validation and delivery, and my focus throughout is on turning the idea into something people can actually use.",
-    "Outside of work, I keep testing the limits of what AI can be used for. Since 2024 I have been working with local models and AI workflows, and I have designed and built several products on my own. Three of them are live and open to the public.",
+    "Outside of work, I keep exploring the boundaries of AI applications. Since 2024 I have been working with local models and AI workflows, designing and building several AI products on my own, including Sympo, which is now live and in beta testing.",
     "I am especially interested in how people and AI work together: how AI can help people understand a problem, form a judgment and act on it, while the final decision stays with them.",
   ],
   portraitAlt: "Linfeng Hua",
