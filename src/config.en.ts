@@ -22,9 +22,9 @@ import type {
 
 export const siteConfig: SiteConfig = {
   language: "en",
-  siteTitle: "Linfeng Hua｜Senior Digital Expert, Designing and Shipping AI Agents",
+  siteTitle: "Linfeng Hua｜Senior Digital Expert, AI Agent Products",
   siteDescription:
-    "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across product and design. Builds AI agents for real business problems, and independently takes products from definition to launch. Flagship project: Sympo, a spatial multi-agent canvas. Based in Shanghai.",
+    "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. Designing and shipping AI Agent products from framing to launch, including Sympo. Based in Shanghai.",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -42,13 +42,12 @@ export const navigationConfig: NavigationConfig = {
 export const heroConfig: HeroConfig = {
   wordmarkText: "LINFENG HUA",
   eyebrow: "",
-  titleLine1: "I build AI agents",
-  titleLine2: "for real business problems.",
-  titleMark: "AI agents",
+  titleLine1: "AI Agent products,",
+  titleLine2: "from framing to launch.",
+  titleMark: "framing to launch",
   paragraphs: [
     "Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini.",
-    "I took Sympo from product definition to launch on my own.",
-    "At BCG, I initiated DeckBuddy and secured internal investment.",
+    "Bringing AI into real workflows while keeping decisions with people.",
   ],
   resumeLabel: "Download résumé",
   ctaText: "View work",
@@ -170,7 +169,7 @@ export const galleryConfig: GalleryConfig = {
         },
         {
           label: "Trade-offs",
-          statement: "On 18 November 2026 I decided not to build an always-on agent for now.",
+          statement: "I decided not to build an always-on background agent for now.",
           paragraphs: [
             "I studied a thorough guide to always-on agents, covering event inboxes, timers, long-term memory and permissions that pause for approval. Sympo, however, only works while its user is there; its stage rules exist precisely to stop the AI acting ahead of the person. Running in the background adds cost and privacy concerns and can leave people feeling out of control.",
             "I kept the guide's approach to dividing work, and most of it already had a counterpart in Sympo: a draft is a pause for approval, and the brief on returning to the app is the outbox. The one timer worth adding is a reminder to check a test's results on a given date. If a task ever has to run while the app is closed, it will be assessed then.",
@@ -188,7 +187,7 @@ export const galleryConfig: GalleryConfig = {
           label: "Current status",
           tone: "reflection",
           paragraphs: [
-            "Sympo's website went live on 27 November 2026, the first macOS version was released on 28 November, and the Windows version has since been adapted. Ten one-person companies (OPCs) are in the private beta. The browser demo is available now: the board holds a decision an AI video-editing agent has already made. Add a new piece of beta data and watch the four roles re-examine that decision, then choose whether to keep it or reopen it. The demo replays a real recorded run (local Qwen3.5 9B, 29 November 2026), not hand-written mock data.",
+            "Sympo's website and first macOS release launched in late November 2026, the Windows version has since been adapted, and 10 one-person companies are in private beta. The interactive browser demo is live: the board holds a decision an AI video-editing agent has already made; add a new piece of beta feedback and see the four AI roles re-examine it before you decide whether to keep or reopen it.",
           ],
         },
       ],
@@ -759,7 +758,7 @@ export const aboutConfig: AboutConfig = {
 
 export const footerConfig: FooterConfig = {
   visionText:
-    "If your team is building AI\u00A0agent products and looking for a product lead, I’d be glad to talk.",
+    "Open to AI\u00A0Agent product leadership roles and enterprise AI collaborations.",
   brandName: "HUA LINFENG",
   columns: [
     {
@@ -785,7 +784,6 @@ export const footerConfig: FooterConfig = {
       heading: "Location & education",
       entries: [
         { text: "Shanghai, China", icon: "pin" },
-        { text: "High school and college in the US", icon: "globe" },
         { text: "BFA Industrial Design, CCA, Minor in Human-Computer Interaction", icon: "school" },
       ],
     },
@@ -937,7 +935,7 @@ export const workflowConfig: WorkflowConfig = {
   reviewNote: "What if the cloud is down?",
   reworkLine: "Added: say so plainly when the cloud is down",
   criteria: ["Rejected directions keep their reasons", "New evidence prompts a second look"],
-  productCaption: "Sympo for macOS, first released 2026.11.28",
+  productCaption: "Sympo for macOS",
   aria: "Using Sympo as the example: seven loose thoughts meet one question from ChatGPT. Three assumptions about tools and models are struck out, and the rest point to the real problem: in a long chat, settled conclusions and the reasons behind rejections get buried. The problem becomes a requirements sheet with users, problem, need and acceptance criteria, then four tasks for ChatGPT, Claude Code, Codex and Gemini, each at its own reasoning depth and reading only the project context it needs. In review, the Codex task goes back because it doesn't handle the cloud being down, and passes once that is added. The result is Sympo's decision panel, where both acceptance criteria are met, signed off by me.",
 }
 
@@ -953,10 +951,10 @@ export const sympoConfig: SympoConfig = {
   ],
   milestonesLabel: "Progress",
   milestones: [
-    { date: "2026.11.27", title: "Website live", notes: ["sympoai.com"], gap: "1 day" },
-    { date: "2026.11.28", title: "MVP live", notes: ["First macOS release, four days after work began on 24 November"] },
+    { date: "2026.11.27", title: "Website live", notes: ["sympoai.com"] },
+    { date: "2026.11.28", title: "macOS launch", notes: ["Desktop MVP"] },
     { date: "2026.12", title: "Windows version adapted" },
-    { date: "As of 2026.12", title: "In private beta", notes: ["10 one-person companies (OPCs) in the beta"], now: true },
+    { date: "Now", title: "In private beta", notes: ["10 one-person companies in beta"], now: true },
   ],
   lede: [
     "The project began with a problem of my own. When I used AI to think through something complex, long conversations lost their thread. A chat only scrolls in one direction: settled conclusions and rejected options sink into the history, and in a new window the same suggestions come back.",
@@ -973,7 +971,7 @@ export const sympoConfig: SympoConfig = {
   siteLabel: "Website",
   demoHref: "https://sympo-demo.pages.dev/",
   demoLabel: "Try the demo",
-  demoNote: "The demo replays one real recorded run: local Qwen3.5 9B, 29 November 2026.",
+  demoNote: "",
   sourceHref: "https://github.com/hlf2010-art/Vellum",
   sourceLabel: "GitHub",
   caseLabel: "Read the full case",
@@ -1022,7 +1020,7 @@ export const sympoConfig: SympoConfig = {
   logTitle: "Key decisions",
   log: [
     {
-      date: "2026.11.18",
+      date: "Boundary",
       title: "No always-on agent for now",
       body: "I studied a thorough guide to always-on agents. Sympo, however, only works while its user is there; running in the background adds cost and privacy concerns and can leave people feeling out of control. I kept only its approach to dividing roles. If a task ever has to run while the app is closed, it will be assessed separately.",
     },

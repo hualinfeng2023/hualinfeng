@@ -105,7 +105,7 @@ tracked(x + 22, base, "华临风", F_NAME_CJK, IVORY, tracking=4)
 
 # Role / tagline
 tracked(MX, 336, "Senior Digital Expert @ BCG", F_ROLE, (169, 166, 158), tracking=1)
-d.text((MX, 386), "专注 AI Agent 产品，解决真实业务问题。", font=F_TAG, fill=MUTED, anchor="ls")
+d.text((MX, 386), "专注 AI Agent 产品，从定义到落地。", font=F_TAG, fill=MUTED, anchor="ls")
 
 # Hairline
 d.line([(MX, 452), (MX + 560, 452)], fill=HAIRLINE, width=1)
