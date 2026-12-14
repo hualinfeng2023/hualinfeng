@@ -386,9 +386,9 @@ export interface ChatConfig {
 
 export const siteConfig: SiteConfig = {
   language: "zh-CN",
-  siteTitle: "华临风 HUA LINFENG｜资深数字专家，设计并交付 AI Agent 产品",
+  siteTitle: "华临风 HUA LINFENG｜BCG 资深数字专家，AI Agent 产品设计与交付",
   siteDescription:
-    "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年产品与体验设计经验。专注面向真实业务的 AI Agent 产品，独立完成多 Agent 空间画布 Sympo 从产品定义到上线。常驻上海。",
+    "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。专注 AI Agent 产品，从定义到落地；让 AI 融入工作流，把决策权留给人。常驻上海。",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -407,12 +407,11 @@ export const heroConfig: HeroConfig = {
   wordmarkText: "华临风 HUA LINFENG",
   eyebrow: "",
   titleLine1: "专注 AI Agent 产品，",
-  titleLine2: "解决真实业务问题。",
-  titleMark: "真实业务",
+  titleLine2: "从定义到落地。",
+  titleMark: "定义到落地",
   paragraphs: [
     "BCG 资深数字专家，前凯捷高级数字产品经理。",
-    "独立完成 Sympo 从产品定义到上线的全流程。",
-    "在 BCG 发起 DeckBuddy，并争取到内部投资立项。",
+    "让 AI 融入工作流，把决策权留给人。",
   ],
   resumeLabel: "下载简历",
   ctaText: "查看作品",
@@ -545,7 +544,7 @@ export const galleryConfig: GalleryConfig = {
         },
         {
           label: "取舍",
-          statement: "2026 年 11 月 18 日，我决定暂不做 24 小时常驻后台的 Agent。",
+          statement: "我决定暂不做 24 小时常驻后台的 Agent。",
           paragraphs: [
             "我系统研究过常驻后台 Agent 的设计方案，包括事件收件箱、定时器、长期记忆和待批准暂停机制。但 Sympo 是用户在场时才协同工作的工具，阶段规则本身就是为了防止 AI 越过人提前行动。后台常驻不仅带来成本和隐私顾虑，也容易让用户失去掌控感。",
             "最终我只吸收了其中的分工思路，而这些机制在 Sympo 中大多已有对应：草稿机制相当于「暂停待批」，回到应用时的简报相当于「发件箱」。唯一值得引入的定时功能，是到期提醒复查测试结果。若将来确有必须在应用关闭时执行的任务，再另行评估。",
@@ -563,7 +562,7 @@ export const galleryConfig: GalleryConfig = {
           label: "当前进展",
           tone: "reflection",
           paragraphs: [
-            "Sympo 官网于 2026 年 11 月 27 日上线，macOS 首版于 11 月 28 日发布，Windows 版本已完成适配；目前已有 10 家一人公司（OPC）参与内测。浏览器 demo 可直接体验：画板中预置了一个 AI 剪辑 Agent 的既有决策，加入一条新的内测反馈后，可以看到四个角色如何重新核查该决策，最终由用户决定维持原方案还是重新选择。demo 回放的是一次真实运行录制（本地 Qwen3.5 9B，2026 年 11 月 29 日），并非人工编写的模拟数据。",
+            "Sympo 官网与 macOS 首版已于 2026 年 11 月底上线，Windows 版本已完成适配，目前有 10 家一人公司参与内测。在线 demo 可直接体验：画板中预置了一个 AI 剪辑 Agent 的既有决策，加入一条新的内测反馈后，四个 AI 角色会重新核查该决策，最终由用户决定维持原方案还是重新选择。",
           ],
         },
       ],
@@ -1174,7 +1173,7 @@ export const aboutConfig: AboutConfig = {
 
 export const footerConfig: FooterConfig = {
   visionText:
-    "如果您的团队正在推进 AI\u00A0Agent 产品、寻找产品负责人，欢迎与我联系。",
+    "欢迎探讨 AI\u00A0Agent 产品机会，或交流企业 AI 落地合作。",
   brandName: "HUA LINFENG",
   columns: [
     {
@@ -1200,7 +1199,6 @@ export const footerConfig: FooterConfig = {
       heading: "驻地与教育",
       entries: [
         { text: "中国上海", icon: "pin" },
-        { text: "高中与本科均在美国就读", icon: "globe" },
         { text: "CCA 工业设计学士，辅修人机交互", icon: "school" },
       ],
     },
@@ -1352,7 +1350,7 @@ export const workflowConfig: WorkflowConfig = {
   reviewNote: "云端不可用时怎么办？",
   reworkLine: "补充：云端不可用时如实提示",
   criteria: ["否决的方向保留理由", "出现新证据时提示重评"],
-  productCaption: "Sympo macOS 版，2026.11.28 首次上线",
+  productCaption: "Sympo macOS 桌面端",
   aria: "以 Sympo 为例：七条零散念头经 ChatGPT 追问，三条关于工具和模型的假设被划掉，剩下的指向真问题：对话一长，敲定的结论和否决的理由就被淹没了。问题被整理为需求说明，包含用户、问题、需求与验收标准，再拆分为四项任务，分别交给 ChatGPT、Claude Code、Codex 与 Gemini，按不同推理深度仅读取所需项目上下文。验收时，Codex 的任务因缺少云端不可用时的处理被退回，补充后通过。最终交付 Sympo 决策面板，两条验收标准均在界面中落地并由我验收。",
 }
 
@@ -1368,10 +1366,10 @@ export const sympoConfig: SympoConfig = {
   ],
   milestonesLabel: "进展",
   milestones: [
-    { date: "2026.11.27", title: "官网上线", notes: ["sympoai.com"], gap: "1 天" },
-    { date: "2026.11.28", title: "MVP 上线", notes: ["macOS 首版，自 11 月 24 日开工用时 4 天"] },
-    { date: "2026.12", title: "Windows 版本完成适配" },
-    { date: "截至 2026.12", title: "内测中", notes: ["已有 10 家一人公司（OPC）参与内测"], now: true },
+    { date: "2026.11.27", title: "官网上线", notes: ["sympoai.com"] },
+    { date: "2026.11.28", title: "macOS 首版上线", notes: ["桌面端 MVP"] },
+    { date: "2026.12", title: "Windows 版本适配" },
+    { date: "当前", title: "内测中", notes: ["10 家一人公司参与内测"], now: true },
   ],
   lede: [
     "这个项目源于我自己的使用痛点：用 AI 推演复杂问题时，对话越长，脉络越容易散乱。聊天窗口只能线性向下滚动，敲定的结论与否决的方案很快被淹没，换一个窗口，AI 又会把旧建议重新提一遍。",
@@ -1388,7 +1386,7 @@ export const sympoConfig: SympoConfig = {
   siteLabel: "官网",
   demoHref: "https://sympo-demo.pages.dev/",
   demoLabel: "体验 demo",
-  demoNote: "demo 回放来自一次真实运行录制：本地 Qwen3.5 9B，2026 年 11 月 29 日。",
+  demoNote: "",
   sourceHref: "https://github.com/hlf2010-art/Vellum",
   sourceLabel: "GitHub",
   caseLabel: "阅读完整案例",
@@ -1437,7 +1435,7 @@ export const sympoConfig: SympoConfig = {
   logTitle: "几个关键决策",
   log: [
     {
-      date: "2026.11.18",
+      date: "边界",
       title: "暂不做 24 小时常驻 Agent",
       body: "我系统研究过常驻后台 Agent 的架构实践。但 Sympo 是用户在场时才协同工作的工具，后台常驻不仅带来成本与隐私顾虑，也容易削弱掌控感。最终我只吸收了其中的角色分工思路；若将来确有必须在应用关闭时执行的任务，再另行评估。",
     },
