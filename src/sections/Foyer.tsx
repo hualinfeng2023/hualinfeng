@@ -3,12 +3,7 @@ import { useConfigs } from '../i18n-hooks';
 import { publicAsset } from '../lib/publicAsset';
 import { keepWords } from '../lib/keepWords';
 
-/**
- * The foyer: one centred statement that fits the first screen. Headline,
- * two lines of summary, the actions, and the record a recruiter checks first
- * (current role, education, what Mars is looking for). The work itself starts
- * one scroll down, so nothing here competes with it.
- */
+/** Keep the opening statement focused on the current role. Projects follow in the gallery. */
 export default function Foyer({ revealed = true }: { revealed?: boolean }) {
   const { heroConfig, experienceConfig } = useConfigs();
 

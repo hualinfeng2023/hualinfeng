@@ -5,7 +5,7 @@
       "name": "华临风",
       "siteName": "华临风 HUA LINFENG",
       "jobTitle": "资深数字专家",
-      "description": "BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验，专注 AI Agent 产品，从定义到落地。",
+      "description": "BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验，打造能解决企业真实业务问题的智能体工作流。",
       "knowsAbout": [
         "AI Agent 产品设计",
         "多 Agent 协作",
@@ -20,7 +20,7 @@
       "name": "Linfeng Hua",
       "siteName": "Linfeng Hua",
       "jobTitle": "Senior Digital Expert",
-      "description": "Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design, taking AI Agent products from framing to launch.",
+      "description": "Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design, building AI agent workflows that solve real business problems.",
       "knowsAbout": [
         "AI agent product design",
         "Multi-agent collaboration",
@@ -61,14 +61,14 @@
       "locale": "zh",
       "kind": "home",
       "title": "华临风 HUA LINFENG｜BCG 资深数字专家，AI Agent 产品设计与交付",
-      "description": "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。专注 AI Agent 产品，从定义到落地；让 AI 融入工作流，把决策权留给人。常驻上海。"
+      "description": "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。打造能解决企业真实业务问题的智能体工作流。常驻上海。"
     },
     {
       "path": "/en",
       "locale": "en",
       "kind": "home",
       "title": "Linfeng Hua｜Senior Digital Expert, AI Agent Products",
-      "description": "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. Designing and shipping AI Agent products from framing to launch, including Sympo. Based in Shanghai."
+      "description": "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. I build AI agent workflows that solve real business problems. Based in Shanghai."
     },
     {
       "path": "/zh/about",
