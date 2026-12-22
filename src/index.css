@@ -2323,10 +2323,10 @@ html { scrollbar-color: rgba(237, 234, 227, 0.18) transparent; scrollbar-width: 
 @media (max-width: 640px) {
   .foyer.foyer-center { min-height: 0; padding: 112px 20px 56px; text-align: left; }
   .foyer-more { align-self: flex-start; }
-  .foyer-center .foyer-copy { align-items: stretch; }
+  .foyer-center .foyer-copy { width: 100%; align-items: stretch; }
   .foyer-center .foyer-title,
   :lang(en) .foyer-center .foyer-title { align-items: flex-start; font-size: clamp(34px, 10vw, 46px); }
-  .foyer-center .foyer-body { margin-top: 20px; }
+  .foyer-center .foyer-body { margin: 20px 0 0; }
   .foyer-center .foyer-body p { font-size: 15px; line-height: 1.7; }
   .foyer-center .foyer-facts { margin-top: 28px; column-gap: 0; }
   .foyer-fact { padding-right: 14px; }
@@ -2346,7 +2346,7 @@ html { scrollbar-color: rgba(237, 234, 227, 0.18) transparent; scrollbar-width: 
   .foyer-exhibit { transform: none; }
 }
 .foyer-center .foyer-title,
-:lang(en) .foyer-center .foyer-title { font-size: clamp(44px, 5.7vw, 92px); }
+:lang(en) .foyer-center .foyer-title { font-size: clamp(40px, 5.7vw, 80px); }
 .foyer-center .foyer-body p,
 .foyer-fact dd { text-wrap: pretty; }
 :lang(zh) .foyer-fact dd { word-break: keep-all; overflow-wrap: anywhere; }
@@ -2465,8 +2465,7 @@ html[lang^="en"] .coda-line { max-width: 22em; font-size: clamp(28px, 3.5vw, 52p
 }
 .kw { white-space: nowrap; }
 
-/* Hero, lighter: headline, two lines, two buttons, then the record as a
-   ledger. All of it fits the first screen; the work starts below. */
+/* Hero: headline, current role and two buttons. */
 .foyer-center .foyer-body p { font-size: 18px; color: var(--paper-mid); }
 .foyer-center .foyer-actions { margin-top: 36px; }
 .foyer-center .foyer-ledger { max-width: 960px; margin: clamp(44px, 7vh, 72px) auto 0; }
@@ -3185,16 +3184,17 @@ html[lang^="en"] .coda-line { max-width: 22em; font-size: clamp(28px, 3.5vw, 52p
 @media (prefers-reduced-motion: reduce) {
   .mark-line { transform: none !important; animation: none !important; }
 }
-/* the positioning headline: English runs longer, so it sets a step smaller
-   to keep "I build AI agents" on one line; on phones the
-   Chinese sets small enough that each headline line stays unbroken */
-:lang(en) .foyer-center .foyer-title { font-size: clamp(40px, 4.9vw, 78px); }
+/* Fit two lines on larger screens and balance wrapped phrases on phones. */
+:lang(en) .foyer-center .foyer-title { font-size: clamp(35px, 4.9vw, 70px); }
 @media (min-width: 1024px) and (max-height: 780px) {
   :lang(en) .foyer-center .foyer-title { font-size: clamp(38px, 4.4vw, 66px); }
 }
 @media (max-width: 640px) {
-  :lang(zh) .foyer-center .foyer-title { font-size: clamp(27px, 8vw, 40px); }
-  :lang(en) .foyer-center .foyer-title { font-size: clamp(30px, 9vw, 42px); }
+  :lang(zh) .foyer-center .foyer-title { font-size: clamp(30px, 9vw, 44px); }
+  :lang(en) .foyer-center .foyer-title { font-size: clamp(23px, 7.5vw, 42px); }
+  .foyer-title .mask-line { max-width: 100%; text-wrap: balance; }
+  /* Wrapped words would otherwise rise through the line below. */
+  .foyer.is-lit .mw { animation-name: rise-sm; }
 }
 .mw-keep { white-space: nowrap; }
 :lang(zh) .foyer-center .foyer-body { max-width: 48em; }

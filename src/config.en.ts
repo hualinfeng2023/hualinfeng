@@ -24,7 +24,7 @@ export const siteConfig: SiteConfig = {
   language: "en",
   siteTitle: "Linfeng Hua｜Senior Digital Expert, AI Agent Products",
   siteDescription:
-    "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. Designing and shipping AI Agent products from framing to launch, including Sympo. Based in Shanghai.",
+    "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. I build AI agent workflows that solve real business problems. Based in Shanghai.",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -42,13 +42,10 @@ export const navigationConfig: NavigationConfig = {
 export const heroConfig: HeroConfig = {
   wordmarkText: "LINFENG HUA",
   eyebrow: "",
-  titleLine1: "AI Agent products,",
-  titleLine2: "from framing to launch.",
-  titleMark: "framing to launch",
-  paragraphs: [
-    "Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini.",
-    "Bringing AI into real workflows while keeping decisions with people.",
-  ],
+  titleLine1: "I build AI agent workflows",
+  titleLine2: "that solve real business problems.",
+  titleMark: "AI agent workflows",
+  paragraphs: ["Senior Digital Expert at BCG"],
   resumeLabel: "Download résumé",
   ctaText: "View work",
   ctaTargetId: "gallery",

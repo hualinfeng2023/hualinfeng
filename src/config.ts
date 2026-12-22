@@ -388,7 +388,7 @@ export const siteConfig: SiteConfig = {
   language: "zh-CN",
   siteTitle: "华临风 HUA LINFENG｜BCG 资深数字专家，AI Agent 产品设计与交付",
   siteDescription:
-    "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。专注 AI Agent 产品，从定义到落地；让 AI 融入工作流，把决策权留给人。常驻上海。",
+    "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。打造能解决企业真实业务问题的智能体工作流。常驻上海。",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -406,13 +406,10 @@ export const navigationConfig: NavigationConfig = {
 export const heroConfig: HeroConfig = {
   wordmarkText: "华临风 HUA LINFENG",
   eyebrow: "",
-  titleLine1: "专注 AI Agent 产品，",
-  titleLine2: "从定义到落地。",
-  titleMark: "定义到落地",
-  paragraphs: [
-    "BCG 资深数字专家，前凯捷高级数字产品经理。",
-    "让 AI 融入工作流，把决策权留给人。",
-  ],
+  titleLine1: "打造能解决企业真实业务问题的",
+  titleLine2: "智能体工作流。",
+  titleMark: "智能体工作流",
+  paragraphs: ["BCG 资深数字专家"],
   resumeLabel: "下载简历",
   ctaText: "查看作品",
   ctaTargetId: "gallery",
