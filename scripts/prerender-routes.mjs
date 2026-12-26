@@ -63,7 +63,15 @@ function preloadsFor(route) {
   /* English pages wait for their copy before the first render. */
   if (route.locale === 'en') visit('src/config.en.ts');
   const view = VIEW_FOR_KIND[route.kind];
-  if (view) visit(view);
+  if (view) {
+    // Rollup can promote a route module to a shared chunk, which Vite keys
+    // by output filename instead of source path. Preload its imports too.
+    const prefix = 'assets/' + path.basename(view, '.tsx') + '-';
+    const key = buildManifest[view] ? view : Object.keys(buildManifest).find(
+      (id) => buildManifest[id].file.startsWith(prefix) && buildManifest[id].file.endsWith('.js')
+    );
+    if (key) visit(key);
+  }
   // This case renders the dashboard as its first visible poster.
   if (route.projectId === 'manufacturing-copilot') visit('src/components/copilot/CopilotDashboard.tsx');
   return [...files];

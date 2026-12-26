@@ -41,6 +41,9 @@ for (const route of manifest.routes) {
   if (route.kind === 'work' && !html.includes(route.locale === 'zh' ? '>问题<' : '>Problem<')) {
     throw new Error(`Missing case summary for ${route.path}`);
   }
+  if (route.kind === 'work' && !html.includes('rel="modulepreload" crossorigin href="/assets/ProjectDetail-')) {
+    throw new Error(`Case view would load in a second network round trip on ${route.path}`);
+  }
 }
 
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
