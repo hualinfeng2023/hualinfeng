@@ -101,6 +101,10 @@ if (!displayFace) throw new Error('Missing Geist display face for case opening')
 const openingStyles = `<style id="case-opening-styles">
       body{margin:0;font-kerning:normal;font-feature-settings:'kern' 1,'liga' 1;text-rendering:optimizeLegibility}
       .pd-opening{font-family:'Geist','Noto Sans SC','PingFang SC',sans-serif}
+      .pd-opening h1{word-break:keep-all;text-wrap:balance}
+      .pd-opening p{text-wrap:pretty}
+      :lang(zh) .pd-opening h1{word-break:normal;line-break:strict}
+      :lang(zh) .pd-opening p{text-wrap:wrap;line-break:strict}
       ${displayFace}
       ${headingCss}
     </style>
@@ -109,16 +113,20 @@ const openingStyles = `<style id="case-opening-styles">
 function renderRoute(route) {
   const readable = hasStaticHeading(route.projectId);
   const preloads = preloadsFor(route)
-    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}"${readable ? ' fetchpriority="low"' : ''}>`)
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
     .join('\n    ');
-  const html = applyRouteHead(template, manifest, route);
-  const page = readable
-    ? html.replace('<script type="module"', '<script type="module" fetchpriority="low"')
-      .replace('<link rel="stylesheet" crossorigin', '<link rel="preload" as="style" data-case-styles fetchpriority="low" crossorigin')
-      .replace('</head>', openingStyles + '\n  </head>')
-    : html;
-  return page
-    .replace('</head>', preloads ? `  ${preloads}\n  </head>` : '</head>')
+  let html = applyRouteHead(template, manifest, route);
+  let hints = preloads;
+  if (readable) {
+    // Keep the interactive imports together but leave bandwidth for the
+    // actual heading first. No inline script or CSP exception is required.
+    html = html
+      .replace(/<script type="module" crossorigin src="(\/assets\/index-[^"]+\.js)">/, '<script type="module" src="/case-entry.js" data-case-entry="$1">')
+      .replace('<link rel="stylesheet" crossorigin', '<link rel="preload" as="style" data-case-styles crossorigin');
+    hints = `${openingStyles}\n    <template id="case-modules">${preloads}</template>`;
+  }
+  return html
+    .replace('</head>', hints ? `  ${hints}\n  </head>` : '</head>')
     .replace('<div id="root"></div>', `<div id="root">${staticPageContent(route)}</div>`);
 }
 

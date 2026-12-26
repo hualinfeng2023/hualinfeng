@@ -43,7 +43,9 @@ for (const route of manifest.routes) {
   }
   if (route.projectId === 'manufacturing-copilot') {
     const opening = html.match(/<div class="pd-opening">([\s\S]+?)<\/div>/)?.[1] ?? '';
-    if (!html.includes('data-case-styles') || !html.includes('id="case-opening-styles"') ||
+    await required(path.join(dist, 'case-entry.js'));
+    if (!html.includes('data-case-entry="/assets/index-') || !html.includes('<template id="case-modules">') ||
+        !html.includes('data-case-styles') || !html.includes('id="case-opening-styles"') ||
         !html.includes('class="pd-readable"') || !opening.includes('<h1 ') ||
         !opening.includes('pd-subtitle') || opening.includes('pd-rise') ||
         html.includes('rel="modulepreload" crossorigin href="/assets/CopilotDashboard-')) {
