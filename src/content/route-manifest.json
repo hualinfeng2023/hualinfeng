@@ -118,7 +118,7 @@
       "kind": "work",
       "projectId": "manufacturing-copilot",
       "title": "智造 Copilot｜华临风作品集",
-      "description": "我参与筛选了排产和工艺调参两个试点，明确由 AI 提出建议、现场人员确认。客户验证后批准项目进入 MVP 阶段。"
+      "description": "我参与筛选了排产和工艺调参两个试点，明确由 AI 提出建议、现场人员确认。两项试点均获客户批准。"
     },
     {
       "path": "/en/work/manufacturing-copilot",
@@ -126,7 +126,7 @@
       "kind": "work",
       "projectId": "manufacturing-copilot",
       "title": "Manufacturing Copilot｜Linfeng Hua Portfolio",
-      "description": "I helped select scheduling and process tuning for two pilots. Operators reviewed AI suggestions. The client validated the concept and approved an MVP."
+      "description": "I helped select scheduling and process tuning for two pilots. Operators reviewed AI suggestions. The client approved both pilots."
     },
     {
       "path": "/zh/work/briefing-agent",

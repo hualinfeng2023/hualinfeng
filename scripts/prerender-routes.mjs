@@ -64,6 +64,8 @@ function preloadsFor(route) {
   if (route.locale === 'en') visit('src/config.en.ts');
   const view = VIEW_FOR_KIND[route.kind];
   if (view) visit(view);
+  // This case renders the dashboard as its first visible poster.
+  if (route.projectId === 'manufacturing-copilot') visit('src/components/copilot/CopilotDashboard.tsx');
   return [...files];
 }
 

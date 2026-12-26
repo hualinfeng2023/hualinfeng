@@ -8,6 +8,8 @@
 
 .ws-section {
   position: relative;
+  /* The animated paper can extend past the viewport. Keep the pin sticky. */
+  overflow-x: clip;
   padding: clamp(104px, 15vh, 168px) 6vw clamp(64px, 9vh, 104px);
   background: linear-gradient(180deg, transparent 0, var(--ink) 140px, var(--ink) calc(100% - 160px), transparent 100%);
 }

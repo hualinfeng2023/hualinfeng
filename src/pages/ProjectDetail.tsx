@@ -90,7 +90,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
      the facade and the live stage are pixel-identical in style. */
   const demo =
     project.id === 'manufacturing-copilot'
-      ? { label: projectDetailConfig.demoLabel, node: <Suspense fallback={null}><CopilotDashboard mode="interactive" /></Suspense>, poster: <Suspense fallback={null}><CopilotDashboard mode="showcase" progress={1} /></Suspense> }
+      ? { label: projectDetailConfig.demoLabel, node: <Suspense fallback={null}><CopilotDashboard mode="interactive" /></Suspense>, poster: <Suspense fallback={<div style={isMobile ? { minHeight: 460 } : { aspectRatio: '1120 / 667' }} />}><CopilotDashboard mode="showcase" progress={1} /></Suspense> }
       : project.id === 'recruiting-platform'
         ? { label: projectDetailConfig.recruitingDemoLabel, node: <Suspense fallback={null}><RecruitingInteractive /></Suspense>, poster: <Suspense fallback={null}><RecruitingBoard progress={1} /></Suspense> }
         : project.id === 'briefing-agent'

@@ -56,10 +56,15 @@ export default async function handler(req, res) {
     return;
   }
 
+  const client = new AbortController();
+  res.once('close', () => {
+    if (!res.writableEnded) client.abort();
+  });
   let upstream;
   try {
-    upstream = await callUpstreamWithFallback(apiKey, lang, messages);
+    upstream = await callUpstreamWithFallback(apiKey, lang, messages, client.signal);
   } catch {
+    if (client.signal.aborted) return;
     res.status(502).json({ error: 'upstream_unreachable' });
     return;
   }

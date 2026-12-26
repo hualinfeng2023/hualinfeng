@@ -42,6 +42,14 @@
   .foyer-cases a { gap: 12px; grid-template-columns: 80px minmax(0, 1fr); }
   .foyer-cases strong { font-size: 15px; }
 }
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) {
+  .foyer.foyer-center {
+    min-height: 0;
+    padding-block: clamp(136px, 16svh, 196px) 56px;
+  }
+  .foyer-cases { margin-top: 56px; }
+  #gallery .sympo--home .sympo-intro { margin-top: 48px; }
+}
 @media (max-width: 767px) {
   .foyer-cases { grid-template-columns: 1fr; gap: 0; margin-top: 36px; max-width: 500px; }
   .foyer-cases a { padding: 16px 0; grid-template-columns: clamp(72px, 22vw, 104px) minmax(0, 1fr); gap: 14px; }
