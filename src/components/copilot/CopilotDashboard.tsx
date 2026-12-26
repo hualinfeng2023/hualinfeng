@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SendHorizonal, ChevronRight, Check, MousePointer2, Package, History, ScanSearch, ClipboardList, CalendarClock, Factory, GitCompareArrows, LockKeyhole, Sparkles, CircleAlert, RefreshCw, LayoutGrid, Wrench, Activity, Route, ArrowUpRight, ShieldCheck, Users } from 'lucide-react';
 import { useIsMobile } from '../../hooks/useIsMobile';
+import { useLang } from '../../i18n-hooks';
 import StageFrame from '../StageFrame';
 import { C, FONT, card, ALERTS, STEPS, FLOWS, SUGGESTIONS, SHOWCASE, REJECT_REASON_CHIPS } from './copilotData';
 import type { ChatMsg, RiskAlert } from './copilotData';
@@ -446,6 +447,7 @@ function MsgBubble({
              collapses out of the bubble — the decision is already history */
           <div
             className="copilot-msg-actions"
+            inert={actionsGone}
             style={{
               display: 'flex', gap: 8, flexWrap: 'wrap', overflow: 'hidden',
               marginTop: actionsGone ? 0 : 8,
@@ -552,7 +554,7 @@ interface WbState {
     impact?: { batch: string; scope: string };
   } | null;
   record: { id: string; operator: string; time: string; batch: string } | null;
-  status: 'idle' | 'investigating' | 'proposed' | 'accepted' | 'rejected' | 'rolledback';
+  status: 'idle' | 'investigating' | 'proposed' | 'accepted' | 'rejected' | 'withdrawn';
   reason?: string;
 }
 
@@ -572,6 +574,7 @@ const BODY_H = 620;
     wrap), so the two stages can never drift apart. */
 function CopilotWindowBar() {
   const isMobile = useIsMobile();
+  const { lang } = useLang();
   return (
     <div
       style={{
@@ -585,8 +588,9 @@ function CopilotWindowBar() {
       {['#E5484D', '#E8C35A', '#2FD4A7'].map((c) => (
         <span key={c} style={{ width: 10, height: 10, borderRadius: 5, background: c, opacity: 0.85 }} />
       ))}
-      <span className="copilot-brand" style={{ marginLeft: 10, fontSize: 11, color: C.textMid, letterSpacing: '0.08em' }}>
-        智造 AI Copilot<span className="copilot-brand-cap"> · 生產智能工作台</span>
+      <span className="copilot-brand" lang={lang} style={{ marginLeft: 10, fontSize: 11, color: C.textMid, letterSpacing: '0.08em' }}>
+        {lang === 'en' ? 'Copilot · Sample data' : '智造 AI Copilot · 模拟数据'}
+        <span className="copilot-brand-cap">{lang === 'en' ? ' · No device control' : ' · 未连接设备'}</span>
       </span>
       <span className="copilot-systime-board copilot-systime" style={{ marginLeft: 'auto', fontSize: 10, color: C.textLow, letterSpacing: '0.08em' }}>
         系統時間：2023-12-22, 15:22
@@ -646,6 +650,7 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
   const p = progress;
 
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
+  const [acted, setActed] = useState<Set<number>>(new Set());
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   /* -1 = idle; 0..THINK_STEPS.length-1 = thinking pipeline in progress */
@@ -662,9 +667,12 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
   const boardRef = useRef<HTMLDivElement>(null);
   const firstSolveRef = useRef<HTMLButtonElement>(null);
   const [solveAnchor, setSolveAnchor] = useState<{ x: number; y: number } | null>(null);
+  // Only the walkthrough's first click tracks the alert. The finished cover
+  // and mobile layout never need a synchronous measurement or resize listener.
+  const trackSolve = !interactive && !isMobile && p < 0.48;
 
   useEffect(() => {
-    if (interactive) return;
+    if (!trackSolve) return;
     const measure = () => {
       const btn = firstSolveRef.current;
       const board = boardRef.current;
@@ -685,7 +693,7 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
       ro.disconnect();
       window.removeEventListener('resize', measure);
     };
-  }, [interactive]);
+  }, [trackSolve]);
 
   /* scripted conversation choreography — full multi-round resolution story:
      spotlight → user asks → analysis steps tick off → diagnosis → params
@@ -720,7 +728,11 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
     if (thinkTimerRef.current) window.clearInterval(thinkTimerRef.current);
   }, []);
 
-  const pushAi = (full: ChatMsg) => {
+  const pushAi = (reply: ChatMsg) => {
+    // A new proposal supersedes the previous plan and its decision buttons.
+    if (reply.params) setActed(new Set(msgs.keys()));
+    const batch = wb.plan?.impact?.batch;
+    const full = reply.record && batch ? { ...reply, record: { ...reply.record, batch } } : reply;
     if (timerRef.current) window.clearInterval(timerRef.current);
     if (thinkTimerRef.current) window.clearInterval(thinkTimerRef.current);
     setTyping(true);
@@ -754,6 +766,7 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
             setWb((w) => ({
               ...w,
               plan: { params: full.params!, note: full.note, impact: full.impact },
+              record: null,
               status: 'proposed',
               reason: undefined,
             }));
@@ -769,11 +782,12 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
     if (!flow) return;
     const [u, ai] = flow;
     setMsgs((m) => [...m, u]);
-    window.setTimeout(() => pushAi(ai), 350);
+    pushAi(ai);
   };
 
   const handleSolve = (a: RiskAlert) => {
     if (typing) return;
+    setActed(new Set(msgs.keys()));
     setStep(1);
     setWb({ alert: a, plan: null, record: null, status: 'investigating' });
     runFlow(FLOWS[a.id] ? a.id : 'generic_alerts');
@@ -783,11 +797,9 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
      option set is history — it collapses away instead of lingering.
      Decision-type actions (also reachable from the workbench artifact)
      consume every outstanding option set, not just one bubble's. */
-  const [acted, setActed] = useState<Set<number>>(new Set());
-
   const handleAction = (a: string, msgIndex?: number) => {
     if (typing) return;
-    if (['採納建議', '否決建議', '一鍵回滾'].includes(a) || REJECT_REASON_CHIPS.includes(a)) {
+    if (['採納建議', '否決建議', '撤銷採納'].includes(a) || REJECT_REASON_CHIPS.includes(a)) {
       setActed((s) => new Set([...s, ...msgs.keys()]));
     } else if (msgIndex !== undefined) {
       setActed((s) => new Set(s).add(msgIndex));
@@ -796,29 +808,32 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
       setStep(3);
       setWb((w) => ({ ...w, status: 'accepted' }));
       setMsgs((m) => [...m, { role: 'user', text: '採納建議' }]);
-      window.setTimeout(() => pushAi(FLOWS.accepted[0]), 300);
-    } else if (a === '一鍵回滾') {
-      setWb((w) => ({ ...w, status: 'rolledback' }));
-      setMsgs((m) => [...m, { role: 'user', text: '一鍵回滾' }]);
-      window.setTimeout(() => pushAi(FLOWS.rollback[0]), 300);
-    } else if (a === '查看發送記錄') {
-      setMsgs((m) => [...m, { role: 'user', text: '查看發送記錄' }]);
-      window.setTimeout(() => pushAi(FLOWS.records[0]), 300);
+      pushAi(FLOWS.accepted[0]);
+    } else if (a === '撤銷採納') {
+      setWb((w) => ({ ...w, status: 'withdrawn' }));
+      setMsgs((m) => [...m, { role: 'user', text: a }]);
+      pushAi(FLOWS.withdraw[0]);
+    } else if (a === '查看決策記錄' && wb.record) {
+      setMsgs((m) => [...m, { role: 'user', text: a }]);
+      pushAi({ role: 'ai', text: wbTaskText(wb), record: wb.record });
+    } else if (a === SHOWCASE.followUp.user) {
+      setMsgs((m) => [...m, { role: 'user', text: a }]);
+      pushAi({ role: 'ai', text: SHOWCASE.followUp.ai, actions: ['採納建議', '否決建議'] });
     } else if (a === '處理高風險預警') {
       handleSolve(ALERTS[0]);
     } else if (a === '否決建議') {
       setMsgs((m) => [...m, { role: 'user', text: a }]);
-      window.setTimeout(() => pushAi(FLOWS.rejecting[0]), 300);
+      pushAi(FLOWS.rejecting[0]);
     } else if (REJECT_REASON_CHIPS.includes(a)) {
       setWb((w) => ({ ...w, status: 'rejected', reason: a }));
       setMsgs((m) => [...m, { role: 'user', text: a }]);
-      window.setTimeout(() => pushAi(FLOWS.rejected[0]), 300);
+      pushAi(FLOWS.rejected[0]);
     } else if (a === '重新生成一版') {
       setMsgs((m) => [...m, { role: 'user', text: a }]);
-      window.setTimeout(() => pushAi(FLOWS.generic_plan[1]), 300);
+      pushAi(FLOWS.generic_plan[1]);
     } else {
       setMsgs((m) => [...m, { role: 'user', text: a }]);
-      window.setTimeout(() => pushAi(FLOWS.fallback[0]), 300);
+      pushAi(FLOWS.fallback[0]);
     }
   };
 
@@ -827,12 +842,16 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
     if (!text || typing) return;
     setInput('');
     setMsgs((m) => [...m, { role: 'user', text }]);
+    if (/短射|short shot/i.test(text)) {
+      pushAi({ role: 'ai', text: SHOWCASE.followUp.ai });
+      return;
+    }
     let key = 'fallback';
     if (/飛邊|933008/.test(text)) key = 'a1';
     else if (/長度|933010|排查/.test(text)) key = 'a2';
     else if (/方案|調參|生成/.test(text)) key = 'generic_plan';
     else if (/高風險|預警|警報/.test(text)) key = 'generic_alerts';
-    window.setTimeout(() => pushAi(FLOWS[key][1] ?? FLOWS.fallback[0]), 350);
+    pushAi(FLOWS[key][1] ?? FLOWS.fallback[0]);
   };
 
   const showcaseMsgs = useMemo<ChatMsg[]>(() => {
@@ -904,6 +923,7 @@ export default function CopilotDashboard({ mode, progress = 1 }: Props) {
     <StageFrame fullWidth>
     <div
       ref={boardRef}
+      lang="zh-Hant"
       style={{
         position: 'relative',
         fontFamily: FONT,
@@ -1170,7 +1190,7 @@ const TASK_STEPS = ['排查', '方案', '決策', '留痕'];
 function wbLampColor(status: WbState['status']) {
   switch (status) {
     case 'proposed':
-    case 'rolledback': return C.warn;
+    case 'withdrawn': return C.warn;
     case 'rejected': return C.danger;
     case 'idle': return C.textLow;
     default: return C.teal;
@@ -1181,7 +1201,7 @@ function wbStepIndex(status: WbState['status']) {
   switch (status) {
     case 'investigating': return 0;
     case 'proposed': return 1;
-    case 'rolledback': return 2;
+    case 'withdrawn':
     case 'accepted':
     case 'rejected': return 3;
     default: return -1;
@@ -1193,9 +1213,9 @@ function wbTaskText(wb: WbState) {
     case 'idle': return '選擇一條預警，開始排查';
     case 'investigating': return `排查中 · 機臺 ${wb.alert?.machine ?? ''}`;
     case 'proposed': return '方案已生成 · 等待您的決策';
-    case 'accepted': return '已採納 · 進入發送記錄';
+    case 'accepted': return '已採納 · 等待現場確認';
     case 'rejected': return '已否決 · 理由已歸檔';
-    case 'rolledback': return '已回滾至原參數';
+    case 'withdrawn': return '已撤銷採納 · 機臺參數未變更';
   }
 }
 
@@ -1224,11 +1244,12 @@ function InteractiveCopilot({
   const stamp =
     wb.status === 'accepted' ? { t: '已採納', c: C.teal }
     : wb.status === 'rejected' ? { t: `已否決${wb.reason ? ` · ${wb.reason}` : ''}`, c: C.danger }
-    : wb.status === 'rolledback' ? { t: '已回滾', c: C.warn }
+    : wb.status === 'withdrawn' ? { t: '已撤銷', c: C.warn }
     : null;
 
   return (
     <div
+      lang="zh-Hant"
       style={{
         position: 'relative',
         fontFamily: FONT,
@@ -1486,7 +1507,7 @@ function InteractiveCopilot({
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10.5, color: C.teal, letterSpacing: '0.08em', flexWrap: 'wrap' }}>
                 <History size={11} /> 決策留痕&nbsp;·&nbsp;{wb.record.id}
-                {wb.status === 'rolledback' && (
+                {wb.status === 'withdrawn' && (
                   <span style={{
                     fontSize: 10, color: C.warn, background: C.warnDim,
                     border: `1px solid ${C.warn}55`, borderRadius: 6, padding: '2px 8px',

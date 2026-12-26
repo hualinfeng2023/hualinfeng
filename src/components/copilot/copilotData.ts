@@ -88,7 +88,7 @@ export const ALERTS: RiskAlert[] = [
   },
 ];
 
-export const STEPS = ['基本信息', '查看周邊', '參數調整', '發送記錄'];
+export const STEPS = ['基本信息', '查看周邊', '調參建議', '決策記錄'];
 
 export interface ChatMsg {
   role: 'user' | 'ai';
@@ -114,7 +114,7 @@ export const SHOWCASE = {
     '比對 PE 材料工藝窗口',
   ],
   diagnosis: {
-    text: '飛邊出現前，射出壓力峰值偏高且鎖模力接近下限。結合歷史相似案例（命中率 87%），建議如下調整：',
+    text: '飛邊出現前，射出壓力峰值偏高，鎖模力接近下限。參考同模具的歷史案例，建議您核對以下參數：',
     params: [
       { label: '射出壓力', from: '57 Mpa', to: '52 Mpa' },
       { label: '熔體溫度', from: '237 °C', to: '233 °C' },
@@ -125,14 +125,14 @@ export const SHOWCASE = {
   },
   followUp: {
     user: '降壓會不會造成短射？',
-    ai: '有此風險，幅度約 0.3%。建議首件全檢並觀察 3 個週期——若短射發生率超過 0.5%，系統將自動回滾至原參數並通知您。',
+    ai: '有可能。請先核對首件檢查結果。若發現短射，由現場工程師判斷是否恢復原參數。我只能提供建議，無法更改機臺設定。',
     actions: ['採納建議', '繼續追問'],
   },
   acceptUser: '採納建議',
   accepted: {
-    text: '已記錄您的決策，參數調整單已生成並進入「發送記錄」。執行結果將回填知識庫，成為可複用的調參經驗。',
+    text: '已記錄您採納的建議。機臺參數未變更，是否調整由現場工程師確認。',
     record: { id: 'ADJ-20231222-047', operator: '李師傅', time: '2023-12-22 15:24', batch: 'PE_96624' },
-    actions: ['一鍵回滾', '查看發送記錄'],
+    actions: ['撤銷採納', '查看決策記錄'],
   },
 };
 
@@ -143,22 +143,16 @@ export const FLOWS: Record<string, ChatMsg[]> = {
     { role: 'user', text: '機臺 NO.933008 的飛邊問題怎麼處理？' },
     {
       role: 'ai',
-      text: '已調取 NO.933008 近 2 小時的工藝曲線。飛邊出現前，射出壓力峰值偏高且鎖模力接近下限。結合歷史相似案例（命中率 87%），建議如下調整：',
-      params: [
-        { label: '射出壓力', from: '57 Mpa', to: '52 Mpa' },
-        { label: '熔體溫度', from: '237 °C', to: '233 °C' },
-        { label: '鎖模力確認', from: '未校驗', to: '重新校驗' },
-      ],
-      note: '依據：過去 90 天同模具 14 起飛邊案例 · 影響範圍：僅當前任務 PE_96624 · 風險提示：降壓可能增加短射風險，建議首件全檢。',
-      impact: { batch: 'PE_96624', scope: '當前任務 · 預計 1,200 件' },
-      actions: ['採納建議', '否決建議', '繼續追問'],
+      ...SHOWCASE.diagnosis,
+      text: '已調取 NO.933008 近 2 小時的工藝曲線。' + SHOWCASE.diagnosis.text,
+      actions: ['採納建議', '否決建議', SHOWCASE.followUp.user],
     },
   ],
   a2: [
     { role: 'user', text: 'NO.933010 成品長度逼近下限，幫我排查。' },
     {
       role: 'ai',
-      text: '成品長度在 40 分鐘內持續偏移 0.12mm，趨勢與模具溫度漂移相關（R²=0.91）。建議先穩定模溫，再觀察 2 個週期：',
+      text: '成品長度在 40 分鐘內持續偏移 0.12 mm，模具溫度同期出現波動。建議先核對模溫：',
       params: [
         { label: '模具溫度', from: '50 °C', to: '52 °C' },
         { label: '冷卻時間', from: '12 s', to: '13 s' },
@@ -178,7 +172,7 @@ export const FLOWS: Record<string, ChatMsg[]> = {
         { label: '熔體溫度', from: '237 °C', to: '235 °C' },
         { label: '射出速度', from: '45 mm/s', to: '42 mm/s' },
       ],
-      note: '方案不會自動執行——確認後將進入「參數調整」流程，由您做最終決策。',
+      note: '採納只會留下決策記錄，不會更改機臺設定。',
       impact: { batch: 'PE_96624', scope: '全任務 · 預計 1,200 件' },
       actions: ['採納建議', '否決建議', '再給一版激進方案'],
     },
@@ -194,21 +188,13 @@ export const FLOWS: Record<string, ChatMsg[]> = {
   accepted: [
     {
       role: 'ai',
-      text: '已記錄您的決策，參數調整單已生成並進入「發送記錄」。執行結果將回填知識庫，成為可複用的調參經驗。',
-      record: { id: 'ADJ-20231222-047', operator: '李師傅', time: '2023-12-22 15:24', batch: 'PE_96624' },
-      actions: ['一鍵回滾', '查看發送記錄'],
+      ...SHOWCASE.accepted,
     },
   ],
-  rollback: [
+  withdraw: [
     {
       role: 'ai',
-      text: '已回滾至原參數（射出壓力 57 Mpa · 熔體溫度 237 °C · 鎖模力恢復未校驗狀態）。調整單 ADJ-20231222-047 已在留痕中標記「已撤銷」，撤銷時間與操作人一併歸檔。',
-    },
-  ],
-  records: [
-    {
-      role: 'ai',
-      text: '「發送記錄」共 1 條：ADJ-20231222-047 · 狀態：已生效 · 等待首件全檢結果回填。每條記錄都包含決策人、時間戳與影響批次，可隨時回滾。',
+      text: '已撤銷採納並保留原決策記錄。機臺參數未變更。',
     },
   ],
   /* 否決路径 — AI 只有建議權；一线的否决连同理由回流，校准後續建議 */
@@ -224,7 +210,7 @@ export const FLOWS: Record<string, ChatMsg[]> = {
       role: 'ai',
       text: '已記錄您的否決與理由，原參數不變。該條建議標記「已否決」並回填知識庫——同模具、同材料的類似場景，系統會降低此類調整的推薦權重。AI 只有建議權，決定永遠在您手上。',
       record: { id: 'REJ-20231222-048', operator: '李師傅', time: '2023-12-22 15:26', batch: 'PE_96624' },
-      actions: ['重新生成一版', '查看發送記錄'],
+      actions: ['重新生成一版', '查看決策記錄'],
     },
   ],
   fallback: [

@@ -35,7 +35,6 @@ export default function Footer() {
 
   return (
     <footer
-      id="footer"
       style={{
         position: 'relative',
         width: '100%',

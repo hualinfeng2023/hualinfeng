@@ -7,7 +7,6 @@ import { useLang } from '../i18n-hooks';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import caseAtAGlance from '../content/case-at-a-glance.json';
-import CaseFigure from '../components/figures/CaseFigures';
 import FigPlate from '../components/figures/FigPlate';
 import PageLinks from '../components/PageLinks';
 import ChapterNav from '../components/ChapterNav';
@@ -25,6 +24,8 @@ interface Props {
 
 type CaseSummary = { problem: string; action: string; evidence: string; result: string };
 const caseSummaries = caseAtAGlance as Record<string, { works: Record<string, CaseSummary> }>;
+// The below-fold diagrams should not hold back the title or the demo cover.
+const CaseFigure = lazy(() => import('../components/figures/CaseFigures'));
 const CopilotDashboard = lazy(() => import('../components/copilot/CopilotDashboard'));
 const RecruitingInteractive = lazy(() => import('../components/recruiting/RecruitingInteractive'));
 const RecruitingBoard = lazy(() => import('../components/recruiting/RecruitingBoard'));
@@ -270,7 +271,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
             <h1
               className="font-serif-display pd-rise"
               style={{
-                ...rise(0.16),
+                ...rise(0),
                 fontSize: 'clamp(46px, 7.2vw, 104px)',
                 fontWeight: 520,
                 letterSpacing: '-0.02em',
@@ -285,7 +286,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
             <p
               className="font-serif-display pd-rise"
               style={{
-                ...rise(0.3),
+                ...rise(0.14),
                 fontSize: 'clamp(17px, 1.5vw, 23px)',
                 fontWeight: 520,
                 lineHeight: 1.7,
@@ -339,7 +340,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
           <div
             className="pd-rise"
             style={{
-              ...rise(0.42),
+              ...rise(0.26),
               gridColumn: isMobile ? 'auto' : '1 / 13',
               marginTop: isMobile ? '5vh' : '6vh',
               width: '100%',
@@ -711,7 +712,17 @@ export default function ProjectDetail({ project, onBack }: Props) {
                   maxWidth: isMobile ? 340 : undefined,
                 }}
               >
-                <CaseFigure projectId={project.id} sectionIndex={i} caption={section.label} />
+                {project.id !== 'sympo' && (
+                  <Suspense fallback={
+                    /* Match the 240 × 160 SVG and its caption to keep chapter
+                       anchors stationary while the illustration chunk loads. */
+                    <FigPlate no={String(i + 1).padStart(2, '0')} caption={section.label}>
+                      <div style={{ aspectRatio: '3 / 2' }} />
+                    </FigPlate>
+                  }>
+                    <CaseFigure projectId={project.id} sectionIndex={i} caption={section.label} />
+                  </Suspense>
+                )}
               </div>
               <div className="pd-sec-body" style={{ gridColumn: isMobile ? 'auto' : '4 / 10' }}>
                 {section.paragraphs.map((p, idx) => (

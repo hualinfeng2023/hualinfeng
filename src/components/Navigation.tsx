@@ -7,6 +7,7 @@ import { useDialogFocus } from '../hooks/useDialogFocus';
 import { lenisStore } from '../lib/lenis';
 import { openWorksIndex } from '../lib/worksIndex';
 import Magnetic from './Magnetic';
+import './mobile-controls.css';
 
 function BrandLogo({ size }: { size: number }) {
   return (
@@ -24,9 +25,7 @@ export function LangToggle({ compact }: { compact?: boolean }) {
   /* The thumb moves the moment it is pressed, ahead of the content swap. */
   const [pressed, setPressed] = useState<{ from: Lang; to: Lang } | null>(null);
   const shown = pressed && pressed.from === lang ? pressed.to : lang;
-  /* A small pill with one sliding thumb. The visible control is 26px tall to
-   * sit level with the menu icon; each segment's hit area is padded out to
-   * 44px by ::before, so it stays an honest touch target. */
+  /* The 44px buttons sit across the slimmer track without overlapping. */
   return (
     <div
       role="group"
@@ -45,6 +44,8 @@ export function LangToggle({ compact }: { compact?: boolean }) {
             setLang(l);
           }}
           className="lang-pill-seg font-mono-label"
+          lang={l}
+          aria-label={l === 'zh' ? '中文' : 'English'}
           aria-pressed={shown === l}
         >
           {l === 'zh' ? '中' : 'EN'}
@@ -204,7 +205,7 @@ export default function Navigation() {
             <LangToggle compact />
             <button
               ref={menuTriggerRef}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={lang === 'zh' ? (menuOpen ? '关闭菜单' : '打开菜单') : (menuOpen ? 'Close menu' : 'Open menu')}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation-menu"
               onClick={() => setMenuOpen((v) => !v)}
@@ -223,7 +224,7 @@ export default function Navigation() {
           ref={menuDialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={lang === 'zh' ? '菜单' : 'Menu'}
           style={{
             position: 'fixed',
             inset: 0,

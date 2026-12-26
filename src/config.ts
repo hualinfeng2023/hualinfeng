@@ -25,8 +25,7 @@ export interface HeroConfig {
   /** a phrase in the headline marked with a drawn vermilion line */
   titleMark?: string
   paragraphs: string[]
-  /* scannable credentials under the lead line: label + value */
-  /* shown under the hero exhibit; `open` marks the availability row */
+  highlights: { id: string; title: string; text: string; image: string }[]
   resumeLabel?: string
   ctaText: string
   ctaTargetId: string
@@ -386,9 +385,9 @@ export interface ChatConfig {
 
 export const siteConfig: SiteConfig = {
   language: "zh-CN",
-  siteTitle: "华临风 HUA LINFENG｜BCG 资深数字专家，AI Agent 产品设计与交付",
+  siteTitle: "华临风｜企业 AI 产品与智能体工作流",
   siteDescription:
-    "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。打造能解决企业真实业务问题的智能体工作流。常驻上海。",
+    "华临风，现任职于 BCG，曾任凯捷高级数字产品经理，拥有 7 年以上企业产品经验。独立开发并上线 Sympo，在制造业参与排产与工艺调参两个 AI 试点。",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -409,8 +408,12 @@ export const heroConfig: HeroConfig = {
   titleLine1: "打造能解决企业真实业务问题的",
   titleLine2: "智能体工作流。",
   titleMark: "智能体工作流",
-  paragraphs: ["BCG 资深数字专家"],
-  resumeLabel: "下载简历",
+  paragraphs: ["BCG · 企业 AI 产品与解决方案"],
+  highlights: [
+    { id: "sympo", title: "Sympo", text: "我独立开发并上线了这款画板，让人能逐条撤回 AI 的修改。", image: "images/cases/sympo-board-800.jpg" },
+    { id: "manufacturing-copilot", title: "智造 Copilot", text: "我参与筛选了排产和调参两个试点。客户验证通过，项目进入 MVP 阶段。", image: "images/cases/copilot-ui-800.jpg" },
+  ],
+  resumeLabel: "下载中文简历",
   ctaText: "查看作品",
   ctaTargetId: "gallery",
   chatLinkLabel: "向我的 AI 分身提问",
@@ -434,7 +437,7 @@ export const heroConfig: HeroConfig = {
 export const philosophyConfig: PhilosophyConfig = {
   eyebrow: "PHILOSOPHY",
   title: "注意力编排",
-  body: "我的设计训练始于 CCA 工业设计，现任 BCG 资深数字专家。八年来，我关注的始终是同一个问题：用户需要怎样的体验。进入 AI 时代，核心没有改变，人与 AI 的边界则需要界定得更清晰：AI 提供建议，人做决定。理想的人机协作，应让用户专注自身目标，而不必把精力耗在应付系统上。",
+  body: "在工厂，调一次参数可能影响整条产线。我和团队先划清了界限。AI 可以查找相似案例、解释风险，是否调整由现场人员决定。这个取舍也影响了我做 Sympo 的方式。每次 AI 改稿，用户都能核对依据，只撤回不满意的部分。",
   rollingWords: ["EMPATHY", "CLARITY", "RHYTHM", "SYSTEM", "DELIGHT"],
   avatarPath: "/images/avatar.jpg",
 }
@@ -488,7 +491,7 @@ export const galleryConfig: GalleryConfig = {
       image: "images/cases/sympo-board.jpg",
       subtitle: "面向前期产品决策的多 Agent 空间画布。通过版本留痕与细粒度回退，解决 AI 改稿直接覆盖、关键决策被长对话淹没的痛点。",
       meta: [
-        { label: "角色", value: "独立完成调研、交互、视觉与前端开发" },
+        { label: "角色", value: "独立完成产品定义、交互设计、开发与上线" },
         { label: "客户", value: "独立产品" },
         { label: "领域", value: "多 Agent 空间画布" },
         { label: "周期", value: "2026 年至今" },
@@ -660,7 +663,7 @@ export const galleryConfig: GalleryConfig = {
         { label: "角色", value: "发起人，Product Lead" },
         { label: "客户", value: "头部咨询公司，内部产品" },
         { label: "领域", value: "AI 工作流，演示稿制作" },
-        { label: "成果", value: "获内部投资立项" },
+        { label: "成果", value: "获得内部投资，后续停止开发" },
       ],
       sections: [
         {
@@ -713,14 +716,14 @@ export const galleryConfig: GalleryConfig = {
       domain: "招聘 AI",
       title: "跨境开发者招聘平台",
       location: "上海",
-      year: "2024",
+      year: "已上线",
       image: "images/cases/recruiting-platform.jpg",
       subtitle: "面向海外雇主与中国技术人才的跨境 AI 招聘平台。通过雇主端可解释匹配与求职者端透明进度追踪，解决筛选信任难与投递无回音的双边痛点。",
       meta: [
-        { label: "角色", value: "负责雇主端可解释匹配设计，参与双边匹配体验" },
+        { label: "角色", value: "负责雇主端匹配设计与原型验证" },
         { label: "客户", value: "一家头部机构投资的初创公司" },
         { label: "领域", value: "双边平台，AI 匹配" },
-        { label: "成果", value: "双边核心体验从 0 到 1 设计并上线" },
+        { label: "成果", value: "平台上线，雇主可查看六项匹配依据" },
       ],
       sections: [
         {
@@ -754,9 +757,9 @@ export const galleryConfig: GalleryConfig = {
         },
         {
           label: "项目成果",
-          statement: "双边核心体验从 0 到 1 完成设计并上线。",
+          statement: "雇主可以看到候选人获得推荐的具体原因。",
           paragraphs: [
-            "平台已正式上线。雇主可逐项查看每条推荐的判断依据，求职者也能实时掌握每份申请的进展。",
+            "我把匹配分拆成六项依据，让雇主能看出分歧出在哪里。平台上线后，雇主可以逐项核对并反馈，求职者也能追踪申请进度。",
           ],
         },
         {
@@ -1014,7 +1017,7 @@ export const experienceConfig: ExperienceConfig = {
     {
       period: "2022 — 至今",
       company: "BCG 波士顿咨询",
-      role: "资深数字专家",
+      role: "资深数字设计师",
       location: "上海",
       summary:
         "为大型企业提供 AI 与数字化转型咨询，客户多为世界 500 强，覆盖制造、金融与保险等行业。近两年专注企业 AI 工作流体验设计与 AI 创意工作流搭建，负责从机会识别到可验证 PoC 的体验策略与产品设计。",
@@ -1032,7 +1035,7 @@ export const experienceConfig: ExperienceConfig = {
     {
       period: "2019 — 2020",
       company: "CBi ChinaBridge",
-      role: "UX 与服务设计策略师",
+      role: "用户体验策略顾问",
       location: "上海",
       summary:
         "运用用户研究、旅程地图与服务蓝图协助客户拓展 B2B 新业务；主持跨部门共创工作坊，推动方案从概念走向原型验证。",
@@ -1059,8 +1062,8 @@ export const experienceConfig: ExperienceConfig = {
     { name: "华为", industry: "通信科技" },
     { name: "某全球头部电子制造企业", industry: "电子制造" },
   ],
-  resumeLabel: "下载完整简历",
-  resumePath: "resume-linfeng-hua.pdf",
+  resumeLabel: "下载中文简历",
+  resumePath: "resume-linfeng-hua-zh.pdf",
 }
 
 /* 「关于」独立页 —— 开场是一张点阵世界地图：四座城市、三段跨太平洋的航线，
@@ -1129,7 +1132,7 @@ export const aboutConfig: AboutConfig = {
       name: "旧金山",
       latin: "SAN FRANCISCO",
       year: 2013,
-      caption: "就读于 CCA 工业设计专业，辅修人机交互。",
+      caption: "就读于 CCA 工业设计专业，辅修交互设计。",
       coords: "37.77°N 122.42°W",
     },
     {
@@ -1146,7 +1149,7 @@ export const aboutConfig: AboutConfig = {
   bioTitle: "华临风",
   bioLead: "我专注于数字产品与 AI\u00A0应用的设计、构建和交付。",
   bioParagraphs: [
-    "17 岁赴美求学，在加州艺术学院主修工业设计，辅修人机交互。2018 年回国后，先后从事服务设计、数字产品管理和企业数字化咨询，于 2022 年加入 BCG。",
+    "17 岁赴美求学，在加州艺术学院主修工业设计，辅修交互设计。2018 年回国后，先后从事服务设计、数字产品管理和企业数字化咨询，于 2022 年加入 BCG。",
     "我的工作横跨业务、设计与技术。从理解复杂的业务问题，到产品定义、技术验证和实际交付，我始终关注如何将想法转化为真正可用的产品。",
     "工作之外，我持续探索 AI 的应用边界。自 2024 年起，我开始研究本地模型与 AI 工作流，独立设计和开发了多款 AI 产品，其中代表作品 Sympo 已上线并开放内测。",
     "我尤其关注人与 AI 的协作关系：如何让 AI 帮助人更好地理解问题、形成判断和采取行动，同时保留人对最终决策的掌控权。",
@@ -1157,7 +1160,7 @@ export const aboutConfig: AboutConfig = {
     {
       period: "2013 — 2017",
       school: "CCA 加州艺术学院",
-      detail: "工业设计学士，辅修人机交互",
+      detail: "工业设计学士，辅修交互设计",
     },
   ],
   contactCtaLabel: "联系我",
@@ -1196,7 +1199,7 @@ export const footerConfig: FooterConfig = {
       heading: "驻地与教育",
       entries: [
         { text: "中国上海", icon: "pin" },
-        { text: "CCA 工业设计学士，辅修人机交互", icon: "school" },
+        { text: "CCA 工业设计学士，辅修交互设计", icon: "school" },
       ],
     },
   ],
@@ -1241,7 +1244,7 @@ export const copilotShowcaseConfig: CopilotShowcaseConfig = {
     "客户最初的问题很宽泛：生成式 AI 能改善哪些生产场景？",
     "经四个维度筛选试点，锁定最依赖资深经验的工艺调参。",
     "调取工艺曲线，检索历史相似案例，比对工艺窗口。",
-    "每条建议均附带依据：历史命中率、影响范围与风险提示。",
+    "每条建议都列出参考案例、影响范围和风险，供现场人员核对。",
     "一线人员可继续追问，AI 给出可核对的判断依据。",
     "由人决定采纳或否决，每次决策连同理由回填知识库。",
   ],
@@ -1373,7 +1376,7 @@ export const sympoConfig: SympoConfig = {
     "Sympo 把推演过程摊开在一块画板上，证据、判断与候选方向并列呈现。四个子 Agent 由 Copilot 统一编排，分别负责核查证据、拆解方向、制作原型与对照来源审查。被否决的方向连同理由一并留存；新证据出现时，系统会提示是否需要重评既有决策。",
   ],
   facts: [
-    { label: "角色", value: "独立完成调研、交互、视觉与前端开发" },
+    { label: "角色", value: "独立完成产品定义、交互设计、开发与上线" },
     { label: "架构", value: "Superagent 架构：一个编排者统筹调度四个专职子 Agent" },
     { label: "模型", value: "同时接入云端模型与本地模型，按任务路由分配" },
     { label: "平台", value: "适配 macOS 与 Windows 桌面端，并针对多终端设计交互" },
@@ -1493,7 +1496,7 @@ export const chatConfig: ChatConfig = {
   privacyPolicyUrl: "https://cdn.deepseek.com/policies/zh-CN/deepseek-privacy-policy.html",
   caseCtaLabel: "查看完整案例",
   resumeTitle: "华临风　完整简历",
-  resumeSubtitle: "PDF，英文版",
+  resumeSubtitle: "PDF，中文版",
   resumeCtaLabel: "下载",
   actionFallbackText: "相关入口见下方。",
   suggestionsLabel: "可以先从这些问题问起",

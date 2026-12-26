@@ -472,7 +472,7 @@ function App() {
 
       <main id="main-content">
         <div id="hero-section" style={{ position: 'relative', zIndex: 1 }}>
-          <Foyer revealed={revealed} />
+          <Foyer revealed={revealed} onSelect={handleSelectProject} />
         </div>
 
         {/* Work first: Sympo leads, the BCG projects follow. Kept off the

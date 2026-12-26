@@ -37,6 +37,7 @@ interface Msg {
 const LEAD_INTENT =
   /(联系|邮箱|微信|电话|招聘|合作|机会|共事|contact|email|e-mail|hire|hiring|collaborat|opportunit|wechat|phone|reach)/i;
 const CHAT_CONTEXT_MESSAGE_LIMIT = 12;
+const CHAT_TIMEOUT_MS = 45_000;
 const FOLD_MS = 240;
 
 /* A case the answer rests on, drawn as a callout with a leader line. */
@@ -104,6 +105,7 @@ export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [pillVisible, setPillVisible] = useState(false);
+  const [reading, setReading] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [followups, setFollowups] = useState<string[]>([]);
   const [input, setInput] = useState('');
@@ -115,6 +117,7 @@ export default function ChatWidget() {
   const [demoInView, setDemoInView] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const lastQuestionRef = useRef('');
+  const requestRef = useRef<AbortController | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -137,7 +140,10 @@ export default function ChatWidget() {
       setPrivacyOpen(false);
     }, FOLD_MS);
   };
-  useEffect(() => () => window.clearTimeout(foldTimer.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(foldTimer.current);
+    requestRef.current?.abort();
+  }, []);
 
   const openFromLauncher = () => {
     returnFocusRef.current = launcherRef.current;
@@ -174,15 +180,27 @@ export default function ChatWidget() {
       returnFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
     };
-    const onScroll = () => setPillVisible(window.scrollY > window.innerHeight * 0.85);
+    // On phones, give the page back its bottom corner once scrolling stops.
+    const phone = window.matchMedia('(max-width: 767px)');
+    let idle = 0;
+    const onScroll = () => {
+      const visible = window.scrollY > window.innerHeight * 0.85;
+      setPillVisible(visible);
+      window.clearTimeout(idle);
+      setReading(false);
+      if (visible && phone.matches) idle = window.setTimeout(() => setReading(true), 2200);
+    };
     const onNavMenu = (e: Event) => setNavMenuOpen((e as CustomEvent<boolean>).detail);
     window.addEventListener(OPEN_EVENT, onOpen);
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     window.addEventListener('linfeng-nav-menu', onNavMenu);
     onScroll();
     return () => {
       window.removeEventListener(OPEN_EVENT, onOpen);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.clearTimeout(idle);
       window.removeEventListener('linfeng-nav-menu', onNavMenu);
     };
   }, []);
@@ -271,7 +289,7 @@ export default function ChatWidget() {
 
   const send = async (raw: string, isRetry = false) => {
     const text = raw.trim();
-    if (!text || busy) return;
+    if (!text || busy || requestRef.current) return;
     setError('');
     setFollowups([]);
     if (!isRetry) lastQuestionRef.current = text;
@@ -279,10 +297,14 @@ export default function ChatWidget() {
     setMessages([...next, { role: 'assistant', content: '' }]);
     if (!isRetry) setInput('');
     setBusy(true);
+    const request = new AbortController();
+    requestRef.current = request;
+    const timeout = window.setTimeout(() => request.abort(), CHAT_TIMEOUT_MS);
 
     try {
       const resp = await fetch('/api/chat', {
         method: 'POST',
+        signal: request.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ lang, messages: next.slice(-CHAT_CONTEXT_MESSAGE_LIMIT) }),
       });
@@ -343,11 +365,12 @@ export default function ChatWidget() {
       const nav = actions.find((a): a is Extract<ChatAction, { type: 'navigate' }> => a.type === 'navigate');
       if (nav) scheduleNavigate(nav.target);
     } catch {
-      setMessages((cur) =>
-        cur.length > 0 && cur[cur.length - 1].role === 'assistant' && !cur[cur.length - 1].content ? cur.slice(0, -1) : cur,
-      );
+      // Retry from the last question, never from a partial streamed answer.
+      setMessages(next);
       setError(chatConfig.errorText);
     } finally {
+      window.clearTimeout(timeout);
+      requestRef.current = null;
       setBusy(false);
     }
   };
@@ -375,7 +398,9 @@ export default function ChatWidget() {
           ref={launcherRef}
           type="button"
           onClick={openFromLauncher}
-          className={`chat-pill dogear font-sans-body${pillShown ? ' is-shown' : ''}`}
+          className={`chat-pill dogear font-sans-body${pillShown ? ' is-shown' : ''}${reading ? ' is-reading' : ''}`}
+          aria-label={chatConfig.entryLabel}
+          aria-haspopup="dialog"
           aria-hidden={!pillShown}
           tabIndex={pillShown ? 0 : -1}
         >
@@ -474,7 +499,7 @@ export default function ChatWidget() {
               {!busy && followups.length > 0 && <QuestionList label={chatConfig.followupsLabel} items={followups} onPick={send} />}
 
               {error && (
-                <p className="twin-error">
+                <p className="twin-error" role="alert">
                   {error}
                   <button type="button" className="text-link" onClick={() => send(lastQuestionRef.current, true)}>
                     {chatConfig.retryLabel}

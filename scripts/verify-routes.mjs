@@ -19,6 +19,13 @@ for (const route of manifest.routes) {
   const file = path.join(dist, route.path.replace(/^\//, ''), 'index.html');
   await required(file);
   const html = await readFile(file, 'utf8');
+  const resume = route.locale === 'zh' ? 'resume-linfeng-hua-zh.pdf' : 'resume-linfeng-hua.pdf';
+  if (!html.includes(`href="/${resume}"`)) throw new Error(`Wrong résumé on ${route.path}`);
+  if (route.kind === 'home') {
+    const pdf = await readFile(path.join(dist, resume));
+    if (pdf.subarray(0, 5).toString() !== '%PDF-') throw new Error(`Invalid résumé: ${resume}`);
+    if (!html.includes('Sympo') || !html.includes('Copilot')) throw new Error(`No featured work on ${route.path}`);
+  }
   const canonical = `${siteUrl}${route.path}`;
   if (!html.includes(`<title>${route.title}</title>`)) throw new Error(`Missing title for ${route.path}`);
   if (!html.includes(`<link rel="canonical" href="${canonical}" />`)) throw new Error(`Missing canonical for ${route.path}`);

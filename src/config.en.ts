@@ -22,9 +22,9 @@ import type {
 
 export const siteConfig: SiteConfig = {
   language: "en",
-  siteTitle: "Linfeng Hua｜Senior Digital Expert, AI Agent Products",
+  siteTitle: "Linfeng Hua｜Enterprise AI Products and Agent Workflows",
   siteDescription:
-    "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. I build AI agent workflows that solve real business problems. Based in Shanghai.",
+    "Linfeng Hua works on enterprise AI at BCG and previously managed digital products at Capgemini. Explore Sympo and two AI pilots in manufacturing.",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -45,8 +45,12 @@ export const heroConfig: HeroConfig = {
   titleLine1: "I build AI agent workflows",
   titleLine2: "that solve real business problems.",
   titleMark: "AI agent workflows",
-  paragraphs: ["Senior Digital Expert at BCG"],
-  resumeLabel: "Download résumé",
+  paragraphs: ["Enterprise AI products and solutions at BCG"],
+  highlights: [
+    { id: "sympo", title: "Sympo", text: "I built and launched a canvas where people can undo individual AI edits.", image: "images/cases/sympo-board-en-800.jpg" },
+    { id: "manufacturing-copilot", title: "Manufacturing Copilot", text: "I helped select two pilots. After testing them, the client approved an MVP.", image: "images/cases/copilot-ui-800.jpg" },
+  ],
+  resumeLabel: "English résumé",
   ctaText: "View work",
   ctaTargetId: "gallery",
   chatLinkLabel: "Ask my AI twin",
@@ -70,7 +74,7 @@ export const heroConfig: HeroConfig = {
 export const philosophyConfig: PhilosophyConfig = {
   eyebrow: "PHILOSOPHY",
   title: "Attention orchestration.",
-  body: "My design training began in industrial design at CCA; today I am a Senior Digital Expert at BCG. For eight years my focus has stayed on one question: what experience do users need? In the age of AI the answer has not changed, but the boundary between people and AI must be drawn more clearly: AI proposes, people decide. Good human–AI collaboration lets users concentrate on their own goals rather than spend effort managing the system.",
+  body: "In a factory, changing one setting can affect a whole production line. We kept the copilot in an advisory role. It could find similar cases and explain risks, while the operator decided what to change. I brought that principle to Sympo, where people can review the evidence and undo individual AI edits.",
   rollingWords: ["EMPATHY", "CLARITY", "RHYTHM", "SYSTEM", "DELIGHT"],
   avatarPath: "/images/avatar.jpg",
 }
@@ -113,7 +117,7 @@ export const galleryConfig: GalleryConfig = {
       image: "images/cases/sympo-board-en.jpg",
       subtitle: "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context.",
       meta: [
-        { label: "Role", value: "Research, interaction, visual design and front end, all done independently" },
+        { label: "Role", value: "Sole creator, from product definition and design through development and launch" },
         { label: "Client", value: "Independent product" },
         { label: "Field", value: "Spatial multi-agent canvas" },
         { label: "Timeline", value: "2026 to present" },
@@ -285,7 +289,7 @@ export const galleryConfig: GalleryConfig = {
         { label: "Role", value: "Initiator, Product Lead" },
         { label: "Client", value: "Leading consultancy, internal product" },
         { label: "Domain", value: "AI workflow, presentation production" },
-        { label: "Outcome", value: "Secured internal investment" },
+        { label: "Outcome", value: "Funded internally, then discontinued" },
       ],
       sections: [
         {
@@ -338,14 +342,14 @@ export const galleryConfig: GalleryConfig = {
       domain: "Hiring AI",
       title: "Cross-border developer hiring platform",
       location: "Shanghai",
-      year: "2024",
+      year: "Launched",
       image: "images/cases/recruiting-platform.jpg",
       subtitle: "A two-sided matching experience for overseas employers and Chinese tech talent: employers see the reasoning behind each recommendation, candidates see the status of each application.",
       meta: [
-        { label: "Role", value: "Designed the employer-side explainable matching experience; contributed to the two-sided experience" },
+        { label: "Role", value: "Designed and tested the employer matching flow" },
         { label: "Client", value: "A startup backed by a top-tier investor" },
         { label: "Domain", value: "Two-sided Platform, AI Matching" },
-        { label: "Outcome", value: "Core two-sided experience designed from 0 to 1 and launched" },
+        { label: "Outcome", value: "Launched with six visible matching factors for employers" },
       ],
       sections: [
         {
@@ -379,9 +383,9 @@ export const galleryConfig: GalleryConfig = {
         },
         {
           label: "Outcomes",
-          statement: "The core experience for both sides was designed from 0 to 1 and launched.",
+          statement: "Employers can see why a candidate came up.",
           paragraphs: [
-            "The platform has launched. Employers can review the reasoning behind every recommendation, and candidates can see the status of every application.",
+            "I broke the score into six factors. On the live platform, employers can review each factor and give feedback. Candidates can track their applications.",
           ],
         },
         {
@@ -639,7 +643,7 @@ export const experienceConfig: ExperienceConfig = {
     {
       period: "2022 — Present",
       company: "BCG, Boston Consulting Group",
-      role: "Senior Digital Expert",
+      role: "Senior Digital Designer",
       location: "Shanghai",
       summary:
         "Leading AI and digital transformation work for large enterprises, mostly Fortune 500 companies in manufacturing, finance and insurance. Over the past two years, focused on experience design for enterprise AI workflows and AI creative workflows, owning experience strategy and product design from opportunity identification to a testable PoC.",
@@ -657,7 +661,7 @@ export const experienceConfig: ExperienceConfig = {
     {
       period: "2019 — 2020",
       company: "CBi ChinaBridge",
-      role: "UX & Service Design Strategist",
+      role: "UX Strategy Consultant",
       location: "Shanghai",
       summary:
         "Used user research, journey maps and service blueprints to help clients develop new B2B businesses. Facilitated cross-functional co-creation workshops, taking concepts through to prototype validation.",
@@ -714,7 +718,7 @@ export const aboutConfig: AboutConfig = {
       name: "San Francisco",
       latin: "旧金山",
       year: 2013,
-      caption: "Industrial design at CCA, with a minor in human-computer interaction.",
+      caption: "Industrial design at CCA, with a minor in interaction design.",
       coords: "37.77°N 122.42°W",
     },
     {
@@ -731,7 +735,7 @@ export const aboutConfig: AboutConfig = {
   bioTitle: "Linfeng Hua",
   bioLead: "I design, build and ship digital products and AI applications.",
   bioParagraphs: [
-    "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Human-Computer Interaction. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
+    "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Interaction Design. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
     "My work spans business, design and technology. I take a project from a complex business problem through product definition, technical validation and delivery, and my focus throughout is on turning the idea into something people can actually use.",
     "Outside of work, I keep exploring the boundaries of AI applications. Since 2024 I have been working with local models and AI workflows, designing and building several AI products on my own, including Sympo, which is now live and in beta testing.",
     "I am especially interested in how people and AI work together: how AI can help people understand a problem, form a judgment and act on it, while the final decision stays with them.",
@@ -742,7 +746,7 @@ export const aboutConfig: AboutConfig = {
     {
       period: "2013 — 2017",
       school: "California College of the Arts",
-      detail: "BFA Industrial Design, Minor in Human-Computer Interaction",
+      detail: "BFA Industrial Design, Minor in Interaction Design",
     },
   ],
   contactCtaLabel: "Get in touch",
@@ -781,7 +785,7 @@ export const footerConfig: FooterConfig = {
       heading: "Location & education",
       entries: [
         { text: "Shanghai, China", icon: "pin" },
-        { text: "BFA Industrial Design, CCA, Minor in Human-Computer Interaction", icon: "school" },
+        { text: "BFA Industrial Design, CCA, Minor in Interaction Design", icon: "school" },
       ],
     },
   ],
@@ -826,7 +830,7 @@ export const copilotShowcaseConfig: CopilotShowcaseConfig = {
     "The client's initial question was broad: where can generative AI improve production?",
     "Pilots were assessed on four dimensions; process tuning, the task most dependent on senior expertise, was selected.",
     "Retrieve process curves, search past cases and check the process window.",
-    "Every recommendation comes with evidence: hit rate, scope, risks.",
+    "Operators can review past cases, affected equipment and risks before deciding.",
     "Operators can ask follow-up questions, and the AI responds with answers they can verify.",
     "A person accepts or rejects; each decision and its reason goes back into the knowledge base.",
   ],
@@ -958,7 +962,7 @@ export const sympoConfig: SympoConfig = {
     "Sympo moves the thinking onto a board where evidence, claims and directions sit side by side. Four AI subagents, orchestrated by Copilot, verify evidence, fork directions, build prototypes and critique. Rejected directions are kept along with the reasons; when new evidence arrives, the system asks whether a decision should be revisited.",
   ],
   facts: [
-    { label: "Role", value: "Research, interaction, visual design and front end, all done independently" },
+    { label: "Role", value: "Sole creator, from product definition and design through development and launch" },
     { label: "Architecture", value: "Superagent architecture: one orchestrator directing four specialist subagents" },
     { label: "Models", value: "Integrates both cloud and local models, assigned by task" },
     { label: "Platforms", value: "Built for macOS and Windows desktops, with interaction designed across devices" },
