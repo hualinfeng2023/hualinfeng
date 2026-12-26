@@ -24,6 +24,14 @@ async function waitForPreview() {
 }
 
 async function audit(profile) {
+  // A successful response is not sufficient: the SPA fallback also returns
+  // 200 but lacks both the case content and its route-specific preloads.
+  const { pathname } = new URL(profile.url);
+  const response = await fetch(profile.url);
+  const html = await response.text();
+  const expected = await readFile(path.join(root, 'dist', pathname, 'index.html'), 'utf8');
+  if (!response.ok || html !== expected) throw new Error('Wrong preview document for ' + pathname);
+  console.log(profile.name, 'verified HTML', pathname);
   const destination = path.join(output, `${profile.name}.json`);
   const args = [
     profile.url,
@@ -40,6 +48,9 @@ async function audit(profile) {
   const report = JSON.parse(await readFile(destination, 'utf8'));
   const categories = report.categories;
   const metric = (key) => Math.round(report.audits[key].numericValue);
+  const breakdown = report.audits['lcp-breakdown-insight']?.details?.items ?? [];
+  const node = breakdown.find((item) => item.type === 'node');
+  console.log(profile.name, 'LCP element', node?.selector, 'FCP (ms)', metric('first-contentful-paint'), 'CLS', report.audits['cumulative-layout-shift'].numericValue);
   console.log(profile.name, 'LCP (ms)', metric('largest-contentful-paint'), 'TBT (ms)', metric('total-blocking-time'));
   for (const [name, minimum] of Object.entries({ accessibility: 0.9, seo: 0.9, performance: 0.55 })) {
     if (categories[name].score < minimum) {
