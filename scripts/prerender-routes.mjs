@@ -1,6 +1,11 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { getProjectById as zhProject } from '../src/config.ts';
+import { getProjectById as enProject } from '../src/config.en.ts';
+import { CaseOpening, hasStaticHeading } from '../src/components/CaseHeading.ts';
 import { applyRouteHead } from '../src/lib/routeHead.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,9 +35,17 @@ function staticPageContent(route) {
       [labels.result, copy.result],
     ]
     : [];
-  return `<main id="prerendered-content" lang="${localeCode}" style="max-width:980px;margin:0 auto;padding:72px 24px 96px;color:#EDEAE3;font-family:'Geist','Noto Sans SC',sans-serif;line-height:1.7">
-      ${(copy.eyebrow ?? labels.overview) ? `<p style="margin:0 0 16px;color:#C8C7BB;font-size:12px;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(copy.eyebrow ?? labels.overview)}</p>` : ''}
-      <h1 style="margin:0;font-family:'Geist', 'Noto Sans SC', 'PingFang SC', sans-serif;font-weight:520;letter-spacing:-0.02em;font-size:clamp(42px,7vw,82px);line-height:1.08">${escapeHtml(copy.headline ?? route.title.split('｜')[0])}</h1>
+  const immediate = route.kind === 'work' && hasStaticHeading(route.projectId);
+  const project = immediate && (route.locale === 'zh' ? zhProject : enProject)(route.projectId);
+  if (immediate && !project) throw new Error('Missing case heading for ' + route.path);
+  const heading = immediate
+    ? renderToStaticMarkup(createElement(CaseOpening, { project }))
+    : `${(copy.eyebrow ?? labels.overview) ? `<p style="margin:0 0 16px;color:#C8C7BB;font-size:12px;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(copy.eyebrow ?? labels.overview)}</p>` : ''}
+      <h1 style="margin:0;font-family:'Geist', 'Noto Sans SC', 'PingFang SC', sans-serif;font-weight:520;letter-spacing:-0.02em;font-size:clamp(42px,7vw,82px);line-height:1.08">${escapeHtml(copy.headline ?? route.title.split('｜')[0])}</h1>`;
+  const summaryStyle = "max-width:980px;margin:0 auto;padding:72px 24px 96px;color:#EDEAE3;font-family:'Geist','Noto Sans SC',sans-serif;line-height:1.7";
+  return `<main id="prerendered-content" lang="${localeCode}"${immediate ? ' class="pd-readable"' : ` style="${summaryStyle}"`}>
+      ${heading}
+      ${immediate ? `<div style="${summaryStyle}">` : ''}
       <p style="max-width:680px;margin:28px 0 44px;font-size:20px;color:rgba(237,234,227,.82)">${escapeHtml(copy.summary ?? route.description)}</p>
       <section aria-label="${escapeHtml(route.locale === 'zh' ? '案例概要' : 'Case overview')}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-top:1px solid rgba(237,234,227,.25);padding-top:24px">
         ${blocks.length
@@ -40,6 +53,7 @@ function staticPageContent(route) {
           : `<article><h2 style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C8C7BB">${escapeHtml(labels.overview)}</h2><ul style="margin:0;padding-left:1.1em;font-size:16px">${(copy.proof ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></article>`}
       </section>
       <p style="margin-top:48px"><a href="/resume-linfeng-hua${route.locale === 'zh' ? '-zh' : ''}.pdf" style="color:#EDEAE3">${labels.resume}</a></p>
+      ${immediate ? '</div>' : ''}
     </main>`;
 }
 

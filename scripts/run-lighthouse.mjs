@@ -52,6 +52,9 @@ async function audit(profile) {
   const node = breakdown.find((item) => item.type === 'node');
   console.log(profile.name, 'LCP element', node?.selector, 'FCP (ms)', metric('first-contentful-paint'), 'CLS', report.audits['cumulative-layout-shift'].numericValue);
   console.log(profile.name, 'LCP (ms)', metric('largest-contentful-paint'), 'TBT (ms)', metric('total-blocking-time'));
+  if (profile.lcpBudget && metric('largest-contentful-paint') > profile.lcpBudget) {
+    throw new Error(profile.name + ' exceeded ' + profile.lcpBudget + ' ms LCP.');
+  }
   for (const [name, minimum] of Object.entries({ accessibility: 0.9, seo: 0.9, performance: 0.55 })) {
     if (categories[name].score < minimum) {
       throw new Error(`${profile.name} ${name} score ${categories[name].score} is below ${minimum}.`);
@@ -66,7 +69,7 @@ const preview = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--
 try {
   await waitForPreview();
   await audit({ name: 'mobile-home', url: `${baseUrl}/zh`, flags: [] });
-  await audit({ name: 'tablet-case-deep-link', url: `${baseUrl}/zh/work/manufacturing-copilot`, flags: ['--form-factor=desktop', '--screenEmulation.width=768', '--screenEmulation.height=1024', '--screenEmulation.deviceScaleFactor=1', '--screenEmulation.mobile=false'] });
+  await audit({ name: 'tablet-case-deep-link', lcpBudget: 2500, url: `${baseUrl}/zh/work/manufacturing-copilot`, flags: ['--form-factor=desktop', '--screenEmulation.width=768', '--screenEmulation.height=1024', '--screenEmulation.deviceScaleFactor=1', '--screenEmulation.mobile=false'] });
   await audit({ name: 'desktop-case-deep-link', url: `${baseUrl}/en/work/briefing-agent`, flags: ['--preset=desktop'] });
 } finally {
   preview.kill('SIGTERM');
