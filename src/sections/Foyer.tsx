@@ -1,11 +1,13 @@
-import { ArrowDown, Download } from 'lucide-react';
-import { useConfigs } from '../i18n-hooks';
+import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
+import { useConfigs, useLang } from '../i18n-hooks';
+import { pathForRoute } from '../lib/routes';
+import './foyer-cases.css';
 import { publicAsset } from '../lib/publicAsset';
 import { keepWords } from '../lib/keepWords';
 
-/** Keep the opening statement focused on the current role. Projects follow in the gallery. */
-export default function Foyer({ revealed = true }: { revealed?: boolean }) {
+export default function Foyer({ revealed = true, onSelect }: { revealed?: boolean; onSelect: (id: string) => void }) {
   const { heroConfig, experienceConfig } = useConfigs();
+  const { lang } = useLang();
 
   const go = (id: string) => window.dispatchEvent(new CustomEvent('linfeng-scroll-section', { detail: id }));
 
@@ -33,12 +35,28 @@ export default function Foyer({ revealed = true }: { revealed?: boolean }) {
             <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
           </button>
           {heroConfig.resumeLabel && (
-            <a className="ghost-button font-sans-body" href={publicAsset(experienceConfig.resumePath)} target="_blank" rel="noopener noreferrer">
+            <a className="ghost-button font-sans-body" href={publicAsset(experienceConfig.resumePath)} download>
               <Download size={14} strokeWidth={1.6} aria-hidden="true" />
               {heroConfig.resumeLabel}
             </a>
           )}
         </div>
+        <nav className="foyer-cases font-sans-body foyer-in" aria-label={lang === 'zh' ? '精选案例' : 'Selected cases'} style={{ ['--i' as string]: 7 }}>
+          {heroConfig.highlights.map(({ id, title, image, text }) => (
+            <a key={id} href={pathForRoute({ kind: 'work', locale: lang, projectId: id })}
+              onClick={(event) => {
+                if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                onSelect(id);
+              }}>
+              <img src={publicAsset(image)} alt="" width="128" height="88" decoding="async" fetchPriority="low" />
+              <span>
+                <strong>{title}<ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.6} /></strong>
+                <span>{text}</span>
+              </span>
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );

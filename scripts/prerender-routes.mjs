@@ -20,7 +20,7 @@ function staticPageContent(route) {
   const copy = route.kind === 'work' ? locale.works[route.projectId] : locale[route.kind];
   if (!copy) throw new Error(`Missing static content for ${route.path}`);
   const labels = route.locale === 'zh'
-    ? { overview: '作品集', problem: '问题', action: '行动', evidence: '证据', result: '结果', resume: '下载英文简历' }
+    ? { overview: '作品集', problem: '问题', action: '行动', evidence: '证据', result: '结果', resume: '下载中文简历' }
     : { overview: 'Portfolio', problem: 'Problem', action: 'Action', evidence: 'Evidence', result: 'Result', resume: 'Download English résumé' };
   const blocks = route.kind === 'work'
     ? [
@@ -39,7 +39,7 @@ function staticPageContent(route) {
           ? blocks.map(([label, value]) => `<article><h2 style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C8C7BB">${escapeHtml(label)}</h2><p style="margin:0;font-size:16px">${escapeHtml(value)}</p></article>`).join('')
           : `<article><h2 style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C8C7BB">${escapeHtml(labels.overview)}</h2><ul style="margin:0;padding-left:1.1em;font-size:16px">${(copy.proof ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></article>`}
       </section>
-      <p style="margin-top:48px"><a href="/resume-linfeng-hua.pdf" style="color:#EDEAE3">${labels.resume}</a></p>
+      <p style="margin-top:48px"><a href="/resume-linfeng-hua${route.locale === 'zh' ? '-zh' : ''}.pdf" style="color:#EDEAE3">${labels.resume}</a></p>
     </main>`;
 }
 
@@ -63,7 +63,17 @@ function preloadsFor(route) {
   /* English pages wait for their copy before the first render. */
   if (route.locale === 'en') visit('src/config.en.ts');
   const view = VIEW_FOR_KIND[route.kind];
-  if (view) visit(view);
+  if (view) {
+    // Rollup can promote a route module to a shared chunk, which Vite keys
+    // by output filename instead of source path. Preload its imports too.
+    const prefix = 'assets/' + path.basename(view, '.tsx') + '-';
+    const key = buildManifest[view] ? view : Object.keys(buildManifest).find(
+      (id) => buildManifest[id].file.startsWith(prefix) && buildManifest[id].file.endsWith('.js')
+    );
+    if (key) visit(key);
+  }
+  // This case renders the dashboard as its first visible poster.
+  if (route.projectId === 'manufacturing-copilot') visit('src/components/copilot/CopilotDashboard.tsx');
   return [...files];
 }
 

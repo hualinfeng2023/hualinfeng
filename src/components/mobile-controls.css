@@ -1,0 +1,22 @@
+/* Keep the track and thumb compact. The buttons themselves own the hit areas. */
+.lang-pill[role="group"] {
+  grid-template-rows: 100%;
+  align-items: center;
+  vertical-align: middle;
+}
+.lang-pill .lang-pill-seg { height: 44px; }
+.lang-pill .lang-pill-seg::before { content: none; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .lang-pill .lang-pill-seg { min-width: 44px; }
+  .pd-topbar .nav-menu-button { width: 44px; height: 44px; }
+}
+
+@media (max-width: 767px) {
+  /* Scrolling brings the prompt back. Keyboard focus must always reveal it. */
+  .chat-pill.is-shown.is-reading:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chat-pill.is-shown:focus-visible { transition: none; }
+}

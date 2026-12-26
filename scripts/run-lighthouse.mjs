@@ -39,6 +39,8 @@ async function audit(profile) {
   if (exitCode !== 0) throw new Error(`Lighthouse ${profile.name} exited with ${exitCode}.`);
   const report = JSON.parse(await readFile(destination, 'utf8'));
   const categories = report.categories;
+  const metric = (key) => Math.round(report.audits[key].numericValue);
+  console.log(profile.name, 'LCP (ms)', metric('largest-contentful-paint'), 'TBT (ms)', metric('total-blocking-time'));
   for (const [name, minimum] of Object.entries({ accessibility: 0.9, seo: 0.9, performance: 0.55 })) {
     if (categories[name].score < minimum) {
       throw new Error(`${profile.name} ${name} score ${categories[name].score} is below ${minimum}.`);

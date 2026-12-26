@@ -22,9 +22,9 @@ import type {
 
 export const siteConfig: SiteConfig = {
   language: "en",
-  siteTitle: "Linfeng Hua｜Senior Digital Expert, AI Agent Products",
+  siteTitle: "Linfeng Hua｜Enterprise AI Products and Agent Workflows",
   siteDescription:
-    "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. I build AI agent workflows that solve real business problems. Based in Shanghai.",
+    "Linfeng Hua works on enterprise AI at BCG and previously managed digital products at Capgemini. Explore Sympo and two AI pilots in manufacturing.",
 }
 
 export const navigationConfig: NavigationConfig = {
@@ -45,8 +45,12 @@ export const heroConfig: HeroConfig = {
   titleLine1: "I build AI agent workflows",
   titleLine2: "that solve real business problems.",
   titleMark: "AI agent workflows",
-  paragraphs: ["Senior Digital Expert at BCG"],
-  resumeLabel: "Download résumé",
+  paragraphs: ["Enterprise AI products and solutions at BCG"],
+  highlights: [
+    { id: "sympo", title: "Sympo", text: "I built and launched a canvas where people can undo individual AI edits.", image: "images/cases/sympo-board-en-800.jpg" },
+    { id: "manufacturing-copilot", title: "Manufacturing Copilot", text: "I designed the operator review step with engineers. Scheduling and tuning pilots won approval.", image: "images/cases/copilot-ui-800.jpg" },
+  ],
+  resumeLabel: "English résumé",
   ctaText: "View work",
   ctaTargetId: "gallery",
   chatLinkLabel: "Ask my AI twin",
@@ -70,7 +74,7 @@ export const heroConfig: HeroConfig = {
 export const philosophyConfig: PhilosophyConfig = {
   eyebrow: "PHILOSOPHY",
   title: "Attention orchestration.",
-  body: "My design training began in industrial design at CCA; today I am a Senior Digital Expert at BCG. For eight years my focus has stayed on one question: what experience do users need? In the age of AI the answer has not changed, but the boundary between people and AI must be drawn more clearly: AI proposes, people decide. Good human–AI collaboration lets users concentrate on their own goals rather than spend effort managing the system.",
+  body: "In a factory, changing one setting can affect a whole production line. We kept the copilot in an advisory role. It could find similar cases and explain risks, while the operator decided what to change. I brought that principle to Sympo, where people can review the evidence and undo individual AI edits.",
   rollingWords: ["EMPATHY", "CLARITY", "RHYTHM", "SYSTEM", "DELIGHT"],
   avatarPath: "/images/avatar.jpg",
 }
@@ -113,7 +117,7 @@ export const galleryConfig: GalleryConfig = {
       image: "images/cases/sympo-board-en.jpg",
       subtitle: "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context.",
       meta: [
-        { label: "Role", value: "Research, interaction, visual design and front end, all done independently" },
+        { label: "Role", value: "Sole creator, from product definition and design through development and launch" },
         { label: "Client", value: "Independent product" },
         { label: "Field", value: "Spatial multi-agent canvas" },
         { label: "Timeline", value: "2026 to present" },
@@ -203,13 +207,13 @@ export const galleryConfig: GalleryConfig = {
       location: "Shanghai",
       year: "2024",
       image: "images/cases/copilot-ui.jpg",
-      subtitle: "Designing AI assistance for production scheduling and process tuning, two tasks that depend heavily on senior expertise.",
+      subtitle: "When schedules conflict or a machine needs tuning, operators need more than a recommendation. I worked with engineers to show the evidence and risks alongside each option.",
       meta: [
         { label: "Role", value: "Worked on problem framing, field research, pilot selection and the AI-assisted workflow design" },
         { label: "Client", value: "Leading EMS manufacturer" },
         { label: "Domain", value: "Enterprise AI, Smart Manufacturing" },
         { label: "Duration", value: "3 months" },
-        { label: "Outcome", value: "PoC validated by the client and formally greenlit" },
+        { label: "Outcome", value: "Scheduling and process tuning pilots approved" },
       ],
       sections: [
         {
@@ -233,19 +237,19 @@ export const galleryConfig: GalleryConfig = {
         },
         {
           label: "Scenario Selection",
-          statement: "We assessed candidate scenarios on four dimensions and selected production scheduling and process tuning as pilots.",
+          statement: "I assessed business value and data readiness. Together we chose production scheduling and process tuning.",
           paragraphs: [
             "The framework asks two groups of questions. The first is whether it is worth doing. User task value: is the task frequent, clearly inefficient, dependent on experience? Business value: can it cut downtime and rework, and can it be reused across lines? The second is whether it can be done. Data maturity: is the data accessible, usable, and linkable to real production context? Technical and risk feasibility: is the cost of an error containable, and can a person review the output? Priorities were confirmed jointly by business, technology, and project teams.",
-            "The result was two complementary pilots. Production scheduling tests a plan-recommendation Copilot on a multi-constraint coordination task: the AI gathers context, flags conflicts, generates candidate plans and explains the trade-offs. Process tuning tests a knowledge-assistance Copilot on an experience-heavy task: the AI retrieves similar cases and proposes parameter ranges with their evidence. The first covers resource coordination across the plant, the second process optimization at the machine, and together they test whether a production Copilot can extend to more tasks.",
+            "We selected two complementary pilots. Production scheduling tests a plan-recommendation Copilot on a multi-constraint coordination task: the AI gathers context, flags conflicts, generates candidate plans and explains the trade-offs. Process tuning tests a knowledge-assistance Copilot on an experience-heavy task: the AI retrieves similar cases and proposes parameter ranges with their evidence. The first covers resource coordination across the plant, the second process optimization at the machine, and together they test whether a production Copilot can extend to more tasks.",
             "The first phase deliberately excluded automatic line-stops and direct equipment control. The PoC focused on whether AI could offer advice that is credible, reviewable, and embedded in the existing workflow.",
           ],
         },
         {
           label: "Workflow Design",
-          statement: "The AI gathers information and proposes options; a person makes the final decision.",
+          statement: "What should an operator check before changing a setting?",
           paragraphs: [
-            "Take equipment fault diagnosis. Traditionally, one anomaly passes through a long sequence: describe the problem, reach an engineer, pull equipment documentation, look for past cases, check machine state, propose candidate causes, and decide the repair. The redesigned Copilot workflow splits that sequence into two parts. The AI aggregates machine and task context, retrieves documents and past cases, generates candidate causes with a troubleshooting order, and shows its evidence and sources. The person verifies conditions on the floor, judges whether the advice applies, approves any repair or parameter change, and owns the final production decision.",
-            "Conversation is only the entry point. The interface also needs task context, source citations, risk warnings, scope of impact, human confirmation steps and decision records; every acceptance or rejection, with its reason, goes back into the knowledge base as experience the organization can reuse. Without these elements, the product would be a general chat tool unable to support production work.",
+            "For process tuning, I worked with engineers to put a review step between advice and action. The prototype shows similar cases, a suggested range and the risks. Operators check whether conditions match their machine before making a decision.",
+            "Similar symptoms can hide differences in machine conditions. Operators can decline a suggestion and record why, so the next person can review that judgment.",
           ],
         },
         {
@@ -254,7 +258,7 @@ export const galleryConfig: GalleryConfig = {
           paragraphs: [
             "The validation produced three conclusions: front-line users understood and accepted the \"AI advises, humans decide\" model; the core workflow held up in near-real tasks; and the prerequisites for scaling were identified one by one, including data quality, context completeness, system integration, permission governance and continuous evaluation.",
             "The deliverables were a product blueprint covering five priority scenarios (new-model tuning, mass-production tuning, production scheduling, equipment fault diagnosis and a production app hub) and a potential-value estimate built from business interviews and scenario assumptions. The estimate is for comparing opportunities; it is a projection, not post-launch performance.",
-            "The PoC passed client validation, and the project was formally approved to move into MVP.",
+            "The client approved pilots for production scheduling and process tuning.",
           ],
         },
         {
@@ -285,7 +289,7 @@ export const galleryConfig: GalleryConfig = {
         { label: "Role", value: "Initiator, Product Lead" },
         { label: "Client", value: "Leading consultancy, internal product" },
         { label: "Domain", value: "AI workflow, presentation production" },
-        { label: "Outcome", value: "Secured internal investment" },
+        { label: "Outcome", value: "Funded internally, then discontinued" },
       ],
       sections: [
         {
@@ -338,14 +342,14 @@ export const galleryConfig: GalleryConfig = {
       domain: "Hiring AI",
       title: "Cross-border developer hiring platform",
       location: "Shanghai",
-      year: "2024",
+      year: "Launched",
       image: "images/cases/recruiting-platform.jpg",
       subtitle: "A two-sided matching experience for overseas employers and Chinese tech talent: employers see the reasoning behind each recommendation, candidates see the status of each application.",
       meta: [
-        { label: "Role", value: "Designed the employer-side explainable matching experience; contributed to the two-sided experience" },
+        { label: "Role", value: "Designed and tested the employer matching flow" },
         { label: "Client", value: "A startup backed by a top-tier investor" },
         { label: "Domain", value: "Two-sided Platform, AI Matching" },
-        { label: "Outcome", value: "Core two-sided experience designed from 0 to 1 and launched" },
+        { label: "Outcome", value: "Launched with six visible matching factors for employers" },
       ],
       sections: [
         {
@@ -379,9 +383,9 @@ export const galleryConfig: GalleryConfig = {
         },
         {
           label: "Outcomes",
-          statement: "The core experience for both sides was designed from 0 to 1 and launched.",
+          statement: "Employers can see why a candidate came up.",
           paragraphs: [
-            "The platform has launched. Employers can review the reasoning behind every recommendation, and candidates can see the status of every application.",
+            "I broke the score into six factors. On the live platform, employers can review each factor and give feedback. Candidates can track their applications.",
           ],
         },
         {
@@ -639,7 +643,7 @@ export const experienceConfig: ExperienceConfig = {
     {
       period: "2022 — Present",
       company: "BCG, Boston Consulting Group",
-      role: "Senior Digital Expert",
+      role: "Senior Digital Designer",
       location: "Shanghai",
       summary:
         "Leading AI and digital transformation work for large enterprises, mostly Fortune 500 companies in manufacturing, finance and insurance. Over the past two years, focused on experience design for enterprise AI workflows and AI creative workflows, owning experience strategy and product design from opportunity identification to a testable PoC.",
@@ -657,7 +661,7 @@ export const experienceConfig: ExperienceConfig = {
     {
       period: "2019 — 2020",
       company: "CBi ChinaBridge",
-      role: "UX & Service Design Strategist",
+      role: "UX Strategy Consultant",
       location: "Shanghai",
       summary:
         "Used user research, journey maps and service blueprints to help clients develop new B2B businesses. Facilitated cross-functional co-creation workshops, taking concepts through to prototype validation.",
@@ -714,7 +718,7 @@ export const aboutConfig: AboutConfig = {
       name: "San Francisco",
       latin: "旧金山",
       year: 2013,
-      caption: "Industrial design at CCA, with a minor in human-computer interaction.",
+      caption: "Industrial design at CCA, with a minor in interaction design.",
       coords: "37.77°N 122.42°W",
     },
     {
@@ -729,12 +733,12 @@ export const aboutConfig: AboutConfig = {
   presentLabel: "Present",
   clusterLabel: "Nanjing and Shanghai, about 300 km apart",
   bioTitle: "Linfeng Hua",
-  bioLead: "I design, build and ship digital products and AI applications.",
+  bioLead: "I build enterprise AI products around the decisions people need to make.",
   bioParagraphs: [
-    "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Human-Computer Interaction. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
-    "My work spans business, design and technology. I take a project from a complex business problem through product definition, technical validation and delivery, and my focus throughout is on turning the idea into something people can actually use.",
+    "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Interaction Design. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
+    "At Capgemini, I managed requirements, release planning and delivery for four products across markets. At BCG, I often start a step earlier. Given an entire production line, which two tasks should we try AI on first?",
     "Outside of work, I keep exploring the boundaries of AI applications. Since 2024 I have been working with local models and AI workflows, designing and building several AI products on my own, including Sympo, which is now live and in beta testing.",
-    "I am especially interested in how people and AI work together: how AI can help people understand a problem, form a judgment and act on it, while the final decision stays with them.",
+    "On the factory floor, operators need to check a suggested setting. In Sympo, people need to trace a conclusion to its source and undo an edit without losing the rest of their work.",
   ],
   portraitAlt: "Linfeng Hua",
   eduLabel: "Education",
@@ -742,7 +746,7 @@ export const aboutConfig: AboutConfig = {
     {
       period: "2013 — 2017",
       school: "California College of the Arts",
-      detail: "BFA Industrial Design, Minor in Human-Computer Interaction",
+      detail: "BFA Industrial Design, Minor in Interaction Design",
     },
   ],
   contactCtaLabel: "Get in touch",
@@ -781,7 +785,7 @@ export const footerConfig: FooterConfig = {
       heading: "Location & education",
       entries: [
         { text: "Shanghai, China", icon: "pin" },
-        { text: "BFA Industrial Design, CCA, Minor in Human-Computer Interaction", icon: "school" },
+        { text: "BFA Industrial Design, CCA, Minor in Interaction Design", icon: "school" },
       ],
     },
   ],
@@ -826,7 +830,7 @@ export const copilotShowcaseConfig: CopilotShowcaseConfig = {
     "The client's initial question was broad: where can generative AI improve production?",
     "Pilots were assessed on four dimensions; process tuning, the task most dependent on senior expertise, was selected.",
     "Retrieve process curves, search past cases and check the process window.",
-    "Every recommendation comes with evidence: hit rate, scope, risks.",
+    "Operators can review past cases, affected equipment and risks before deciding.",
     "Operators can ask follow-up questions, and the AI responds with answers they can verify.",
     "A person accepts or rejects; each decision and its reason goes back into the knowledge base.",
   ],
@@ -958,7 +962,7 @@ export const sympoConfig: SympoConfig = {
     "Sympo moves the thinking onto a board where evidence, claims and directions sit side by side. Four AI subagents, orchestrated by Copilot, verify evidence, fork directions, build prototypes and critique. Rejected directions are kept along with the reasons; when new evidence arrives, the system asks whether a decision should be revisited.",
   ],
   facts: [
-    { label: "Role", value: "Research, interaction, visual design and front end, all done independently" },
+    { label: "Role", value: "Sole creator, from product definition and design through development and launch" },
     { label: "Architecture", value: "Superagent architecture: one orchestrator directing four specialist subagents" },
     { label: "Models", value: "Integrates both cloud and local models, assigned by task" },
     { label: "Platforms", value: "Built for macOS and Windows desktops, with interaction designed across devices" },

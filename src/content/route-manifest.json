@@ -4,31 +4,29 @@
     "zh": {
       "name": "华临风",
       "siteName": "华临风 HUA LINFENG",
-      "jobTitle": "资深数字专家",
-      "description": "BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验，打造能解决企业真实业务问题的智能体工作流。",
+      "jobTitle": "资深数字设计师",
+      "description": "华临风，现任职于 BCG，曾任凯捷高级数字产品经理，拥有 7 年以上企业产品经验。独立开发并上线 Sympo，在制造业参与排产与工艺调参两个 AI 试点。",
       "knowsAbout": [
-        "AI Agent 产品设计",
-        "多 Agent 协作",
-        "体验设计",
-        "交互架构",
-        "产品管理",
-        "前端开发",
-        "服务设计"
+        "企业 AI 产品管理",
+        "智能体工作流",
+        "多智能体协作",
+        "场景筛选与概念验证",
+        "人机协作",
+        "交互设计"
       ]
     },
     "en": {
       "name": "Linfeng Hua",
       "siteName": "Linfeng Hua",
-      "jobTitle": "Senior Digital Expert",
-      "description": "Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design, building AI agent workflows that solve real business problems.",
+      "jobTitle": "Senior Digital Designer",
+      "description": "Linfeng Hua works on enterprise AI at BCG and previously managed digital products at Capgemini. Explore Sympo and two AI pilots in manufacturing.",
       "knowsAbout": [
-        "AI agent product design",
+        "Enterprise AI product management",
+        "AI agent workflows",
         "Multi-agent collaboration",
-        "Experience design",
-        "Interaction architecture",
-        "Product management",
-        "Frontend development",
-        "Service design"
+        "Use case selection and prototyping",
+        "Human-AI collaboration",
+        "Interaction design"
       ]
     },
     "alternateName": [
@@ -60,28 +58,28 @@
       "path": "/zh",
       "locale": "zh",
       "kind": "home",
-      "title": "华临风 HUA LINFENG｜BCG 资深数字专家，AI Agent 产品设计与交付",
-      "description": "华临风作品集。BCG 资深数字专家、前凯捷高级数字产品经理，8 年企业级产品与体验设计经验。打造能解决企业真实业务问题的智能体工作流。常驻上海。"
+      "title": "华临风｜企业 AI 产品与智能体工作流",
+      "description": "华临风，现任职于 BCG，曾任凯捷高级数字产品经理，拥有 7 年以上企业产品经验。独立开发并上线 Sympo，在制造业参与排产与工艺调参两个 AI 试点。"
     },
     {
       "path": "/en",
       "locale": "en",
       "kind": "home",
-      "title": "Linfeng Hua｜Senior Digital Expert, AI Agent Products",
-      "description": "Portfolio of Linfeng Hua: Senior Digital Expert at BCG, Ex-Senior Digital Product Manager at Capgemini, with 8 years across enterprise product and experience design. I build AI agent workflows that solve real business problems. Based in Shanghai."
+      "title": "Linfeng Hua｜Enterprise AI Products and Agent Workflows",
+      "description": "Linfeng Hua works on enterprise AI at BCG and previously managed digital products at Capgemini. Explore Sympo and two AI pilots in manufacturing."
     },
     {
       "path": "/zh/about",
       "locale": "zh",
       "kind": "about",
-      "title": "关于华临风｜BCG 资深数字专家",
+      "title": "关于华临风｜工作经历与教育背景",
       "description": "华临风的经历：CCA 工业设计毕业，回到上海后从事服务设计与数字产品管理，2022 年加入 BCG 负责企业 AI 项目，并独立开发 Sympo。"
     },
     {
       "path": "/en/about",
       "locale": "en",
       "kind": "about",
-      "title": "About Linfeng Hua｜Senior Digital Expert at BCG",
+      "title": "About Linfeng Hua｜Experience and Education",
       "description": "Linfeng Hua's background: industrial design at CCA, service design and digital product management in Shanghai, enterprise AI projects at BCG since 2022, and Sympo as an independent product."
     },
     {
@@ -120,7 +118,7 @@
       "kind": "work",
       "projectId": "manufacturing-copilot",
       "title": "智造 Copilot｜华临风作品集",
-      "description": "BCG 客户项目：面向智能制造排产与工艺调参的企业 AI 工作流设计。"
+      "description": "我参与筛选了排产和工艺调参两个试点，明确由 AI 提出建议、现场人员确认。两项试点均获客户批准。"
     },
     {
       "path": "/en/work/manufacturing-copilot",
@@ -128,7 +126,7 @@
       "kind": "work",
       "projectId": "manufacturing-copilot",
       "title": "Manufacturing Copilot｜Linfeng Hua Portfolio",
-      "description": "BCG client project: enterprise AI workflow design for production scheduling and process tuning in smart manufacturing."
+      "description": "I helped select scheduling and process tuning for two pilots. Operators reviewed AI suggestions. The client approved both pilots."
     },
     {
       "path": "/zh/work/briefing-agent",
@@ -136,7 +134,7 @@
       "kind": "work",
       "projectId": "briefing-agent",
       "title": "DeckBuddy｜华临风作品集",
-      "description": "BCG 内部产品：按角色分配 AI 介入深度、在关键节点保留人工确认的演示稿生成工具。"
+      "description": "我在 BCG 发起了演示稿生成工具 DeckBuddy，争取到内部投资，并在通用模型能够承担核心任务后停止专项开发。"
     },
     {
       "path": "/en/work/briefing-agent",
@@ -144,7 +142,7 @@
       "kind": "work",
       "projectId": "briefing-agent",
       "title": "DeckBuddy｜Linfeng Hua Portfolio",
-      "description": "BCG internal product: a slide-generation tool that sets AI involvement by role and keeps human confirmation at key steps."
+      "description": "I initiated DeckBuddy at BCG and secured internal funding for a presentation assistant. We stopped development as general-purpose models caught up."
     },
     {
       "path": "/zh/work/recruiting-platform",
@@ -152,7 +150,7 @@
       "kind": "work",
       "projectId": "recruiting-platform",
       "title": "跨境开发者招聘平台｜华临风作品集",
-      "description": "BCG 客户项目：跨境开发者招聘平台的双边 AI 匹配体验设计。"
+      "description": "我负责雇主端的匹配设计和原型验证，把一个总分拆成六项可核对的依据。 平台已上线。雇主可以逐项核对推荐依据，求职者可以追踪申请进度。"
     },
     {
       "path": "/en/work/recruiting-platform",
@@ -160,7 +158,7 @@
       "kind": "work",
       "projectId": "recruiting-platform",
       "title": "Cross-border Developer Hiring Platform｜Linfeng Hua Portfolio",
-      "description": "BCG client project: two-sided AI matching experience design for a cross-border developer hiring platform."
+      "description": "I designed and tested the employer matching flow, breaking the overall score into six factors. The platform launched with explanations for employers and application tracking for candidates."
     },
     {
       "path": "/zh/work/ux-metrics",
