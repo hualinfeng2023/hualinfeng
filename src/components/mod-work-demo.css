@@ -1,0 +1,91 @@
+.mw-demo {
+  --mw-accent: #ceff50;
+  --mw-muted: #a6aca3;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  position: relative;
+  background: #121413;
+  color: #e4e8df;
+  color-scheme: dark;
+  border: 1px solid #303431;
+  border-radius: 18px;
+  overflow: hidden;
+  font: 400 14px/1.45 var(--font-body, sans-serif);
+  text-align: left;
+  user-select: none;
+}
+
+.mw-demo-top, .mw-demo-bottom {
+  padding: 9px clamp(16px, 4cqw, 28px);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.6cqw, 20px);
+  font-size: clamp(12px, 2.25cqw, 14px);
+  color: var(--mw-muted);
+}
+
+.mw-demo-bottom {
+  padding-bottom: clamp(12px, 3cqw, 20px);
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.mw-demo-top { padding-top: clamp(10px, 2.2cqw, 18px); }
+.mw-demo-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--mw-accent); }
+.mw-demo-slash { color: #747c72; }
+
+.mw-demo button {
+  background: none;
+  border: 0;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.mw-demo button:focus-visible {
+  outline: 2px solid var(--mw-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mw-demo .mw-demo-reset {
+  margin-left: auto;
+  margin-right: -12px;
+  width: 44px;
+}
+
+.mw-demo .mw-demo-view {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.95;
+  min-height: 178px;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  position: relative;
+}
+
+.mw-demo-view canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.mw-demo .mw-demo-view:active { cursor: grabbing; }
+.mw-demo .mw-demo-view:focus-visible { outline-offset: -4px; }
+.mw-demo-meta { font-variant-numeric: tabular-nums; }
+.mw-demo-hint { color: #93998f; }
+.mw-demo .mw-demo-pose { margin-left: auto; color: #d4d9d0; }
+.mw-demo .mw-demo-locate { color: var(--mw-accent); }
+.mw-demo .mw-demo-reset:hover, .mw-demo .mw-demo-pose:hover { color: var(--mw-accent); }
+.mw-demo .mw-demo-locate:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@container (max-width: 490px) {
+  .mw-demo-bottom { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 6px; }
+  .mw-demo-top { padding-block: 4px 0; }
+  .mw-demo .mw-demo-pose { margin-left: 0; justify-self: start; }
+  .mw-demo-hint, .mw-demo-locate { justify-self: end; }
+  .mw-demo-bottom button { font-size: 13px; }
+}

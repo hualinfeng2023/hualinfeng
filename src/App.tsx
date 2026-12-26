@@ -5,7 +5,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './components/Navigation';
 import Cursor from './components/Cursor';
-import Loader from './components/Loader';
+import ImmersiveGallery from './sections/ImmersiveGallery';
+import './portfolio.css';
+import './legacy-theme.css';
 import Foyer from './sections/Foyer';
 import { useConfigs, useLang } from './i18n-hooks';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
@@ -18,12 +20,10 @@ import { readHashId } from './lib/hash';
 
 /* Code-split: three.js (WebGL fluid), the work chapter, chrome that is not
  * the foyer, and the two secondary views leave the entry chunk. */
-const ImmersiveGallery = lazy(() => import('./sections/ImmersiveGallery'));
 const WorkflowStack = lazy(() => import('./sections/WorkflowStack'));
 const MethodTeaser = lazy(() => import('./sections/MethodTeaser'));
 const Footer = lazy(() => import('./sections/Footer'));
 const WorksIndex = lazy(() => import('./components/WorksIndex'));
-const QuickNav = lazy(() => import('./components/QuickNav'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const AboutPage = lazy(() => import('./pages/about/AboutPage'));
@@ -57,7 +57,6 @@ function StaticBackdrop() {
 /* True while a home chapter below the foyer is still a placeholder: its
  * lazy chunk has not loaded yet, so everything after it will move. */
 function homeChaptersPending() {
-  if (document.querySelector('#gallery > .is-slot')) return true;
   return ['workflow', 'method', 'footer'].some((id) => {
     const node = document.getElementById(id);
     return !!node && node.childElementCount === 0;
@@ -100,7 +99,6 @@ function App() {
   const { lang } = useLang();
   const reducedMotion = usePrefersReducedMotion();
   const afterFoyer = useAfterFoyer(reducedMotion);
-  const [revealed, setRevealed] = useState(false);
   const [route, setRoute] = useState<PortfolioRoute>(() => routeFromLocation());
   const lenisRef = useRef<Lenis | null>(null);
   const savedScrollRef = useRef(0);
@@ -117,7 +115,11 @@ function App() {
   useEffect(() => installMountSheen(), []);
 
   useEffect(() => {
-    const syncRoute = () => setRoute(routeFromLocation());
+    const syncRoute = (event: Event) => {
+      const next = routeFromLocation();
+      if (event.type === 'popstate' && next.kind === 'home') pendingScrollRef.current = savedScrollRef.current;
+      setRoute(next);
+    };
     const previousScrollRestoration = window.history.scrollRestoration;
     // Route changes reuse one document. Let the route determine its landing
     // position instead of allowing the browser to restore the home position
@@ -134,7 +136,7 @@ function App() {
   }, []);
 
   const handleSelectProject = useCallback((id: string, hash?: string) => {
-    savedScrollRef.current = window.scrollY;
+    if (route.kind === 'home') savedScrollRef.current = window.scrollY;
     // Stop the long showcase track and any in-flight Lenis momentum before
     // swapping it for a lazy-loaded detail view. Waiting until the new route
     // paints is too late: Lenis can reapply the old deep-page position while
@@ -143,7 +145,7 @@ function App() {
     lenisRef.current?.scrollTo(0, { immediate: true, force: true });
     pendingScrollRef.current = 0;
     navigateTo({ kind: 'work', locale: lang, projectId: id }, hash ? { hash } : {});
-  }, [lang]);
+  }, [lang, route.kind]);
 
   const handleBack = useCallback(() => {
     pendingScrollRef.current = savedScrollRef.current;
@@ -195,7 +197,7 @@ function App() {
     const lenis = lenisRef.current;
     if (lenis) {
       lenis.scrollTo(el, {
-        duration: opts?.duration ?? 1.5,
+        duration: opts?.duration ?? 0.88,
         offset: opts?.offset ?? 0,
         force: true,
         immediate: opts?.immediate ?? false,
@@ -250,11 +252,13 @@ function App() {
               waitForStableHeight().then(go);
               return;
             }
-            breatheHighlight(el);
+            if (id === 'gallery') el.querySelector<HTMLElement>('.work-screen')?.focus({ preventScroll: true });
+            else if (!reducedMotion) breatheHighlight(el);
           },
         });
       };
-      waitForStableHeight().then(go);
+      if (id === 'gallery') go();
+      else waitForStableHeight().then(go);
     };
     /* detail is a project id, or { id, hash } to land on a chapter such as
        the live demo (#project-demo) */
@@ -311,7 +315,7 @@ function App() {
       window.removeEventListener('linfeng-open-philosophy', onOpenPhilosophy);
       window.removeEventListener('linfeng-scroll-section', onScrollSection);
     };
-  }, [route.kind, pageOpen, getProjectById, handleBack, handleBackAbout, handleOpenPage, handleSelectProject, selectedProjectId]);
+  }, [reducedMotion, route.kind, pageOpen, getProjectById, handleBack, handleBackAbout, handleOpenPage, handleSelectProject, selectedProjectId]);
 
   useLayoutEffect(() => {
     /* Returning home to a specific section takes priority over restoring
@@ -360,7 +364,7 @@ function App() {
   useEffect(() => {
     if (reducedMotion) return;
     const lenis = new Lenis({
-      lerp: 0.05,
+      lerp: 0.115,
     });
     lenisRef.current = lenis;
     lenisStore.current = lenis;
@@ -427,14 +431,14 @@ function App() {
         <StaticBackdrop />
         <main id="main-content">
           <Suspense fallback={null}>
-            <ProjectDetail project={selectedProject} onBack={handleBack} />
+            <ProjectDetail key={selectedProject.id} project={selectedProject} onBack={handleBack} />
           </Suspense>
         </main>
         <Suspense fallback={null}>
           <WorksIndex currentId={selectedProjectId} />
           <ChatWidget />
         </Suspense>
-        <Cursor />
+        {selectedProject.id !== 'mod-work' && selectedProject.id !== 'sympo' && <Cursor />}
       </div>
     );
   }
@@ -459,32 +463,18 @@ function App() {
   }
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div className="portfolio-home" style={{ position: 'relative' }}>
       <RouteMeta route={route} />
-      <Loader onReveal={() => setRevealed(true)} />
-      <div className="room-light" aria-hidden="true" />
+
       <Navigation />
-      {afterFoyer && (
-        <Suspense fallback={null}>
-          <QuickNav />
-        </Suspense>
-      )}
 
       <main id="main-content">
-        <div id="hero-section" style={{ position: 'relative', zIndex: 1 }}>
-          <Foyer revealed={revealed} />
+        <div id="hero-section" data-chat-hide style={{ position: 'relative', zIndex: 1 }}>
+          <Foyer />
         </div>
 
-        {/* Work first: Sympo leads, the BCG projects follow. Kept off the
-            first paint so Lighthouse measures the foyer, not the walk. */}
-        <div id="gallery" style={{ position: 'relative', zIndex: 3 }}>
-          {afterFoyer ? (
-            <Suspense fallback={<div className="sympo-walk is-slot" aria-hidden="true" />}>
-              <ImmersiveGallery onSelect={handleSelectProject} />
-            </Suspense>
-          ) : (
-            <div className="sympo-walk is-slot" aria-hidden="true" />
-          )}
+        <div id="gallery" data-chat-hide>
+          <ImmersiveGallery onSelect={handleSelectProject} />
         </div>
 
         {/* How an idea becomes a product: right after the work, so the
@@ -521,7 +511,6 @@ function App() {
           <ChatWidget />
         </Suspense>
       )}
-      <Cursor />
     </div>
   );
 }

@@ -202,7 +202,7 @@ export interface CopilotShowcaseConfig {
    decision from a shipped case; the section reads them from galleryConfig
    by project id + decision title, so the wording lives in one place. */
 export type AttentionRole = 'scout' | 'strategist' | 'critic' | 'wright' | 'copilot'
-/** One Sympo moment: five agents are working and a single decision reaches
+/** One SYMPŌ moment: five agents are working and a single decision reaches
  * the user. The other agents are shown silent; routine output is a quiet line. */
 export interface AttentionConfig {
   project: string
@@ -234,7 +234,7 @@ export interface AgentMethodConfig {
 }
 
 
-/* The home page's account of how I take an idea to a product: one Sympo
+/* The home page's account of how I take an idea to a product: one SYMPŌ
    example passes four stages on a stack of vellum sheets, over the shared
    project context. Layout and motion live in WorkflowStack. */
 export interface WorkflowConfig {
@@ -266,7 +266,7 @@ export interface WorkflowConfig {
   reviewNote: string
   reworkLine: string
   /** The acceptance criteria, each pointed at the delivered screen (the
-   * Sympo decision panel, sympoConfig.ledeImage / ledeNotes). */
+   * SYMPŌ decision panel, sympoConfig.ledeImage / ledeNotes). */
   criteria: string[]
   productCaption: string
   /** Read by screen readers in place of the animated stage. */
@@ -416,13 +416,13 @@ export const heroConfig: HeroConfig = {
   chatLinkLabel: "向我的 AI 分身提问",
   exhibit: {
     no: "No. 01",
-    title: "Sympo",
+    title: "SYMPŌ",
     kind: "独立产品",
     year: "2026",
-    caption: "Sympo 画板按收集、探索、原型与快照四个阶段分区，AI 角色的草稿与用户的决策均保留在画板上。",
+    caption: "SYMPŌ 画板按收集、探索、原型与快照四个阶段分区，AI 角色的草稿与用户的决策均保留在画板上。",
     logo: "images/logos/sympo-mark.svg",
     image: "images/cases/sympo-board.jpg",
-    imageAlt: "Sympo 画板：左侧呈现收集到的证据，右侧展示 AI 拆解出的候选方向",
+    imageAlt: "SYMPŌ 画板：左侧呈现收集到的证据，右侧展示 AI 拆解出的候选方向",
     board: {
       pano: "images/cases/board/sympo-pano.webp",
       chrome: "images/cases/board/sympo-chrome.webp",
@@ -482,13 +482,13 @@ export const galleryConfig: GalleryConfig = {
   projects: [
     {
       id: "sympo",
-      title: "Sympo",
+      title: "SYMPŌ",
       location: "上海",
       year: "2026",
       image: "images/cases/sympo-board.jpg",
       subtitle: "面向前期产品决策的多 Agent 空间画布。通过版本留痕与细粒度回退，解决 AI 改稿直接覆盖、关键决策被长对话淹没的痛点。",
       meta: [
-        { label: "角色", value: "独立完成调研、交互、视觉与前端开发" },
+        { label: "角色", value: "独立设计与开发" },
         { label: "客户", value: "独立产品" },
         { label: "领域", value: "多 Agent 空间画布" },
         { label: "周期", value: "2026 年至今" },
@@ -501,7 +501,7 @@ export const galleryConfig: GalleryConfig = {
           statement: "用 AI 推演复杂问题时，对话越长，脉络越容易散乱。",
           paragraphs: [
             "聊天窗口只能线性向下滚动。敲定的结论、否决的方案以及当时的依据，很快就被淹没在几百条消息里；换一个新对话，AI 又会把否决过的建议重新提一遍。",
-            "我需要的是一块可视化画板：证据集中呈现，多个方向并列对比，哪个方向被否决、为什么否决，一眼就能查到。Sympo 就是这样一块面向个人工作者的画板，由不同角色的 AI 分工配合。",
+            "我需要的是一块可视化画板：证据集中呈现，多个方向并列对比，哪个方向被否决、为什么否决，一眼就能查到。SYMPŌ 就是这样一块面向个人工作者的画板，由不同角色的 AI 分工配合。",
           ],
         },
         {
@@ -543,8 +543,8 @@ export const galleryConfig: GalleryConfig = {
           label: "取舍",
           statement: "我决定暂不做 24 小时常驻后台的 Agent。",
           paragraphs: [
-            "我系统研究过常驻后台 Agent 的设计方案，包括事件收件箱、定时器、长期记忆和待批准暂停机制。但 Sympo 是用户在场时才协同工作的工具，阶段规则本身就是为了防止 AI 越过人提前行动。后台常驻不仅带来成本和隐私顾虑，也容易让用户失去掌控感。",
-            "最终我只吸收了其中的分工思路，而这些机制在 Sympo 中大多已有对应：草稿机制相当于「暂停待批」，回到应用时的简报相当于「发件箱」。唯一值得引入的定时功能，是到期提醒复查测试结果。若将来确有必须在应用关闭时执行的任务，再另行评估。",
+            "我系统研究过常驻后台 Agent 的设计方案，包括事件收件箱、定时器、长期记忆和待批准暂停机制。但 SYMPŌ 是用户在场时才协同工作的工具，阶段规则本身就是为了防止 AI 越过人提前行动。后台常驻不仅带来成本和隐私顾虑，也容易让用户失去掌控感。",
+            "最终我只吸收了其中的分工思路，而这些机制在 SYMPŌ 中大多已有对应：草稿机制相当于「暂停待批」，回到应用时的简报相当于「发件箱」。唯一值得引入的定时功能，是到期提醒复查测试结果。若将来确有必须在应用关闭时执行的任务，再另行评估。",
           ],
         },
         {
@@ -559,7 +559,7 @@ export const galleryConfig: GalleryConfig = {
           label: "当前进展",
           tone: "reflection",
           paragraphs: [
-            "Sympo 官网与 macOS 首版已于 2026 年 11 月底上线，Windows 版本已完成适配，目前有 10 家一人公司参与内测。在线 demo 可直接体验：画板中预置了一个 AI 剪辑 Agent 的既有决策，加入一条新的内测反馈后，四个 AI 角色会重新核查该决策，最终由用户决定维持原方案还是重新选择。",
+            "SYMPŌ 官网与 macOS 首版已于 2026 年 11 月底上线，Windows 版本已完成适配，目前有 10 家一人公司参与内测。在线 demo 可直接体验：画板中预置了一个 AI 剪辑 Agent 的既有决策，加入一条新的内测反馈后，四个 AI 角色会重新核查该决策，最终由用户决定维持原方案还是重新选择。",
           ],
         },
       ],
@@ -567,8 +567,65 @@ export const galleryConfig: GalleryConfig = {
         { title: "AI 产出默认为草稿", rationale: "AI 生成的卡片经用户确认采纳后才生效；对已采纳的内容，AI 只能提出修改建议，不可直接改动。" },
         { title: "否决的方向留在画板上", rationale: "测试未通过时，将结果与原因记录在卡片上便于回溯，同时写入记忆，避免 AI 重复推荐同一方案。" },
         { title: "Critic 先独立判断", rationale: "先通读画板并得出结论，再对照 Strategist 的意见；一致时保持静默，提出反对时必须指向具体卡片并给出可执行的核查方式。" },
-        { title: "暂不做 24 小时常驻 Agent", rationale: "Sympo 只在用户在场时工作。后台常驻会带来成本与隐私顾虑，也容易削弱掌控感，待确有刚需时再评估。" },
+        { title: "暂不做 24 小时常驻 Agent", rationale: "SYMPŌ 只在用户在场时工作。后台常驻会带来成本与隐私顾虑，也容易削弱掌控感，待确有刚需时再评估。" },
         { title: "轻任务本地跑，重任务上云端", rationale: "本地 9B 模型处理对话与打标签，方向拆解与综合判断交给云端；设置每日调用预算，并预留四分之一给重任务。" },
+      ],
+    },
+    {
+      id: "mod-work",
+      title: "MOD WORK",
+      domain: "3D 模组创作工具",
+      location: "上海",
+      year: "2026",
+      image: "images/cases/mod-work.webp",
+      subtitle: "照片里的肩膀看起来更宽，模型就该跟着改吗？我让创作者先核对 AI 在参考照上标出的关键点，再逐项确认体型建议，把选中的调整带入 3D 草稿。",
+      meta: [
+        { label: "角色", value: "独立设计与开发" },
+        { label: "客户", value: "独立产品" },
+        { label: "平台", value: "Windows" },
+        { label: "领域", value: "3D 模组创作工具" },
+      ],
+      sections: [
+        {
+          label: "参考照片",
+          statement: "先弄清照片能告诉我们什么。",
+          paragraphs: [
+            "同一个人，站姿、衣服和拍摄角度一变，肩膀看起来就可能宽一圈。创作者先核对人物和赛季，再用同一赛季的多张全身照作参考。",
+            "AI 可以预标身体关键点。位置不准时，创作者可以删除错点、手动补标。系统按视角分别呈现照片里看得到的比例，不把它们当成真实三维尺寸。",
+          ],
+        },
+        {
+          label: "逐项校正",
+          statement: "把照片带来的差异和整套体型目标分开。",
+          paragraphs: [
+            "创作者已经调好肩膀，只想参考照片修正胯部。如果直接套用整套体型，原来精修过的肩膀也会跟着变。",
+            "我把建议拆成两种。「照片修正」只叠加照片带来的差值，「整体目标」按目标值替换勾选的部位。手动调过的部位默认不勾选。测量结果需要复查时，全部建议都留给创作者逐项确认。",
+          ],
+        },
+        {
+          label: "草稿保护",
+          statement: "在带入草稿的那一刻，再检查一次。",
+          paragraphs: [
+            "如果勾选后又手动改了其中一个部位，系统会暂停整批操作，保留手动修改，提示重新核对。未选中的部位不受影响。",
+            "确认后，创作者先在 3D 预览里检查效果，还可以撤销。界面明确提示改动已带入草稿，尚未写入游戏。",
+          ],
+        },
+        {
+          label: "护具校验",
+          statement: "换个姿势，还能找到穿模点吗？",
+          paragraphs: [
+            "体型变了，护具的贴合也要重新检查。我让标记跟随当前姿势下的模型顶点，创作者可以直接在 3D 视图中找到需要复查的位置。",
+            "如果检测结果已经过期，或无法确认问题来自哪件护具，工具就暂停定位，避免把人带到错误的位置。",
+          ],
+        },
+        {
+          label: "验证范围",
+          statement: "手动调回零，也是一项需要保护的选择。",
+          paragraphs: [
+            "如果创作者主动把肩部参数调回零，系统仍会把它视为手动修改。只有创作者重新勾选，照片建议才会影响这个部位。",
+            "九项照片建议测试和四项护具定位测试均通过。测试用模拟数据检查计算和交互规则，未评估照片识别精度或游戏内表现。",
+          ],
+        },
       ],
     },
     {
@@ -1148,7 +1205,7 @@ export const aboutConfig: AboutConfig = {
   bioParagraphs: [
     "17 岁赴美求学，在加州艺术学院主修工业设计，辅修人机交互。2018 年回国后，先后从事服务设计、数字产品管理和企业数字化咨询，于 2022 年加入 BCG。",
     "我的工作横跨业务、设计与技术。从理解复杂的业务问题，到产品定义、技术验证和实际交付，我始终关注如何将想法转化为真正可用的产品。",
-    "工作之外，我持续探索 AI 的应用边界。自 2024 年起，我开始研究本地模型与 AI 工作流，独立设计和开发了多款 AI 产品，其中代表作品 Sympo 已上线并开放内测。",
+    "工作之外，我持续探索 AI 的应用边界。自 2024 年起，我开始研究本地模型与 AI 工作流，独立设计与开发了多智能体决策画板 SYMPŌ 和 3D 模组创作工具 MOD WORK。SYMPŌ 已上线并开放内测。",
     "我尤其关注人与 AI 的协作关系：如何让 AI 帮助人更好地理解问题、形成判断和采取行动，同时保留人对最终决策的掌控权。",
   ],
   portraitAlt: "华临风",
@@ -1299,8 +1356,8 @@ export const agentMethodConfig: AgentMethodConfig = {
     "quiet": "新增 5 份访谈记录，已存为草稿。",
     "caption": "五个 Agent 协同运转，用户只需处理眼前这一项判断。"
   },
-  sympoLine: "这些原则直接写入了 Sympo 的阶段约定：AI 产出默认为草稿，Critic 只在意见相左时发言，任何越界行为都按缺陷处理。",
-  sympoCta: "阅读 Sympo 案例",
+  sympoLine: "这些原则直接写入了 SYMPŌ 的阶段约定：AI 产出默认为草稿，Critic 只在意见相左时发言，任何越界行为都按缺陷处理。",
+  sympoCta: "阅读 SYMPŌ 案例",
 }
 
 export const workflowConfig: WorkflowConfig = {
@@ -1325,7 +1382,7 @@ export const workflowConfig: WorkflowConfig = {
   question: "瓶颈在模型能力，还是思考过程没有沉淀下来？",
   problem: "对话一长，敲定的结论和否决的理由就被淹没了。",
   sheetTitle: "需求说明",
-  sheetProject: "Sympo",
+  sheetProject: "SYMPŌ",
   rows: [
     { label: "用户", value: "借助 AI 推演前期产品决策的一人公司" },
     { label: "问题", value: "结论与否决理由被长对话淹没", problem: true },
@@ -1347,13 +1404,13 @@ export const workflowConfig: WorkflowConfig = {
   reviewNote: "云端不可用时怎么办？",
   reworkLine: "补充：云端不可用时如实提示",
   criteria: ["否决的方向保留理由", "出现新证据时提示重评"],
-  productCaption: "Sympo macOS 桌面端",
-  aria: "以 Sympo 为例：七条零散念头经 ChatGPT 追问，三条关于工具和模型的假设被划掉，剩下的指向真问题：对话一长，敲定的结论和否决的理由就被淹没了。问题被整理为需求说明，包含用户、问题、需求与验收标准，再拆分为四项任务，分别交给 ChatGPT、Claude Code、Codex 与 Gemini，按不同推理深度仅读取所需项目上下文。验收时，Codex 的任务因缺少云端不可用时的处理被退回，补充后通过。最终交付 Sympo 决策面板，两条验收标准均在界面中落地并由我验收。",
+  productCaption: "SYMPŌ macOS 桌面端",
+  aria: "以 SYMPŌ 为例：七条零散念头经 ChatGPT 追问，三条关于工具和模型的假设被划掉，剩下的指向真问题：对话一长，敲定的结论和否决的理由就被淹没了。问题被整理为需求说明，包含用户、问题、需求与验收标准，再拆分为四项任务，分别交给 ChatGPT、Claude Code、Codex 与 Gemini，按不同推理深度仅读取所需项目上下文。验收时，Codex 的任务因缺少云端不可用时的处理被退回，补充后通过。最终交付 SYMPŌ 决策面板，两条验收标准均在界面中落地并由我验收。",
 }
 
 export const sympoConfig: SympoConfig = {
   projectId: "sympo",
-  title: "Sympo",
+  title: "SYMPŌ",
   tagline: "面向前期产品决策的多 Agent 空间画布。通过版本留痕与细粒度回退，解决 AI 改稿直接覆盖、关键决策被长对话淹没的痛点。",
   keyFacts: [
     { label: "产品建设", value: "0–1", text: "独立完成产品定义与交付" },
@@ -1370,10 +1427,10 @@ export const sympoConfig: SympoConfig = {
   ],
   lede: [
     "这个项目源于我自己的使用痛点：用 AI 推演复杂问题时，对话越长，脉络越容易散乱。聊天窗口只能线性向下滚动，敲定的结论与否决的方案很快被淹没，换一个窗口，AI 又会把旧建议重新提一遍。",
-    "Sympo 把推演过程摊开在一块画板上，证据、判断与候选方向并列呈现。四个子 Agent 由 Copilot 统一编排，分别负责核查证据、拆解方向、制作原型与对照来源审查。被否决的方向连同理由一并留存；新证据出现时，系统会提示是否需要重评既有决策。",
+    "SYMPŌ 把推演过程摊开在一块画板上，证据、判断与候选方向并列呈现。四个子 Agent 由 Copilot 统一编排，分别负责核查证据、拆解方向、制作原型与对照来源审查。被否决的方向连同理由一并留存；新证据出现时，系统会提示是否需要重评既有决策。",
   ],
   facts: [
-    { label: "角色", value: "独立完成调研、交互、视觉与前端开发" },
+    { label: "角色", value: "独立设计与开发" },
     { label: "架构", value: "Superagent 架构：一个编排者统筹调度四个专职子 Agent" },
     { label: "模型", value: "同时接入云端模型与本地模型，按任务路由分配" },
     { label: "平台", value: "适配 macOS 与 Windows 桌面端，并针对多终端设计交互" },
@@ -1388,17 +1445,17 @@ export const sympoConfig: SympoConfig = {
   sourceLabel: "GitHub",
   caseLabel: "阅读完整案例",
   ledeImage: "images/cases/sympo-decision.jpg",
-  ledeAlt: "Sympo 决策面板：已选定的方向 B 及其理由与来源、被搁置的方向 A 和 C 及各自理由，以及决策后新增的一条证据",
-  ledeCaption: "Sympo 决策面板，截自公开 demo",
+  ledeAlt: "SYMPŌ 决策面板：已选定的方向 B 及其理由与来源、被搁置的方向 A 和 C 及各自理由，以及决策后新增的一条证据",
+  ledeCaption: "SYMPŌ 决策面板，截自公开 demo",
   ledeNotes: [
     { top: 57, height: 17, label: "被搁置的方向连同理由一并留存" },
     { top: 77, height: 17, label: "决策后新增的证据，可据此重新评估" },
   ],
   boardImage: "images/cases/sympo-board.jpg",
-  boardAlt: "Sympo 画板：证据、判断和候选方向按阶段排列",
-  boardCaption: "Sympo 画板按阶段分为收集、探索、原型与快照四个区域。",
+  boardAlt: "SYMPŌ 画板：证据、判断和候选方向按阶段排列",
+  boardCaption: "SYMPŌ 画板按阶段分为收集、探索、原型与快照四个区域。",
   walkEmbed: "embeds/sympo/board.zh.html",
-  walkAlt: "Sympo 真实界面：方向 B 已选定，新加入的内测证据对其构成反驳，Strategist 与 Critic 对照来源复核后给出结论，用户打开决策面板，在维持 B 与重新选择之间做出判断。",
+  walkAlt: "SYMPŌ 真实界面：方向 B 已选定，新加入的内测证据对其构成反驳，Strategist 与 Critic 对照来源复核后给出结论，用户打开决策面板，在维持 B 与重新选择之间做出判断。",
   crewLabel: "四个 AI 角色",
   crewTitle: "四个角色各司其职，每次发言前先读取当前阶段的简报。",
   crew: [
@@ -1434,7 +1491,7 @@ export const sympoConfig: SympoConfig = {
     {
       date: "边界",
       title: "暂不做 24 小时常驻 Agent",
-      body: "我系统研究过常驻后台 Agent 的架构实践。但 Sympo 是用户在场时才协同工作的工具，后台常驻不仅带来成本与隐私顾虑，也容易削弱掌控感。最终我只吸收了其中的角色分工思路；若将来确有必须在应用关闭时执行的任务，再另行评估。",
+      body: "我系统研究过常驻后台 Agent 的架构实践。但 SYMPŌ 是用户在场时才协同工作的工具，后台常驻不仅带来成本与隐私顾虑，也容易削弱掌控感。最终我只吸收了其中的角色分工思路；若将来确有必须在应用关闭时执行的任务，再另行评估。",
     },
     {
       date: "路由",
@@ -1473,7 +1530,7 @@ export const chatConfig: ChatConfig = {
   suggestions: [
     { label: "他最擅长什么样的项目？", prompt: "他最擅长什么样的项目？" },
     { label: "「智造 Copilot」是怎么落地的？", prompt: "详细讲讲「智造 Copilot」这个项目是怎么落地的？" },
-    { label: "Sympo 是怎么做出来的？", prompt: "讲讲 Sympo：他为什么做、怎么设计 AI 角色的分工？" },
+    { label: "SYMPŌ 是怎么做出来的？", prompt: "讲讲 SYMPŌ：他为什么做、怎么设计 AI 角色的分工？" },
   ],
   leadTitle: "想直接联系他本人？",
   leadBody: "如需沟通招聘或合作，可通过下方公开方式直接联系他本人。",

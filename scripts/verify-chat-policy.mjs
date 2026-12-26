@@ -4,6 +4,7 @@ import {
   CHAT_CONTEXT_MESSAGE_LIMIT,
   SYSTEM_PROMPT_EN,
   SYSTEM_PROMPT_ZH,
+  TOOLS,
   enforceGroundedReply,
   isGroundedReply,
   parseChatBody,
@@ -16,6 +17,12 @@ const groundedEn =
 
 assert.equal(isGroundedReply(groundedZh, 'zh'), true);
 assert.equal(isGroundedReply(groundedEn, 'en'), true);
+assert.equal(isGroundedReply('可逐项确认照片建议。【来源：案例《MOD WORK》· 逐项校正】', 'zh'), true);
+assert.equal(isGroundedReply('Manual edits stay in the draft. [Source: Case "MOD WORK" · Protecting the draft]', 'en'), true);
+assert.equal(isGroundedReply('【来源：案例《MOD WORK》· 识别精度】', 'zh'), false);
+assert.equal(isGroundedReply('[Source: Case "MOD WORK" · In-game accuracy]', 'en'), false);
+assert.equal(isGroundedReply('【来源：案例《SYMPŌ》· 项目缘起】', 'zh'), true);
+assert.equal(isGroundedReply('[Source: Case "SYMPŌ" · Origin]', 'en'), true);
 assert.equal(
   isGroundedReply('这是没有引用的事实回答。', 'zh'),
   false,
@@ -69,6 +76,23 @@ await streamRelay(
 );
 assert.match(relayed, /资料状态：无支持材料/);
 assert.doesNotMatch(relayed, /没有引用的事实/);
+
+const cardTool = TOOLS.find((tool) => tool.function.name === 'show_case_card');
+assert.ok(cardTool.function.parameters.properties.project_id.enum.includes('mod-work'));
+const toolCalls = ['https://example.invalid/mod-work', 'mod-work'].map((project_id, index) => ({
+  index,
+  function: { name: 'show_case_card', arguments: JSON.stringify({ project_id }) },
+}));
+const reply = { choices: [{ delta: { tool_calls: toolCalls } }] };
+const cardEvents = [];
+await streamRelay(
+  new Response(`data: ${JSON.stringify(reply)}\n\ndata: [DONE]\n\n`),
+  { write: (chunk) => cardEvents.push(chunk), end: () => {} },
+  'en'
+);
+assert.deepEqual(JSON.parse(cardEvents[0].slice('data: '.length)).x_actions, [
+  { type: 'show_case', project: 'mod-work' },
+]);
 
 const widgetSource = await readFile(
   new URL('../src/components/ChatWidget.tsx', import.meta.url),

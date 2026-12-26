@@ -1,0 +1,112 @@
+/* Only remap the old palette in reading areas. The fixed navigation, demo
+   windows, images, floating controls and dialogs own their own palettes. */
+html[data-theme="light"] {
+  & #main-content > div:has(> .pd-topbar),
+  & #workflow, & #method, & #footer > footer {
+    background: var(--portfolio-bg) !important;
+  }
+
+  & :is(.ws-section, .agent-method-head, .principles, .ao-caption, .ao-sympo,
+        .sympo-links, .milestones, .sympo-lede, .origin-legend, .sympo-block--orch,
+        .fig-plate-quote, #pd-decisions) {
+    --ink: var(--portfolio-bg);
+    --ink-wall: color-mix(in srgb, var(--portfolio-bg), var(--portfolio-text) 3%);
+    --paper: var(--portfolio-text);
+    --paper-mid: var(--portfolio-muted);
+    --paper-low: var(--portfolio-muted);
+    --stone: var(--portfolio-muted);
+    --hairline: var(--portfolio-rule);
+    --hairline-strong: color-mix(in srgb, var(--portfolio-text) 32%, transparent);
+    --signal-hi: #a43d22;
+    color: var(--portfolio-text);
+  }
+
+  /* Workflow diagrams use the same paper stock as the surrounding page. */
+  & #workflow :is(.ws-frag, .ws-question, .ws-sheet, .ws-task) {
+    background: #fffefa;
+    border-color: var(--portfolio-rule);
+    box-shadow: 0 3px 14px #29251a0a;
+  }
+  & #workflow .ws-task.is-active { border-color: var(--portfolio-muted); }
+  & #workflow .ws-table {
+    background: linear-gradient(transparent, var(--portfolio-rule));
+    border-color: var(--portfolio-rule);
+    --lamp: 172, 79, 48;
+  }
+  & #workflow .ws-zone, & .agent-method { border-color: var(--portfolio-rule); }
+  & #workflow .ws-threads path { stroke: var(--portfolio-muted); }
+  & #workflow .ws-seal { background: #fffefa; }
+
+  /* Keep the letterpress contact card intact. Only lighten its shadow. */
+  & #footer .coda--card {
+    border: 1px solid var(--portfolio-rule);
+    box-shadow: 0 12px 34px #2421190c;
+  }
+  & #footer .coda--card .cta-signal {
+    color: var(--portfolio-bg);
+    background: var(--portfolio-text);
+    border-color: var(--portfolio-text);
+  }
+  & #footer .coda--card .cta-signal:hover {
+    background: var(--portfolio-muted);
+    border-color: var(--portfolio-muted);
+  }
+  & #footer :is(.footer-entry, .to-top) { color: var(--portfolio-text) !important; }
+  & #footer .entry-icon { color: inherit; }
+  & #footer > footer > div > div:not(.coda) p { color: var(--portfolio-muted) !important; }
+  & #footer :is(.coda + div, .to-top) { border-color: var(--portfolio-rule) !important; }
+
+  /* About: the animated map is drawn for a dark canvas. Only the adjacent
+     biography and timeline sections switch to the reading palette. */
+  & #main-content > div:has(.about-city-in) {
+    & > div:has(.about-city-in) { background: #141413; }
+    & > section {
+      background: var(--portfolio-bg) !important;
+      color: var(--portfolio-text);
+      --paper: var(--portfolio-text);
+      --paper-mid: var(--portfolio-muted);
+      --paper-low: var(--portfolio-muted);
+      --ink: var(--portfolio-bg);
+      border-color: var(--portfolio-rule) !important;
+    }
+    & > section :is(h1, h2, h3, p.font-serif-display) { color: var(--portfolio-text) !important; }
+    & > section p.font-sans-body { color: var(--portfolio-muted) !important; }
+    & > section div { border-color: var(--portfolio-rule) !important; }
+    & > section svg text { fill: var(--portfolio-text); }
+    & > section img[src*="/images/logos/"] { filter: brightness(.12); }
+    & > section h2 + div > div > span:first-child { background: var(--portfolio-muted) !important; }
+    & .ghost-button { color: var(--portfolio-text); border-color: var(--portfolio-rule); }
+    & .cta-signal:hover { background: var(--portfolio-muted); border-color: var(--portfolio-muted); }
+  }
+
+  /* Inline styles in the old case templates set their own foregrounds. Match
+     only the editorial text, excluding #project-demo and interactive figures. */
+  & #pd-top > div > div > :is(h1, p, a).pd-rise,
+  & #pd-top > .pd-rise > div > div,
+  & #pd-top > section[aria-label] :is(.font-sans-body, p),
+  & section[id^="pd-sec-"] > div:first-child > :is(.font-sans-body, h2),
+  & section[id^="pd-sec-"] > div:nth-child(2) > div > p,
+  & .pd-sec-body > p, & .fig-plate-quote p,
+  & #pd-decisions :is(h2, h3, p, .pd-idx),
+  & #pd-next > *, & .pd-next-arrow {
+    color: var(--portfolio-text) !important;
+    text-shadow: none !important;
+  }
+  & #pd-top > .pd-rise > div > div:first-child,
+  & #pd-top > section[aria-label] div.font-sans-body,
+  & #pd-next > :is(div, .pd-back-link),
+  & #pd-decisions .pd-idx,
+  & :is(.fig-plate-quote, #pd-decisions) .fig-no { color: var(--portfolio-muted) !important; }
+  & #pd-top > :is(.pd-rise, section[aria-label]),
+  & #pd-top > .pd-rise > div, & #pd-top > section[aria-label] > div > div,
+  & :is(.pd-decision, #pd-next, .fig-plate-quote, #pd-decisions .fig-plate) {
+    border-color: var(--portfolio-rule) !important;
+  }
+  & :is(.fig-plate-quote, #pd-decisions) .fig-cap-rule { background: var(--portfolio-rule); }
+  & .pd-fig-slot .fig-plate, & #pd-walkthrough { background: #191917; }
+
+  /* Chapter ticks need contrast only while the dark rail is closed. */
+  & nav:has(+ #pd-top):not(:hover, :focus-within) > button:not([aria-current]) > span[aria-hidden] {
+    background: var(--portfolio-muted) !important;
+  }
+}

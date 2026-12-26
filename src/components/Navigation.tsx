@@ -5,16 +5,18 @@ import type { Lang } from '../i18n-hooks';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { lenisStore } from '../lib/lenis';
-import { openWorksIndex } from '../lib/worksIndex';
+import ThemeToggle from './ThemeToggle';
 import Magnetic from './Magnetic';
+
+const profession = 'AI Product Engineer';
 
 function BrandLogo({ size }: { size: number }) {
   return (
     /* 个人 Logo「LF 风蚀字母」：L 的主干与脚落地，F 的两条横臂被风吹离 —— 风不在图里，风在断裂处 */
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none">
-      <path d="M16 12 V 31.5 C 16 34.5, 17.5 35.5, 20 35.5" stroke="#EDEAE3" strokeWidth="3" strokeLinecap="round" />
-      <path className="logo-wind logo-wind-1" d="M25.5 18 C 30.5 18, 35.5 17.3, 41 16" stroke="#EDEAE3" strokeWidth="3" strokeLinecap="round" />
-      <path className="logo-wind logo-wind-2" d="M25.5 28.5 C 30.5 28.5, 35.5 27.8, 41 26.5" stroke="#EDEAE3" strokeWidth="3" strokeLinecap="round" />
+      <path d="M16 12 V 31.5 C 16 34.5, 17.5 35.5, 20 35.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path className="logo-wind logo-wind-1" d="M25.5 18 C 30.5 18, 35.5 17.3, 41 16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path className="logo-wind logo-wind-2" d="M25.5 28.5 C 30.5 28.5, 35.5 27.8, 41 26.5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -79,6 +81,7 @@ export default function Navigation() {
     const onScroll = () => {
       setScrolled(window.scrollY > 80);
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -95,17 +98,8 @@ export default function Navigation() {
     };
   }, [menuOpen]);
 
-  /* Route through the app's shared scroll channel: consistent Lenis easing,
-   * native-instant fallback under reduced motion, and the landing breathe
-   * highlight — same behavior as the AI twin's guided navigation.
-   * Exception: "作品" opens the works index — a direct jump to any case,
-   * which the linear gallery scroll can't offer. */
   const handleNavClick = (id: string) => {
     closeMenu();
-    if (id === 'gallery') {
-      openWorksIndex();
-      return;
-    }
     window.dispatchEvent(new CustomEvent('linfeng-scroll-section', { detail: id }));
   };
 
@@ -126,47 +120,52 @@ export default function Navigation() {
     <>
       <nav
         ref={navRef}
-        className="pd-topbar"
+        className={`pd-topbar home-nav${scrolled || menuOpen ? ' is-scrolled' : ''}`}
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
           width: '100%',
           zIndex: 100,
-          paddingLeft: isMobile ? '5vw' : '4vw',
-          paddingRight: isMobile ? '5vw' : '4vw',
+          paddingLeft: '5vw',
+          paddingRight: '5vw',
           paddingBottom: isMobile ? 10 : 12,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           transition: 'background-color 0.5s ease',
-          backgroundColor: scrolled || menuOpen ? 'rgba(20, 20, 19, 0.82)' : 'transparent',
+          backgroundColor: scrolled || menuOpen ? 'var(--portfolio-bar)' : 'transparent',
           backdropFilter: scrolled || menuOpen ? 'blur(8px)' : 'none',
           WebkitBackdropFilter: scrolled || menuOpen ? 'blur(8px)' : 'none',
         }}
       >
-        <Magnetic strength={7} radius={70}>
-          <button
-            aria-label={lang === 'en' ? `${navigationConfig.brandMark} · Back to top` : `${navigationConfig.brandMark} · 回到顶部`}
-            className="nav-logo"
-            onClick={handleLogoClick}
-            style={{
-              background: 'none',
-              border: 'none',
-              padding: isMobile ? '7px' : '6px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            <BrandLogo size={isMobile ? 28 : 30} />
-            <span className="nav-brand-name font-sans-body" style={{ marginLeft: 6 }}>{navigationConfig.brandMark}</span>
-          </button>
-        </Magnetic>
+        <div className="brand-slot">
+          <Magnetic strength={7} radius={70}>
+            <button
+              aria-label={`${navigationConfig.brandMark}, ${profession}, ${lang === 'en' ? 'Back to top' : '回到顶部'}`}
+              className="nav-logo"
+              onClick={handleLogoClick}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: isMobile ? '7px' : '6px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <BrandLogo size={isMobile ? 32 : 44} />
+              <span className="brand-signature">
+                <span className="nav-brand-name font-sans-body">{navigationConfig.brandMark}</span>
+                <span className="brand-profession" lang="en">{profession}</span>
+              </span>
+            </button>
+          </Magnetic>
+        </div>
 
         {/* Desktop: inline links + language toggle */}
         {!isMobile && (
-          <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 'clamp(10px, 1.6vw, 26px)', alignItems: 'center' }}>
             {navigationConfig.links.map((item) => (
               <button
                 key={item.targetId}
@@ -175,9 +174,9 @@ export default function Navigation() {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#EDEAE3',
+                  color: 'var(--portfolio-text)',
                   opacity: 0.72,
-                  fontSize: '13.5px',
+                  fontSize: 'clamp(15px, 1.2vw, 18px)',
                   letterSpacing: '0',
                   cursor: 'pointer',
                   transition: 'opacity 0.4s ease',
@@ -195,13 +194,14 @@ export default function Navigation() {
               </button>
             ))}
             <LangToggle />
+            <ThemeToggle />
           </div>
         )}
 
         {/* Mobile: language toggle always visible + hamburger */}
         {isMobile && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <LangToggle compact />
+            <ThemeToggle />
             <button
               ref={menuTriggerRef}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -228,7 +228,7 @@ export default function Navigation() {
             position: 'fixed',
             inset: 0,
             zIndex: 90,
-            background: 'rgba(20,20,19,0.92)',
+            background: 'var(--portfolio-bar)',
             backdropFilter: 'blur(24px)',
             WebkitBackdropFilter: 'blur(24px)',
             display: 'flex',
@@ -239,6 +239,7 @@ export default function Navigation() {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <LangToggle compact />
             {navigationConfig.links.map((item, i) => (
               <button
                 key={item.targetId}
@@ -253,7 +254,7 @@ export default function Navigation() {
                       ? 'none'
                       : '1px solid rgba(255,255,255,0.08)',
                   textAlign: 'left',
-                  color: '#EDEAE3',
+                  color: 'var(--portfolio-text)',
                   fontSize: 'clamp(30px, 8vw, 42px)',
                   fontWeight: 300,
                   letterSpacing: '0.06em',

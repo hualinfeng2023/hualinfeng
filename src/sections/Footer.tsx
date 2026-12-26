@@ -35,7 +35,7 @@ export default function Footer() {
 
   return (
     <footer
-      id="footer"
+      aria-label={lang === 'en' ? 'Contact' : '联系'}
       style={{
         position: 'relative',
         width: '100%',

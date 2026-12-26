@@ -52,13 +52,13 @@ export const heroConfig: HeroConfig = {
   chatLinkLabel: "Ask my AI twin",
   exhibit: {
     no: "No. 01",
-    title: "Sympo",
+    title: "SYMPŌ",
     kind: "Independent product",
     year: "2026",
-    caption: "The Sympo board, zoned into Gather, Explore, Prototype and Snapshot. The AI specialists' drafts and the person's decisions both stay on it.",
+    caption: "The SYMPŌ board, zoned into Gather, Explore, Prototype and Snapshot. The AI specialists' drafts and the person's decisions both stay on it.",
     logo: "images/logos/sympo-mark.svg",
     image: "images/cases/sympo-board-en.jpg",
-    imageAlt: "The Sympo board: gathered evidence on the left, the directions the AI forked on the right",
+    imageAlt: "The SYMPŌ board: gathered evidence on the left, the directions the AI forked on the right",
     board: {
       pano: "images/cases/board/sympo-pano-en.webp",
       chrome: "images/cases/board/sympo-chrome-en.webp",
@@ -107,13 +107,13 @@ export const galleryConfig: GalleryConfig = {
   projects: [
     {
       id: "sympo",
-      title: "Sympo",
+      title: "SYMPŌ",
       location: "Shanghai",
       year: "2026",
       image: "images/cases/sympo-board-en.jpg",
       subtitle: "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context.",
       meta: [
-        { label: "Role", value: "Research, interaction, visual design and front end, all done independently" },
+        { label: "Role", value: "Solo design & development" },
         { label: "Client", value: "Independent product" },
         { label: "Field", value: "Spatial multi-agent canvas" },
         { label: "Timeline", value: "2026 to present" },
@@ -126,7 +126,7 @@ export const galleryConfig: GalleryConfig = {
           statement: "The longer I thought through a problem with AI, the more the thread came apart.",
           paragraphs: [
             "A chat only scrolls in one direction. Settled conclusions, rejected options and the reasons behind them sink beneath hundreds of messages, and in a new window the same suggestions come back.",
-            "What I needed was a worktable: evidence laid out, a few directions side by side, and a clear record of which ones were rejected and why. Sympo is that worktable, built for a person working alone, with AI taking the roles of team members.",
+            "What I needed was a worktable: evidence laid out, a few directions side by side, and a clear record of which ones were rejected and why. SYMPŌ is that worktable, built for a person working alone, with AI taking the roles of team members.",
           ],
         },
         {
@@ -168,8 +168,8 @@ export const galleryConfig: GalleryConfig = {
           label: "Trade-offs",
           statement: "I decided not to build an always-on background agent for now.",
           paragraphs: [
-            "I studied a thorough guide to always-on agents, covering event inboxes, timers, long-term memory and permissions that pause for approval. Sympo, however, only works while its user is there; its stage rules exist precisely to stop the AI acting ahead of the person. Running in the background adds cost and privacy concerns and can leave people feeling out of control.",
-            "I kept the guide's approach to dividing work, and most of it already had a counterpart in Sympo: a draft is a pause for approval, and the brief on returning to the app is the outbox. The one timer worth adding is a reminder to check a test's results on a given date. If a task ever has to run while the app is closed, it will be assessed then.",
+            "I studied a thorough guide to always-on agents, covering event inboxes, timers, long-term memory and permissions that pause for approval. SYMPŌ, however, only works while its user is there; its stage rules exist precisely to stop the AI acting ahead of the person. Running in the background adds cost and privacy concerns and can leave people feeling out of control.",
+            "I kept the guide's approach to dividing work, and most of it already had a counterpart in SYMPŌ: a draft is a pause for approval, and the brief on returning to the app is the outbox. The one timer worth adding is a reminder to check a test's results on a given date. If a task ever has to run while the app is closed, it will be assessed then.",
           ],
         },
         {
@@ -184,7 +184,7 @@ export const galleryConfig: GalleryConfig = {
           label: "Current status",
           tone: "reflection",
           paragraphs: [
-            "Sympo's website and first macOS release launched in late November 2026, the Windows version has since been adapted, and 10 one-person companies are in private beta. The interactive browser demo is live: the board holds a decision an AI video-editing agent has already made; add a new piece of beta feedback and see the four AI roles re-examine it before you decide whether to keep or reopen it.",
+            "SYMPŌ's website and first macOS release launched in late November 2026, the Windows version has since been adapted, and 10 one-person companies are in private beta. The interactive browser demo is live: the board holds a decision an AI video-editing agent has already made; add a new piece of beta feedback and see the four AI roles re-examine it before you decide whether to keep or reopen it.",
           ],
         },
       ],
@@ -192,8 +192,65 @@ export const galleryConfig: GalleryConfig = {
         { title: "Drafts by default", rationale: "AI-generated cards take effect only once a person keeps them; on kept content the AI may suggest edits but not change it." },
         { title: "Failed directions stay on the board", rationale: "A failed test records its result and reason for later reference, and enters memory so the AI does not repeat the proposal." },
         { title: "Critic judges independently first", rationale: "It reads the board and writes its verdict before seeing Strategist's; it stays silent when they agree, and any objection must cite cards and offer a check." },
-        { title: "No always-on agent for now", rationale: "Sympo works only while its user is there. Background operation adds cost and privacy concerns and can feel out of control; to be reassessed if a real need appears." },
+        { title: "No always-on agent for now", rationale: "SYMPŌ works only while its user is there. Background operation adds cost and privacy concerns and can feel out of control; to be reassessed if a real need appears." },
         { title: "Heavy tasks in the cloud, light tasks local", rationale: "The local 9B model handles conversation and tagging; forking and synthesis go to the cloud under a daily budget with a quarter reserved for heavy work." },
+      ],
+    },
+    {
+      id: "mod-work",
+      title: "MOD WORK",
+      domain: "3D modding tools",
+      location: "Shanghai",
+      year: "2026",
+      image: "images/cases/mod-work.webp",
+      subtitle: "The shoulders look wider in the photo. Should the 3D model change? I designed a workflow where creators can check the landmarks AI marks on reference photos, review each suggestion and apply only the changes they want to a 3D draft.",
+      meta: [
+        { label: "Role", value: "Solo design & development" },
+        { label: "Client", value: "Independent product" },
+        { label: "Platforms", value: "Windows" },
+        { label: "Field", value: "3D modding tools" },
+      ],
+      sections: [
+        {
+          label: "Reference photos",
+          statement: "What can a photo actually tell us?",
+          paragraphs: [
+            "Pose, clothing and camera angle can change how broad a player’s shoulders look. Creators check the player and season, then compare several full-body photos from the same season.",
+            "AI can mark body landmarks for a first pass. Creators can delete a misplaced point or add a missing one by hand. The tool keeps proportions from different views separate. A photo alone cannot establish true 3D dimensions.",
+          ],
+        },
+        {
+          label: "Reviewing adjustments",
+          statement: "Separate the change suggested by the photo from the full target build.",
+          paragraphs: [
+            "A creator has already fine-tuned the shoulders and wants to adjust only the hips. Applying an entire body profile could undo that work.",
+            "I designed two review modes. Photo corrections add only the difference attributable to the photo. The full target replaces the selected values. Manually adjusted areas start unchecked. When measurements need review, all suggestions start unchecked.",
+          ],
+        },
+        {
+          label: "Protecting the draft",
+          statement: "Check the draft again just before applying the edits.",
+          paragraphs: [
+            "If the creator edits a selected area after reviewing the suggestions, the tool pauses the entire batch, keeps the manual change and asks for a fresh review. Unselected areas stay untouched.",
+            "The creator can preview the changes in 3D and undo them. The confirmation makes clear that the edits are in the draft and have yet to be written to the game.",
+          ],
+        },
+        {
+          label: "Gear fit",
+          statement: "Can you still find the clipping point when the pose changes?",
+          paragraphs: [
+            "A change in body shape can affect how gear fits. I anchored the marker to a vertex on the posed mesh so creators can find the exact spot to inspect in 3D.",
+            "The tool withholds the marker if the reading is stale or the affected item is uncertain. A misleading marker could send a creator to the wrong part of the model.",
+          ],
+        },
+        {
+          label: "Verification",
+          statement: "Resetting a value to zero is a choice worth preserving.",
+          paragraphs: [
+            "When a creator resets an existing shoulder adjustment to zero, the tool still treats it as a manual edit. A photo correction can affect that area only if the creator selects it again.",
+            "Nine tests of photo suggestions and four tests of gear marker placement passed. They checked calculations and interaction rules using synthetic data. Photo recognition accuracy and in-game performance were outside their scope.",
+          ],
+        },
       ],
     },
     {
@@ -733,7 +790,7 @@ export const aboutConfig: AboutConfig = {
   bioParagraphs: [
     "I moved to the US at 17 and studied Industrial Design at California College of the Arts, with a minor in Human-Computer Interaction. After returning to China in 2018, I worked in service design, digital product management and digital transformation consulting, and joined BCG in 2022.",
     "My work spans business, design and technology. I take a project from a complex business problem through product definition, technical validation and delivery, and my focus throughout is on turning the idea into something people can actually use.",
-    "Outside of work, I keep exploring the boundaries of AI applications. Since 2024 I have been working with local models and AI workflows, designing and building several AI products on my own, including Sympo, which is now live and in beta testing.",
+    "Outside work, I’ve been experimenting with local models and AI workflows since 2024. I designed and built SYMPŌ, a multi-agent decision board, and MOD WORK, a 3D modding tool, on my own. SYMPŌ is live and in private beta.",
     "I am especially interested in how people and AI work together: how AI can help people understand a problem, form a judgment and act on it, while the final decision stays with them.",
   ],
   portraitAlt: "Linfeng Hua",
@@ -884,8 +941,8 @@ export const agentMethodConfig: AgentMethodConfig = {
     "quiet": "5 new interview notes, added to the board as drafts.",
     "caption": "Five agents are working. The user handles one decision."
   },
-  sympoLine: "These rules are written into Sympo's stage contract: AI output is a draft by default, Critic speaks only when it disagrees, and any AI feature that breaks the contract is treated as a bug.",
-  sympoCta: "Read the Sympo case",
+  sympoLine: "These rules are written into SYMPŌ's stage contract: AI output is a draft by default, Critic speaks only when it disagrees, and any AI feature that breaks the contract is treated as a bug.",
+  sympoCta: "Read the SYMPŌ case",
 }
 
 export const workflowConfig: WorkflowConfig = {
@@ -910,7 +967,7 @@ export const workflowConfig: WorkflowConfig = {
   question: "Is the model the problem, or does the thinking just not stick?",
   problem: "In a long chat, settled conclusions and the reasons behind rejections get buried.",
   sheetTitle: "Requirements",
-  sheetProject: "Sympo",
+  sheetProject: "SYMPŌ",
   rows: [
     { label: "Users", value: "One-person companies working through early product decisions with AI" },
     { label: "Problem", value: "Conclusions and the reasons for rejections buried in long chats", problem: true },
@@ -932,13 +989,13 @@ export const workflowConfig: WorkflowConfig = {
   reviewNote: "What if the cloud is down?",
   reworkLine: "Added: say so plainly when the cloud is down",
   criteria: ["Rejected directions keep their reasons", "New evidence prompts a second look"],
-  productCaption: "Sympo for macOS",
-  aria: "Using Sympo as the example: seven loose thoughts meet one question from ChatGPT. Three assumptions about tools and models are struck out, and the rest point to the real problem: in a long chat, settled conclusions and the reasons behind rejections get buried. The problem becomes a requirements sheet with users, problem, need and acceptance criteria, then four tasks for ChatGPT, Claude Code, Codex and Gemini, each at its own reasoning depth and reading only the project context it needs. In review, the Codex task goes back because it doesn't handle the cloud being down, and passes once that is added. The result is Sympo's decision panel, where both acceptance criteria are met, signed off by me.",
+  productCaption: "SYMPŌ for macOS",
+  aria: "Using SYMPŌ as the example: seven loose thoughts meet one question from ChatGPT. Three assumptions about tools and models are struck out, and the rest point to the real problem: in a long chat, settled conclusions and the reasons behind rejections get buried. The problem becomes a requirements sheet with users, problem, need and acceptance criteria, then four tasks for ChatGPT, Claude Code, Codex and Gemini, each at its own reasoning depth and reading only the project context it needs. In review, the Codex task goes back because it doesn't handle the cloud being down, and passes once that is added. The result is SYMPŌ's decision panel, where both acceptance criteria are met, signed off by me.",
 }
 
 export const sympoConfig: SympoConfig = {
   projectId: "sympo",
-  title: "Sympo",
+  title: "SYMPŌ",
   tagline: "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context.",
   keyFacts: [
     { label: "Product build", value: "0–1", text: "Defined and delivered solo" },
@@ -955,10 +1012,10 @@ export const sympoConfig: SympoConfig = {
   ],
   lede: [
     "The project began with a problem of my own. When I used AI to think through something complex, long conversations lost their thread. A chat only scrolls in one direction: settled conclusions and rejected options sink into the history, and in a new window the same suggestions come back.",
-    "Sympo moves the thinking onto a board where evidence, claims and directions sit side by side. Four AI subagents, orchestrated by Copilot, verify evidence, fork directions, build prototypes and critique. Rejected directions are kept along with the reasons; when new evidence arrives, the system asks whether a decision should be revisited.",
+    "SYMPŌ moves the thinking onto a board where evidence, claims and directions sit side by side. Four AI subagents, orchestrated by Copilot, verify evidence, fork directions, build prototypes and critique. Rejected directions are kept along with the reasons; when new evidence arrives, the system asks whether a decision should be revisited.",
   ],
   facts: [
-    { label: "Role", value: "Research, interaction, visual design and front end, all done independently" },
+    { label: "Role", value: "Solo design & development" },
     { label: "Architecture", value: "Superagent architecture: one orchestrator directing four specialist subagents" },
     { label: "Models", value: "Integrates both cloud and local models, assigned by task" },
     { label: "Platforms", value: "Built for macOS and Windows desktops, with interaction designed across devices" },
@@ -973,17 +1030,17 @@ export const sympoConfig: SympoConfig = {
   sourceLabel: "GitHub",
   caseLabel: "Read the full case",
   ledeImage: "images/cases/sympo-decision-en.jpg",
-  ledeAlt: "The Sympo decision panel: the chosen direction B with its reason and sources, directions A and C set aside with their reasons, and a piece of evidence that arrived after the decision",
-  ledeCaption: "Sympo's decision panel, captured from the public demo",
+  ledeAlt: "The SYMPŌ decision panel: the chosen direction B with its reason and sources, directions A and C set aside with their reasons, and a piece of evidence that arrived after the decision",
+  ledeCaption: "SYMPŌ's decision panel, captured from the public demo",
   ledeNotes: [
     { top: 60, height: 16, label: "Directions set aside, each with its reason" },
     { top: 78, height: 16, label: "Evidence that arrived later, with the option to reopen" },
   ],
   boardImage: "images/cases/sympo-board-en.jpg",
-  boardAlt: "The Sympo board: evidence, claims and directions laid out by stage",
-  boardCaption: "The Sympo board is organised in four zones: Gather, Explore, Prototype and Snapshot.",
+  boardAlt: "The SYMPŌ board: evidence, claims and directions laid out by stage",
+  boardCaption: "The SYMPŌ board is organised in four zones: Gather, Explore, Prototype and Snapshot.",
   walkEmbed: "embeds/sympo/board.en.html",
-  walkAlt: "The real Sympo interface, playing a recorded run from the demo as you scroll: direction B has been chosen, a new beta-test finding counters it, Strategist and Critic re-check it against the sources, and the user opens the decision panel to reopen it or keep it.",
+  walkAlt: "The real SYMPŌ interface, playing a recorded run from the demo as you scroll: direction B has been chosen, a new beta-test finding counters it, Strategist and Critic re-check it against the sources, and the user opens the decision panel to reopen it or keep it.",
   crewLabel: "Four AI roles",
   crewTitle: "Each role has one job, and reads a brief on the current stage before it speaks.",
   crew: [
@@ -1019,7 +1076,7 @@ export const sympoConfig: SympoConfig = {
     {
       date: "Boundary",
       title: "No always-on agent for now",
-      body: "I studied a thorough guide to always-on agents. Sympo, however, only works while its user is there; running in the background adds cost and privacy concerns and can leave people feeling out of control. I kept only its approach to dividing roles. If a task ever has to run while the app is closed, it will be assessed separately.",
+      body: "I studied a thorough guide to always-on agents. SYMPŌ, however, only works while its user is there; running in the background adds cost and privacy concerns and can leave people feeling out of control. I kept only its approach to dividing roles. If a task ever has to run while the app is closed, it will be assessed separately.",
     },
     {
       date: "Routing",
@@ -1058,7 +1115,7 @@ export const chatConfig: ChatConfig = {
   suggestions: [
     { label: "What projects is he best at?", prompt: "What kind of projects is Linfeng best at?" },
     { label: "How was Manufacturing Copilot delivered?", prompt: "Please describe in detail how the Manufacturing Copilot project was delivered." },
-    { label: "How was Sympo made?", prompt: "Tell me about Sympo: why he built it, and how he split the work between the AI roles." },
+    { label: "How was SYMPŌ made?", prompt: "Tell me about SYMPŌ: why he built it, and how he split the work between the AI roles." },
   ],
   leadTitle: "Want to reach Linfeng directly?",
   leadBody: "For hiring or collaboration enquiries, please use one of his public contact channels below.",

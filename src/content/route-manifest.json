@@ -75,35 +75,35 @@
       "locale": "zh",
       "kind": "about",
       "title": "关于华临风｜BCG 资深数字专家",
-      "description": "华临风的经历：CCA 工业设计毕业，回到上海后从事服务设计与数字产品管理，2022 年加入 BCG 负责企业 AI 项目，并独立开发 Sympo。"
+      "description": "华临风的经历：CCA 工业设计毕业，回到上海后从事服务设计与数字产品管理，2022 年加入 BCG 负责企业 AI 项目，并独立设计与开发 SYMPŌ 和 MOD WORK。"
     },
     {
       "path": "/en/about",
       "locale": "en",
       "kind": "about",
       "title": "About Linfeng Hua｜Senior Digital Expert at BCG",
-      "description": "Linfeng Hua's background: industrial design at CCA, service design and digital product management in Shanghai, enterprise AI projects at BCG since 2022, and Sympo as an independent product."
+      "description": "Linfeng Hua's background: industrial design at CCA, service design and digital product management in Shanghai, enterprise AI projects at BCG since 2022, and two independent products, SYMPŌ and MOD WORK."
     },
     {
       "path": "/zh/philosophy",
       "locale": "zh",
       "kind": "philosophy",
       "title": "产品哲学｜华临风",
-      "description": "华临风的产品哲学：注意力编排。克制、注意力层级、渐进式披露、注意力转移与上下文连续性五项原则，及其在 Sympo 中的应用。"
+      "description": "华临风的产品哲学：注意力编排。克制、注意力层级、渐进式披露、注意力转移与上下文连续性五项原则，及其在 SYMPŌ 中的应用。"
     },
     {
       "path": "/en/philosophy",
       "locale": "en",
       "kind": "philosophy",
       "title": "Product Philosophy｜Linfeng Hua",
-      "description": "Linfeng Hua's product philosophy, attention orchestration: five principles (restraint, attention hierarchy, progressive disclosure, attention transition, context continuity) and how they apply in Sympo."
+      "description": "Linfeng Hua's product philosophy, attention orchestration: five principles (restraint, attention hierarchy, progressive disclosure, attention transition, context continuity) and how they apply in SYMPŌ."
     },
     {
       "path": "/zh/work/sympo",
       "locale": "zh",
       "kind": "work",
       "projectId": "sympo",
-      "title": "Sympo｜华临风作品集",
+      "title": "SYMPŌ｜华临风作品集",
       "description": "面向前期产品决策的多 Agent 空间画布。通过版本留痕与细粒度回退，解决 AI 改稿直接覆盖、关键决策被长对话淹没的痛点。"
     },
     {
@@ -111,8 +111,24 @@
       "locale": "en",
       "kind": "work",
       "projectId": "sympo",
-      "title": "Sympo｜Linfeng Hua Portfolio",
+      "title": "SYMPŌ｜Linfeng Hua Portfolio",
       "description": "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context."
+    },
+    {
+      "path": "/zh/work/mod-work",
+      "locale": "zh",
+      "kind": "work",
+      "projectId": "mod-work",
+      "title": "MOD WORK｜华临风作品集",
+      "description": "华临风独立设计与开发的 Windows 3D 模组创作工具。创作者核对 AI 在参考照片上预标的关键点，逐项校正体型，预览后再写入。"
+    },
+    {
+      "path": "/en/work/mod-work",
+      "locale": "en",
+      "kind": "work",
+      "projectId": "mod-work",
+      "title": "MOD WORK｜Linfeng Hua Portfolio",
+      "description": "Linfeng Hua designed and built a Windows tool for 3D mod creators to check AI landmarks on reference photos, select individual body adjustments and preview changes before saving."
     },
     {
       "path": "/zh/work/manufacturing-copilot",

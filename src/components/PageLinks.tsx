@@ -1,5 +1,6 @@
 import { useConfigs } from '../i18n-hooks';
 import { useIsMobile } from '../hooks/useIsMobile';
+import ThemeToggle from './ThemeToggle';
 import { LangToggle } from './Navigation';
 import { openWorksIndex } from '../lib/worksIndex';
 
@@ -55,6 +56,7 @@ export default function PageLinks({ current }: { current?: 'about' | 'method' })
       <div>
         <LangToggle compact={isMobile} />
       </div>
+      <ThemeToggle />
     </div>
   );
 }

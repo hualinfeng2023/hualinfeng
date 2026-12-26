@@ -15,11 +15,12 @@ interface Options {
   containerRef: RefObject<HTMLElement | null>;
   initialFocusRef?: RefObject<HTMLElement | null>;
   returnFocusRef?: RefObject<HTMLElement | null>;
+  preventReturnScroll?: boolean;
   onEscape: () => void;
 }
 
 /** Shared keyboard contract for modal UI: focus enters, remains inside, and returns to its trigger. */
-export function useDialogFocus({ open, containerRef, initialFocusRef, returnFocusRef, onEscape }: Options) {
+export function useDialogFocus({ open, containerRef, initialFocusRef, returnFocusRef, preventReturnScroll = false, onEscape }: Options) {
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onEscapeRef = useRef(onEscape);
   const restoreFrameRef = useRef(0);
@@ -70,8 +71,8 @@ export function useDialogFocus({ open, containerRef, initialFocusRef, returnFocu
       window.removeEventListener('keydown', onKeyDown);
       const trigger = previousFocusRef.current;
       restoreFrameRef.current = requestAnimationFrame(() => {
-        if (trigger && document.contains(trigger)) trigger.focus();
+        if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: preventReturnScroll });
       });
     };
-  }, [containerRef, initialFocusRef, open, returnFocusRef]);
+  }, [containerRef, initialFocusRef, open, returnFocusRef, preventReturnScroll]);
 }

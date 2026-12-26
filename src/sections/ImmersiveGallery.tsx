@@ -1,198 +1,69 @@
-import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { useConfigs } from '../i18n-hooks';
-import { useIsMobile } from '../hooks/useIsMobile';
-import FloatingPreview from '../components/FloatingPreview';
-import AgentExhibits from './AgentExhibits';
-import SympoFlagship from './SympoFlagship';
+import { useEffect, useRef, useState } from 'react';
+import CoverPreview from '../components/CoverPreview';
+import { useConfigs, useLang } from '../i18n-hooks';
+import { publicAsset } from '../lib/publicAsset';
+import { pathForRoute } from '../lib/routes';
+import { openWorksIndex } from '../lib/worksIndex';
+import { useFeaturedWork } from './featured';
 
-interface Props {
-  onSelect: (id: string) => void;
-}
+export default function ImmersiveGallery({ onSelect }: { onSelect: (id: string) => void }) {
+  const { lang } = useLang();
+  const { getProjectById, galleryConfig } = useConfigs();
+  const works = useFeaturedWork();
+  const root = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(false);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const en = lang === 'en';
 
-/* Selected work, on one centred axis: Sympo leads as a full-width board,
- * the BCG projects follow as image-and-text spreads, and the archive list
- * carries everything else. The Copilot scroll demo now opens its case page. */
-const FEATURED_IDS = ['sympo'];
-
-export default function ImmersiveGallery({ onSelect }: Props) {
-  const { galleryConfig } = useConfigs();
-  const textShadow = '0 2px 24px rgba(14,11,8,0.5)';
-  const PROJECTS = galleryConfig.projects;
-  const archiveProjects = PROJECTS.filter((p) => !FEATURED_IDS.includes(p.id) && !galleryConfig.exhibitIds.includes(p.id));
-  /* CASE.NN numbering runs across the whole catalog: the four selected works
-     hold 01–04, the archive rows carry 05+. Same numbers as the works index. */
-  const caseNos = new Map(PROJECTS.map((p, idx) => [p.id, String(idx + 1).padStart(2, '0')]));
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const isMobile = useIsMobile();
-  const hoveredProject = archiveProjects.find((p) => p.id === hoveredId) ?? null;
-
-  /* Preload the archive covers so the first hover never flashes empty. */
   useEffect(() => {
-    if (isMobile || typeof window.matchMedia !== 'function') return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    archiveProjects.forEach((p) => {
-      const img = new Image();
-      img.src = p.image;
+    if (!root.current || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isMobile]);
-
-  if (PROJECTS.length === 0 && !galleryConfig.title) {
-    return null;
-  }
+    observer.observe(root.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section
-      style={{
-        position: 'relative',
-        zIndex: 2,
-        background: 'transparent',
-        paddingTop: isMobile ? 56 : 'clamp(72px, 10vh, 120px)',
-        paddingBottom: isMobile ? 72 : 'clamp(96px, 13vh, 144px)',
-      }}
-    >
-      {/* No visible signpost: after the first screen the board itself opens
-          the chapter. The heading stays for the outline and screen readers. */}
-      <h2 className="sr-only">{galleryConfig.title}</h2>
-
-      {/* The flagship: board, intro, three facts */}
-      <div id="sympo">
-        <SympoFlagship variant="home" />
+    <section ref={root} className={'featured' + (seen ? ' in-view' : '')} aria-labelledby="featured-title">
+      <h2 id="featured-title">{en ? 'Selected work' : <>精选作品 <span>Selected work</span></>}</h2>
+      <div className="featured-pair">
+        {works.map(work => (
+          <article key={work.id} id={work.id} className="work-entry" aria-labelledby={work.id + '-title'}>
+            <div className="work-title">
+              <img alt="" width="58" height="58" src={publicAsset(work.icon)} />
+              <h3 id={work.id + '-title'}>{work.title}</h3>
+              <span>{work.category}</span>
+            </div>
+            <p>{work.question}<span>{work.description}</span></p>
+            <CoverPreview work={work} playing={playing === work.id} setPlaying={setPlaying} />
+            <div className="work-credit">
+              <a className="work-link"
+                href={pathForRoute({ kind: 'work', locale: lang, projectId: work.id })}
+                aria-label={(en ? 'View case ' : '查看案例 ') + work.title}
+                onClick={event => {
+                  if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button !== 0) return;
+                  event.preventDefault();
+                  onSelect(work.id);
+                }}>
+                {en ? 'View case' : '查看案例'}<ArrowUpRight size={20} aria-hidden="true" />
+              </a>
+              <span>{work.credit}</span>
+            </div>
+          </article>
+        ))}
       </div>
-
-      {/* The BCG projects: image and text, alternating sides */}
-      <AgentExhibits />
-
-      {/* Archive projects: one line each, in a narrow centred column */}
-      <div id="archive" className="gallery-archive">
-        {/* Archive sub-header */}
-        <div className="archive-head" style={{ marginBottom: isMobile ? 28 : 40, textAlign: isMobile ? 'left' : 'center' }}>
-          <h3 className="font-serif-display section-title archive-title" style={{ textShadow }}>
-            {galleryConfig.archiveTitle}
-          </h3>
-        </div>
-
-        {/* Index list — one line per project, catalog-style */}
-        <div>
-          {archiveProjects.map((project, i) => {
-            const client = project.meta.find((m) => m.label === '客户' || m.label === 'Client')?.value ?? '';
-            const outcome = project.meta.find((m) => m.label === '成果' || m.label === 'Outcome')?.value ?? '';
-            const hovered = hoveredId === project.id;
-            return (
-              <div
-                key={project.id}
-                data-cursor="view"
-                role="link"
-                tabIndex={0}
-                onClick={() => onSelect(project.id)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelect(project.id);
-                  }
-                }}
-                onFocus={() => setHoveredId(project.id)}
-                onBlur={() => setHoveredId(null)}
-                onMouseEnter={() => setHoveredId(project.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                style={{
-                  /* desktop: a fixed meta column so years and outcomes line up row to row */
-                  display: isMobile ? 'flex' : 'grid',
-                  flexDirection: 'column',
-                  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 22rem)',
-                  alignItems: isMobile ? 'flex-start' : 'baseline',
-                  gap: isMobile ? 6 : 24,
-                  padding: isMobile ? '18px 0' : '26px 0',
-                  borderTop: i === 0 ? '1px solid rgba(237, 234, 227,0.14)' : 'none',
-                  borderBottom: '1px solid rgba(237, 234, 227,0.14)',
-                  cursor: 'pointer',
-                  background: hovered ? 'rgba(237, 234, 227,0.05)' : 'transparent',
-                  transition: 'background 0.4s var(--ease-expo)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: isMobile ? 10 : 16, flexWrap: 'wrap' }}>
-                  <span className="fig-no" aria-hidden="true" style={{ flexShrink: 0 }}>
-                    <span className="fig-no-prefix">CASE.</span>
-                    {caseNos.get(project.id)}
-                  </span>
-                  <h3
-                    className="font-serif-display"
-                    style={{
-                      fontSize: isMobile ? 18 : 22,
-                      fontWeight: 520,
-                      color: '#EDEAE3',
-                      letterSpacing: '-0.02em',
-                      margin: 0,
-                      textShadow,
-                      transform: hovered ? 'translateX(6px)' : 'translateX(0)',
-                      transition: 'transform 0.45s var(--ease-expo)',
-                    }}
-                  >
-                    {project.title}
-                  </h3>
-                  <span
-                    className="font-sans-body"
-                    style={{
-                      fontSize: 12,
-                      fontWeight: 300,
-                      color: 'rgba(237, 234, 227,0.8)',
-                      letterSpacing: '0.04em',
-                      textShadow,
-                    }}
-                  >
-                    {client}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    gap: isMobile ? 10 : 18,
-                    flexShrink: 0,
-                  }}
-                >
-                  <span
-                    className="font-sans-body"
-                    style={{
-                      flex: isMobile ? undefined : 1,
-                      fontSize: 11,
-                      fontWeight: 300,
-                      color: 'rgba(237, 234, 227,0.6)',
-                      letterSpacing: '0.08em',
-                      textShadow,
-                    }}
-                  >
-                    <span style={{ display: 'inline-block', minWidth: isMobile ? undefined : '3.6em', marginRight: isMobile ? 10 : 0 }}>{project.year}</span>
-                    <span>{outcome}</span>
-                  </span>
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.5}
-                    color="#C8C7BB"
-                    style={{
-                      alignSelf: 'center',
-                      opacity: hovered || isMobile ? 1 : 0,
-                      transform: hovered || isMobile ? 'translate(0, 0)' : 'translate(-4px, 4px)',
-                      transition:
-                        'opacity 0.4s var(--ease-expo), transform 0.4s var(--ease-expo)',
-                    }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+      <div className="more-work" id="archive">
+        <span>{en ? 'More work' : '更多作品'}</span>
+        {galleryConfig.exhibitIds.map(id => (
+          <button key={id} type="button" onClick={() => onSelect(id)}>{getProjectById(id)?.title}</button>
+        ))}
+        <button type="button" onClick={openWorksIndex}>{en ? 'All projects' : '全部作品'} <ArrowUpRight size={18} aria-hidden="true" /></button>
       </div>
-
-      {/* Floating cover preview — trails the cursor over archive rows */}
-      <FloatingPreview
-        project={
-          hoveredProject
-            ? { id: hoveredProject.id, title: hoveredProject.title, image: hoveredProject.image }
-            : null
-        }
-      />
     </section>
   );
 }
