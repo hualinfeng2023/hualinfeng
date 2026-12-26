@@ -1,13 +1,29 @@
 import { createRoot } from 'react-dom/client'
 import './fonts.css'
 import './index.css'
+import './components/case-heading.css'
 import App from './App.tsx'
 import { LangProvider } from './i18n'
 import { loadEnglish } from './i18n-hooks'
 import { routeFromLocation } from './lib/routes'
 import AppErrorBoundary, { reloadOnceForNewBuild } from './components/AppErrorBoundary'
 
+// The static case opening is readable with its own small stylesheet. Start
+// the app only after the full view's styles are applied. No inline handlers.
 function render() {
+  const sheet = document.querySelector<HTMLLinkElement>('link[data-case-styles]')
+  if (!sheet) return mount()
+  sheet.addEventListener('load', () => {
+    document.getElementById('case-opening-styles')?.remove()
+    mount()
+  }, { once: true })
+  sheet.addEventListener('error', () => {
+    if (!reloadOnceForNewBuild()) console.warn('Keeping the static case: stylesheet unavailable')
+  }, { once: true })
+  sheet.rel = 'stylesheet'
+}
+
+function mount() {
   createRoot(document.getElementById('root')!).render(
     <AppErrorBoundary>
       <LangProvider>

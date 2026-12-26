@@ -54,7 +54,10 @@ async function audit(profile) {
   console.log(profile.name, 'LCP (ms)', metric('largest-contentful-paint'), 'TBT (ms)', metric('total-blocking-time'));
   if (profile.lcpBudget) {
     const reads = report.audits['network-requests'].details.items;
-    console.log('Initial network', reads.slice(0, 9).map((row) => [new URL(row.url).pathname, row.priority, row.transferSize]));
+    if (!reads.some((row) => row.url.includes('/assets/CopilotDashboard-') && row.statusCode === 200)) {
+      throw new Error('The interactive case did not load its dashboard after the static opening.');
+    }
+    console.log('Initial network', reads.filter((row) => row.url.startsWith(baseUrl)).slice(0, 9).map((row) => [new URL(row.url).pathname, row.priority, row.transferSize]));
     const metrics = report.audits.metrics.details.items[0];
     console.log('Trace FCP / LCP (ms)', metrics.observedFirstContentfulPaint, metrics.observedLargestContentfulPaint);
   }

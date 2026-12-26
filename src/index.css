@@ -628,38 +628,6 @@ html {
 }
 
 /* ——— Project detail ——— */
-/* First paint and the mounted project share the same type and geometry.
-   Reserve the sticky navigation's height until its buttons are ready. */
-#prerendered-content.pd-readable { opacity: 1; animation: none; }
-.pd-opening {
-  position: relative;
-  z-index: 1;
-  min-height: 100svh;
-  padding: calc(env(safe-area-inset-top, 0px) + 72.3px + 12vh) 5vw 0;
-}
-@media (max-width: 767px) {
-  .pd-opening { padding: calc(env(safe-area-inset-top, 0px) + 66px + 9vh) 6vw 0; }
-}
-.pd-title, .pd-subtitle {
-  font-weight: 520;
-  text-shadow: 0 2px 24px rgba(0,0,0,0.45);
-}
-.pd-title {
-  font-size: clamp(46px, 7.2vw, 104px);
-  letter-spacing: -0.02em;
-  line-height: 1.06;
-  margin: 0;
-  color: #fff;
-}
-.pd-subtitle {
-  --d: 0.14s;
-  font-size: clamp(17px, 1.5vw, 23px);
-  line-height: 1.7;
-  color: rgba(255,255,255,0.78);
-  margin: 3.4vh 0 0;
-  max-width: 36ch;
-}
-
 /* Hero entrance — staggered rise, each element lands with a silky settle */
 .pd-rise {
   --rise: var(--rise-lg);

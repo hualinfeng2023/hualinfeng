@@ -92,16 +92,28 @@ function preloadsFor(route) {
   return [...files];
 }
 
+// The opening uses the exact rules shipped with the interactive case.
+// Fetch the full CSS in parallel, but keep it off the first paint's path.
+const headingCss = await readFile(path.join(root, 'src/components/case-heading.css'), 'utf8');
+const fontCss = await readFile(path.join(root, 'src/fonts.css'), 'utf8');
+const displayFace = fontCss.match(/@font-face\s*\{[^}]*geist-latin-wght\.woff2[^}]*\}/)?.[0];
+if (!displayFace) throw new Error('Missing Geist display face for case opening');
+const openingStyles = `<style id="case-opening-styles">
+      body{margin:0}
+      .pd-opening{font-family:'Geist','Noto Sans SC','PingFang SC',sans-serif}
+      ${displayFace}
+      ${headingCss}
+    </style>
+    <noscript><style>.pd-opening{min-height:auto}</style></noscript>`;
+
 function renderRoute(route) {
   const preloads = preloadsFor(route)
     .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
     .join('\n    ');
   const html = applyRouteHead(template, manifest, route);
-  // Put the render-blocking CSS before the app entry. The decorative
-  // poster loads through its existing lazy boundary after the text.
   const page = hasStaticHeading(route.projectId)
-    ? html.replace(/(<script type="module"[^>]*><\/script>)(\s*)(<link rel="stylesheet"[^>]*>)/, '$3$2$1')
-      .replace('</head>', '<noscript><style>.pd-opening{min-height:auto}</style></noscript>\n  </head>')
+    ? html.replace('<link rel="stylesheet" crossorigin', '<link rel="preload" as="style" data-case-styles crossorigin')
+      .replace('</head>', openingStyles + '\n  </head>')
     : html;
   return page
     .replace('</head>', preloads ? `  ${preloads}\n  </head>` : '</head>')
