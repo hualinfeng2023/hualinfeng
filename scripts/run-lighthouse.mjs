@@ -52,6 +52,12 @@ async function audit(profile) {
   const node = breakdown.find((item) => item.type === 'node');
   console.log(profile.name, 'LCP element', node?.selector, 'FCP (ms)', metric('first-contentful-paint'), 'CLS', report.audits['cumulative-layout-shift'].numericValue);
   console.log(profile.name, 'LCP (ms)', metric('largest-contentful-paint'), 'TBT (ms)', metric('total-blocking-time'));
+  if (profile.lcpBudget) {
+    const reads = report.audits['network-requests'].details.items;
+    console.log('Initial network', reads.slice(0, 9).map((row) => [new URL(row.url).pathname, row.priority, row.transferSize]));
+    const metrics = report.audits.metrics.details.items[0];
+    console.log('Trace FCP / LCP (ms)', metrics.observedFirstContentfulPaint, metrics.observedLargestContentfulPaint);
+  }
   if (profile.lcpBudget && metric('largest-contentful-paint') > profile.lcpBudget) {
     throw new Error(profile.name + ' exceeded ' + profile.lcpBudget + ' ms LCP.');
   }

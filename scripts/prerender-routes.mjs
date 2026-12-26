@@ -72,7 +72,10 @@ function preloadsFor(route) {
     const chunk = buildManifest[id];
     if (!chunk || chunk.isEntry || files.has(chunk.file)) return;
     files.add(chunk.file);
-    (chunk.imports ?? []).forEach(visit);
+    // With a readable, static opening the header needs no JS to paint.
+    // Limit preloading to the route entries so icons and the dashboard
+    // cannot starve the stylesheet or the display font on a cold load.
+    if (!hasStaticHeading(route.projectId)) (chunk.imports ?? []).forEach(visit);
   };
   /* English pages wait for their copy before the first render. */
   if (route.locale === 'en') visit('src/config.en.ts');
@@ -86,8 +89,6 @@ function preloadsFor(route) {
     );
     if (key) visit(key);
   }
-  // This case renders the dashboard as its first visible poster.
-  if (route.projectId === 'manufacturing-copilot') visit('src/components/copilot/CopilotDashboard.tsx');
   return [...files];
 }
 
@@ -95,7 +96,14 @@ function renderRoute(route) {
   const preloads = preloadsFor(route)
     .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
     .join('\n    ');
-  return applyRouteHead(template, manifest, route)
+  const html = applyRouteHead(template, manifest, route);
+  // Put the render-blocking CSS before the app entry. The decorative
+  // poster loads through its existing lazy boundary after the text.
+  const page = hasStaticHeading(route.projectId)
+    ? html.replace(/(<script type="module"[^>]*><\/script>)(\s*)(<link rel="stylesheet"[^>]*>)/, '$3$2$1')
+      .replace('</head>', '<noscript><style>.pd-opening{min-height:auto}</style></noscript>\n  </head>')
+    : html;
+  return page
     .replace('</head>', preloads ? `  ${preloads}\n  </head>` : '</head>')
     .replace('<div id="root"></div>', `<div id="root">${staticPageContent(route)}</div>`);
 }
