@@ -1,7 +1,7 @@
 import path from "path"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import react from "@vitejs/plugin-react"
-import { defineConfig, loadEnv } from "vite"
+import { defineConfig, loadEnv, type PreviewServer } from "vite"
 import { inspectAttr } from 'plugin-inspect-react-code'
 import routeManifest from './src/content/route-manifest.json'
 import { applyRouteHead } from './src/lib/routeHead.js'
@@ -15,6 +15,17 @@ function routeHeadPlugin() {
   const home = manifest.routes.find((route) => route.path === '/zh')
   return {
     name: 'route-head',
+    // Vite's SPA fallback can serve the home document for extensionless
+    // deep links. Match the prerendered files served by production instead.
+    configurePreviewServer(server: PreviewServer) {
+      const routes = new Set(manifest.routes.map((route) => route.path))
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url ?? '/'
+        const pathname = url.split('?', 1)[0]
+        if (routes.has(pathname)) req.url = pathname + '/index.html' + url.slice(pathname.length)
+        next()
+      })
+    },
     transformIndexHtml(html: string) {
       return home ? applyRouteHead(html, manifest, home) : html
     },

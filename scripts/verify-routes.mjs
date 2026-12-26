@@ -41,6 +41,17 @@ for (const route of manifest.routes) {
   if (route.kind === 'work' && !html.includes(route.locale === 'zh' ? '>问题<' : '>Problem<')) {
     throw new Error(`Missing case summary for ${route.path}`);
   }
+  if (route.projectId === 'manufacturing-copilot') {
+    const opening = html.match(/<div class="pd-opening">([\s\S]+?)<\/div>/)?.[1] ?? '';
+    await required(path.join(dist, 'case-entry.js'));
+    if (!html.includes('data-case-entry="/assets/index-') || !html.includes('<template id="case-modules">') ||
+        !html.includes('data-case-styles') || !html.includes('id="case-opening-styles"') ||
+        !html.includes('class="pd-readable"') || !opening.includes('<h1 ') ||
+        !opening.includes('pd-subtitle') || opening.includes('pd-rise') ||
+        html.includes('rel="modulepreload" crossorigin href="/assets/CopilotDashboard-')) {
+      throw new Error('Missing visible first paint or premature dashboard preload for ' + route.path);
+    }
+  }
   if (route.kind === 'work' && !html.includes('rel="modulepreload" crossorigin href="/assets/ProjectDetail-')) {
     throw new Error(`Case view would load in a second network round trip on ${route.path}`);
   }

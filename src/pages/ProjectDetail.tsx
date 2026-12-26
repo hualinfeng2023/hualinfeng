@@ -8,6 +8,7 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import caseAtAGlance from '../content/case-at-a-glance.json';
 import FigPlate from '../components/figures/FigPlate';
+import { CaseHeading } from '../components/CaseHeading';
 import PageLinks from '../components/PageLinks';
 import ChapterNav from '../components/ChapterNav';
 import type { Chapter } from '../components/ChapterNav';
@@ -268,36 +269,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
         >
           {/* Title block — full width, stacked above the cover */}
           <div style={{ gridColumn: isMobile ? 'auto' : '1 / 13' }}>
-            <h1
-              className="font-serif-display pd-rise"
-              style={{
-                ...rise(0),
-                fontSize: 'clamp(46px, 7.2vw, 104px)',
-                fontWeight: 520,
-                letterSpacing: '-0.02em',
-                lineHeight: 1.06,
-                margin: 0,
-                color: '#ffffff',
-                textShadow,
-              }}
-            >
-              {project.title}
-            </h1>
-            <p
-              className="font-serif-display pd-rise"
-              style={{
-                ...rise(0.14),
-                fontSize: 'clamp(17px, 1.5vw, 23px)',
-                fontWeight: 520,
-                lineHeight: 1.7,
-                color: 'rgba(255,255,255,0.78)',
-                margin: '3.4vh 0 0',
-                maxWidth: '36ch',
-                textShadow,
-              }}
-            >
-              {project.subtitle}
-            </p>
+            <CaseHeading project={project} />
             {/* outbound link — only the open-source personal project carries one */}
             {project.link && (
               <a

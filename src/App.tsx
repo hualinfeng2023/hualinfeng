@@ -4,6 +4,7 @@ import { lenisStore } from './lib/lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './components/Navigation';
+import { CaseOpening, hasStaticHeading } from './components/CaseHeading';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
 import Foyer from './sections/Foyer';
@@ -426,7 +427,7 @@ function App() {
         <RouteMeta route={route} />
         <StaticBackdrop />
         <main id="main-content">
-          <Suspense fallback={null}>
+          <Suspense fallback={hasStaticHeading(selectedProject.id) ? <CaseOpening project={selectedProject} /> : null}>
             <ProjectDetail project={selectedProject} onBack={handleBack} />
           </Suspense>
         </main>

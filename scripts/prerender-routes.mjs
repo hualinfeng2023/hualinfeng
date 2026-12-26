@@ -1,6 +1,11 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { getProjectById as zhProject } from '../src/config.ts';
+import { getProjectById as enProject } from '../src/config.en.ts';
+import { CaseOpening, hasStaticHeading } from '../src/components/CaseHeading.ts';
 import { applyRouteHead } from '../src/lib/routeHead.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,9 +35,17 @@ function staticPageContent(route) {
       [labels.result, copy.result],
     ]
     : [];
-  return `<main id="prerendered-content" lang="${localeCode}" style="max-width:980px;margin:0 auto;padding:72px 24px 96px;color:#EDEAE3;font-family:'Geist','Noto Sans SC',sans-serif;line-height:1.7">
-      ${(copy.eyebrow ?? labels.overview) ? `<p style="margin:0 0 16px;color:#C8C7BB;font-size:12px;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(copy.eyebrow ?? labels.overview)}</p>` : ''}
-      <h1 style="margin:0;font-family:'Geist', 'Noto Sans SC', 'PingFang SC', sans-serif;font-weight:520;letter-spacing:-0.02em;font-size:clamp(42px,7vw,82px);line-height:1.08">${escapeHtml(copy.headline ?? route.title.split('｜')[0])}</h1>
+  const immediate = route.kind === 'work' && hasStaticHeading(route.projectId);
+  const project = immediate && (route.locale === 'zh' ? zhProject : enProject)(route.projectId);
+  if (immediate && !project) throw new Error('Missing case heading for ' + route.path);
+  const heading = immediate
+    ? renderToStaticMarkup(createElement(CaseOpening, { project }))
+    : `${(copy.eyebrow ?? labels.overview) ? `<p style="margin:0 0 16px;color:#C8C7BB;font-size:12px;letter-spacing:.18em;text-transform:uppercase">${escapeHtml(copy.eyebrow ?? labels.overview)}</p>` : ''}
+      <h1 style="margin:0;font-family:'Geist', 'Noto Sans SC', 'PingFang SC', sans-serif;font-weight:520;letter-spacing:-0.02em;font-size:clamp(42px,7vw,82px);line-height:1.08">${escapeHtml(copy.headline ?? route.title.split('｜')[0])}</h1>`;
+  const summaryStyle = "max-width:980px;margin:0 auto;padding:72px 24px 96px;color:#EDEAE3;font-family:'Geist','Noto Sans SC',sans-serif;line-height:1.7";
+  return `<main id="prerendered-content" lang="${localeCode}"${immediate ? ' class="pd-readable"' : ` style="${summaryStyle}"`}>
+      ${heading}
+      ${immediate ? `<div style="${summaryStyle}">` : ''}
       <p style="max-width:680px;margin:28px 0 44px;font-size:20px;color:rgba(237,234,227,.82)">${escapeHtml(copy.summary ?? route.description)}</p>
       <section aria-label="${escapeHtml(route.locale === 'zh' ? '案例概要' : 'Case overview')}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-top:1px solid rgba(237,234,227,.25);padding-top:24px">
         ${blocks.length
@@ -40,6 +53,7 @@ function staticPageContent(route) {
           : `<article><h2 style="margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C8C7BB">${escapeHtml(labels.overview)}</h2><ul style="margin:0;padding-left:1.1em;font-size:16px">${(copy.proof ?? []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></article>`}
       </section>
       <p style="margin-top:48px"><a href="/resume-linfeng-hua${route.locale === 'zh' ? '-zh' : ''}.pdf" style="color:#EDEAE3">${labels.resume}</a></p>
+      ${immediate ? '</div>' : ''}
     </main>`;
 }
 
@@ -58,7 +72,10 @@ function preloadsFor(route) {
     const chunk = buildManifest[id];
     if (!chunk || chunk.isEntry || files.has(chunk.file)) return;
     files.add(chunk.file);
-    (chunk.imports ?? []).forEach(visit);
+    // With a readable, static opening the header needs no JS to paint.
+    // Limit preloading to the route entries so icons and the dashboard
+    // cannot starve the stylesheet or the display font on a cold load.
+    if (!hasStaticHeading(route.projectId)) (chunk.imports ?? []).forEach(visit);
   };
   /* English pages wait for their copy before the first render. */
   if (route.locale === 'en') visit('src/config.en.ts');
@@ -72,17 +89,44 @@ function preloadsFor(route) {
     );
     if (key) visit(key);
   }
-  // This case renders the dashboard as its first visible poster.
-  if (route.projectId === 'manufacturing-copilot') visit('src/components/copilot/CopilotDashboard.tsx');
   return [...files];
 }
 
+// The opening uses the exact rules shipped with the interactive case.
+// Fetch the full CSS in parallel, but keep it off the first paint's path.
+const headingCss = await readFile(path.join(root, 'src/components/case-heading.css'), 'utf8');
+const fontCss = await readFile(path.join(root, 'src/fonts.css'), 'utf8');
+const displayFace = fontCss.match(/@font-face\s*\{[^}]*geist-latin-wght\.woff2[^}]*\}/)?.[0];
+if (!displayFace) throw new Error('Missing Geist display face for case opening');
+const openingStyles = `<style id="case-opening-styles">
+      body{margin:0;font-kerning:normal;font-feature-settings:'kern' 1,'liga' 1;text-rendering:optimizeLegibility}
+      .pd-opening{font-family:'Geist','Noto Sans SC','PingFang SC',sans-serif}
+      .pd-opening h1{word-break:keep-all;text-wrap:balance}
+      .pd-opening p{text-wrap:pretty}
+      :lang(zh) .pd-opening h1{word-break:normal;line-break:strict}
+      :lang(zh) .pd-opening p{text-wrap:wrap;line-break:strict}
+      ${displayFace}
+      ${headingCss}
+    </style>
+    <noscript><style>.pd-opening{min-height:auto}</style></noscript>`;
+
 function renderRoute(route) {
+  const readable = hasStaticHeading(route.projectId);
   const preloads = preloadsFor(route)
     .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
     .join('\n    ');
-  return applyRouteHead(template, manifest, route)
-    .replace('</head>', preloads ? `  ${preloads}\n  </head>` : '</head>')
+  let html = applyRouteHead(template, manifest, route);
+  let hints = preloads;
+  if (readable) {
+    // Keep the interactive imports together but leave bandwidth for the
+    // actual heading first. No inline script or CSP exception is required.
+    html = html
+      .replace(/<script type="module" crossorigin src="(\/assets\/index-[^"]+\.js)">/, '<script type="module" src="/case-entry.js" data-case-entry="$1">')
+      .replace('<link rel="stylesheet" crossorigin', '<link rel="preload" as="style" data-case-styles crossorigin');
+    hints = `${openingStyles}\n    <template id="case-modules">${preloads}</template>`;
+  }
+  return html
+    .replace('</head>', hints ? `  ${hints}\n  </head>` : '</head>')
     .replace('<div id="root"></div>', `<div id="root">${staticPageContent(route)}</div>`);
 }
 
