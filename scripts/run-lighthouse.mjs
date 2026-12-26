@@ -1,3 +1,4 @@
+import { verifyCaseLoading } from './verify-case-loading.mjs';
 import { mkdir, readFile, rm } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -77,6 +78,7 @@ await mkdir(output, { recursive: true });
 const preview = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', String(port), '--strictPort'], { cwd: root, stdio: 'ignore' });
 try {
   await waitForPreview();
+  await verifyCaseLoading(baseUrl);
   await audit({ name: 'mobile-home', url: `${baseUrl}/zh`, flags: [] });
   await audit({ name: 'tablet-case-deep-link', lcpBudget: 2500, url: `${baseUrl}/zh/work/manufacturing-copilot`, flags: ['--form-factor=desktop', '--screenEmulation.width=768', '--screenEmulation.height=1024', '--screenEmulation.deviceScaleFactor=1', '--screenEmulation.mobile=false'] });
   await audit({ name: 'desktop-case-deep-link', url: `${baseUrl}/en/work/briefing-agent`, flags: ['--preset=desktop'] });

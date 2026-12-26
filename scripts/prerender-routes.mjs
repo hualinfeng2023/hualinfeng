@@ -99,7 +99,7 @@ const fontCss = await readFile(path.join(root, 'src/fonts.css'), 'utf8');
 const displayFace = fontCss.match(/@font-face\s*\{[^}]*geist-latin-wght\.woff2[^}]*\}/)?.[0];
 if (!displayFace) throw new Error('Missing Geist display face for case opening');
 const openingStyles = `<style id="case-opening-styles">
-      body{margin:0}
+      body{margin:0;font-kerning:normal;font-feature-settings:'kern' 1,'liga' 1;text-rendering:optimizeLegibility}
       .pd-opening{font-family:'Geist','Noto Sans SC','PingFang SC',sans-serif}
       ${displayFace}
       ${headingCss}
@@ -107,12 +107,14 @@ const openingStyles = `<style id="case-opening-styles">
     <noscript><style>.pd-opening{min-height:auto}</style></noscript>`;
 
 function renderRoute(route) {
+  const readable = hasStaticHeading(route.projectId);
   const preloads = preloadsFor(route)
-    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`)
+    .map((file) => `<link rel="modulepreload" crossorigin href="/${file}"${readable ? ' fetchpriority="low"' : ''}>`)
     .join('\n    ');
   const html = applyRouteHead(template, manifest, route);
-  const page = hasStaticHeading(route.projectId)
-    ? html.replace('<link rel="stylesheet" crossorigin', '<link rel="preload" as="style" data-case-styles crossorigin')
+  const page = readable
+    ? html.replace('<script type="module"', '<script type="module" fetchpriority="low"')
+      .replace('<link rel="stylesheet" crossorigin', '<link rel="preload" as="style" data-case-styles fetchpriority="low" crossorigin')
       .replace('</head>', openingStyles + '\n  </head>')
     : html;
   return page

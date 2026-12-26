@@ -11,16 +11,22 @@ import AppErrorBoundary, { reloadOnceForNewBuild } from './components/AppErrorBo
 // The static case opening is readable with its own small stylesheet. Start
 // the app only after the full view's styles are applied. No inline handlers.
 function render() {
-  const sheet = document.querySelector<HTMLLinkElement>('link[data-case-styles]')
-  if (!sheet) return mount()
+  const preload = document.querySelector<HTMLLinkElement>('link[data-case-styles]')
+  if (!preload) return mount()
+  // Reuse the warmed response, but listen only for stylesheet events.
+  const sheet = document.createElement('link')
+  sheet.rel = 'stylesheet'
+  sheet.href = preload.href
+  sheet.crossOrigin = preload.crossOrigin
   sheet.addEventListener('load', () => {
+    preload.remove()
     document.getElementById('case-opening-styles')?.remove()
     mount()
   }, { once: true })
   sheet.addEventListener('error', () => {
     if (!reloadOnceForNewBuild()) console.warn('Keeping the static case: stylesheet unavailable')
   }, { once: true })
-  sheet.rel = 'stylesheet'
+  document.head.append(sheet)
 }
 
 function mount() {
