@@ -6,7 +6,7 @@ type HeadingProps = { project: Pick<ProjectData, 'id' | 'title' | 'subtitle'> };
 // Use the same elements for build-time HTML, the Suspense fallback and the
 // interactive view. Never fade an already readable heading back out.
 export function hasStaticHeading(id: string) {
-  return id === 'manufacturing-copilot';
+  return id === 'manufacturing-copilot' || id === 'mod-work';
 }
 
 export function CaseHeading({ project }: HeadingProps) {

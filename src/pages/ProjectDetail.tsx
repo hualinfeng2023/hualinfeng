@@ -9,6 +9,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import caseAtAGlance from '../content/case-at-a-glance.json';
 import FigPlate from '../components/figures/FigPlate';
 import { CaseHeading } from '../components/CaseHeading';
+import ModWorkFilm from '../components/ModWorkFilm';
 import PageLinks from '../components/PageLinks';
 import ChapterNav from '../components/ChapterNav';
 import type { Chapter } from '../components/ChapterNav';
@@ -101,13 +102,14 @@ export default function ProjectDetail({ project, onBack }: Props) {
             : project.id === 'icustomer'
               ? { label: projectDetailConfig.icustomerDemoLabel, node: <Suspense fallback={null}><IcustomerInteractive /></Suspense>, poster: <Suspense fallback={null}><IcustomerInteractive mode="showcase" /></Suspense> }
             : null;
-  const hasDemo = demo !== null;
+  const isFilm = project.id === 'mod-work';
+  const hasDemo = demo !== null || isFilm;
 
   /* Chapter anchors for the quick nav: hero → live demo (when staged) →
    * each section → design decisions → the next-case coda. */
   const chapters: Chapter[] = [
     { id: 'pd-top', label: worksIndexConfig.overviewLabel },
-    ...(demo ? [{ id: 'project-demo', label: worksIndexConfig.demoEntryLabel }] : []),
+    ...(hasDemo ? [{ id: 'project-demo', label: isFilm ? (lang === 'en' ? 'Recording' : '操作实录') : worksIndexConfig.demoEntryLabel }] : []),
     /* Sympo's progress line, decision panel and architecture run several
        screens; without their own entry the rail kept saying "overview". */
     ...(project.id === 'sympo' ? [{ id: 'pd-detail', label: worksIndexConfig.progressEntryLabel }] : []),
@@ -321,7 +323,11 @@ export default function ProjectDetail({ project, onBack }: Props) {
               minWidth: 0,
             }}
           >
-            <div
+            {isFilm ? (
+              <div id="project-demo" data-chat-hide className="mw-case-film">
+                <ModWorkFilm project={project} />
+              </div>
+            ) : <div
               id="project-demo"
               ref={facadeRef}
               data-chat-hide={hasDemo ? '' : undefined}
@@ -451,7 +457,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
                   ✕ {projectDetailConfig.collapseLabel}
                 </button>
               )}
-            </div>
+            </div>}
           </div>
         </div>
 
@@ -684,7 +690,7 @@ export default function ProjectDetail({ project, onBack }: Props) {
                   maxWidth: isMobile ? 340 : undefined,
                 }}
               >
-                {project.id !== 'sympo' && (
+                {project.id !== 'sympo' && !isFilm && (
                   <Suspense fallback={
                     /* Match the 240 × 160 SVG and its caption to keep chapter
                        anchors stationary while the illustration chunk loads. */

@@ -101,7 +101,7 @@ export const galleryConfig: GalleryConfig = {
   sectionLabel: "",
   title: "Selected work",
   lede: "",
-  exhibitIds: ["manufacturing-copilot", "briefing-agent", "recruiting-platform"],
+  exhibitIds: ["mod-work", "manufacturing-copilot", "briefing-agent", "recruiting-platform"],
   exhibitDemoLabel: "Try the demo",
   exhibitReadLabel: "Read the case",
   exhibitRoleLabel: "Role",
@@ -198,6 +198,47 @@ export const galleryConfig: GalleryConfig = {
         { title: "Critic judges independently first", rationale: "It reads the board and writes its verdict before seeing Strategist's; it stays silent when they agree, and any objection must cite cards and offer a check." },
         { title: "No always-on agent for now", rationale: "Sympo works only while its user is there. Background operation adds cost and privacy concerns and can feel out of control; to be reassessed if a real need appears." },
         { title: "Heavy tasks in the cloud, light tasks local", rationale: "The local 9B model handles conversation and tagging; forking and synthesis go to the cloud under a daily budget with a quarter reserved for heavy work." },
+      ],
+    },
+    {
+      id: "mod-work",
+      title: "MOD WORK",
+      domain: "3D mod creation",
+      location: "Shanghai",
+      year: "2026",
+      image: "images/cases/mod-work-davis.jpg",
+      subtitle: "One request gets the AI to find game photos of Anthony Davis and preview changes to his 3D model. The creator compares both versions from the same angle and chooses what goes into the draft.",
+      meta: [
+        { label: "Role", value: "Solo design and development" },
+        { label: "Client", value: "Independent project" },
+        { label: "Platform", value: "Windows" },
+        { label: "Outcome", value: "Eight changes approved by the creator" },
+      ],
+      sections: [
+        {
+          label: "Choosing references",
+          statement: "Which photos show the proportions we need?",
+          paragraphs: [
+            "I scoped the search to Anthony Davis in the 2018–19 season. The assistant retrieved eight photos from game reports and a team gallery. It chose two full-body shots and four more for specific details.",
+            "A front view showed the head-to-shoulder proportions. A side view helped check the calf profile. Bent fingers made palm width hard to judge, so the assistant kept the original hand size.",
+          ],
+        },
+        {
+          label: "Previewing the fit",
+          statement: "Head size changes how wide the shoulders look.",
+          paragraphs: [
+            "The shoulders measured about 2.36 head widths on the original model and 2.59 in the front view. I specified a head scale of 95%. The assistant adjusted shoulder width and neck length, then checked the deltoids, forearms and calves.",
+            "I kept the two models at the same camera angle and traced the original silhouette over the preview. This makes it easier to see the curve of the shoulder and the change in thickness from elbow to wrist.",
+          ],
+        },
+        {
+          label: "Reviewing the draft",
+          statement: "The creator decides after seeing the comparison.",
+          paragraphs: [
+            "The preview is temporary. The creator can select individual changes or cancel the entire set. In this recording, the creator confirmed all eight changes. Only the studio draft was updated.",
+            "I shortened the wait times in this Windows recording. The demonstration uses a local AI extension and landmarks calibrated for this case. Clothing and perspective affect the proportions visible in a photograph.",
+          ],
+        },
       ],
     },
     {

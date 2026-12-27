@@ -113,6 +113,22 @@
       "description": "A spatial multi-agent canvas for early product decisions. Visual version trails and granular rollback solve overwritten AI edits and buried chat context."
     },
     {
+      "path": "/zh/work/mod-work",
+      "locale": "zh",
+      "kind": "work",
+      "projectId": "mod-work",
+      "title": "MOD WORK｜华临风作品集",
+      "description": "观看 MOD WORK 的 59 秒 Windows 实录。AI 检索戴维斯的比赛照片并试调三维模型，创作者对比后逐项确认。"
+    },
+    {
+      "path": "/en/work/mod-work",
+      "locale": "en",
+      "kind": "work",
+      "projectId": "mod-work",
+      "title": "MOD WORK｜Linfeng Hua Portfolio",
+      "description": "Watch a 59-second Windows recording of MOD WORK finding reference photos of Anthony Davis, previewing 3D adjustments and handing the final choice to the creator."
+    },
+    {
       "path": "/zh/work/manufacturing-copilot",
       "locale": "zh",
       "kind": "work",

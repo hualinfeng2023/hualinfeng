@@ -475,7 +475,7 @@ export const galleryConfig: GalleryConfig = {
   sectionLabel: "",
   title: "代表作",
   lede: "",
-  exhibitIds: ["manufacturing-copilot", "briefing-agent", "recruiting-platform"],
+  exhibitIds: ["mod-work", "manufacturing-copilot", "briefing-agent", "recruiting-platform"],
   exhibitDemoLabel: "体验 demo",
   exhibitReadLabel: "阅读案例",
   exhibitRoleLabel: "角色",
@@ -572,6 +572,47 @@ export const galleryConfig: GalleryConfig = {
         { title: "Critic 先独立判断", rationale: "先通读画板并得出结论，再对照 Strategist 的意见；一致时保持静默，提出反对时必须指向具体卡片并给出可执行的核查方式。" },
         { title: "暂不做 24 小时常驻 Agent", rationale: "Sympo 只在用户在场时工作。后台常驻会带来成本与隐私顾虑，也容易削弱掌控感，待确有刚需时再评估。" },
         { title: "轻任务本地跑，重任务上云端", rationale: "本地 9B 模型处理对话与打标签，方向拆解与综合判断交给云端；设置每日调用预算，并预留四分之一给重任务。" },
+      ],
+    },
+    {
+      id: "mod-work",
+      title: "MOD WORK",
+      domain: "3D 模组创作工具",
+      location: "上海",
+      year: "2026",
+      image: "images/cases/mod-work-davis.jpg",
+      subtitle: "一句话让 AI 找到安东尼·戴维斯的比赛照片，试调 3D 模型。看完同机位对比，创作者再决定哪些改动进入草稿。",
+      meta: [
+        { label: "角色", value: "独立设计与开发" },
+        { label: "客户", value: "独立产品" },
+        { label: "平台", value: "Windows" },
+        { label: "成果", value: "8 项调整经本人确认" },
+      ],
+      sections: [
+        {
+          label: "选取参考照",
+          statement: "同一个球员，哪几张照片适合用来比身形？",
+          paragraphs: [
+            "我把球员和赛季写进检索条件。以 2018–19 赛季的戴维斯为例，助手从比赛报道和球队图库取回 8 张候选照，选出 2 张全身照与 4 张局部参考。",
+            "正面照用来比较头肩比例，侧面照用来检查小腿轮廓。手指弯曲会影响掌宽判断，这次保留了原模型的手掌大小。",
+          ],
+        },
+        {
+          label: "试调模型",
+          statement: "肩宽和头部大小需要放在一起看。",
+          paragraphs: [
+            "在原生模型上，肩宽约为头宽的 2.36 倍，正面实拍约为 2.59 倍。我把头部设为原来的 95%，让助手结合测线试调肩宽和颈长，再分别检查三角肌、前臂与小腿。",
+            "我把原生模型与试调结果放在同一机位下，叠上原来的轮廓线。这样，创作者可以直接看到肩头外弧、肘下和近腕处分别变了多少。",
+          ],
+        },
+        {
+          label: "确认草稿",
+          statement: "看过差异，再做决定。",
+          paragraphs: [
+            "试调只生成临时预览。创作者可以逐项勾选，也可以取消。本次录屏中，创作者确认了全部 8 项，工作室更新了草稿，游戏文件保持原样。",
+            "这段 Windows 实录已压缩等待时间。演示使用本机 AI 扩展和为本案例校准的测量点，照片中的比例受视角与服装影响。",
+          ],
+        },
       ],
     },
     {

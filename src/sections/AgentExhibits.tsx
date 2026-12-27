@@ -5,6 +5,7 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { publicAsset } from '../lib/publicAsset';
 import { srcSetFor } from '../lib/responsiveImage';
+import ModWorkFilm from '../components/ModWorkFilm';
 
 /**
  * Editorial exhibits for the AI products that follow the one live demo.
@@ -59,7 +60,15 @@ export default function AgentExhibits() {
           project.meta.find((m) => m.label === zh || m.label === en)?.value ?? '';
         const client = meta('客户', 'Client');
         const outcome = meta('成果', 'Outcome');
-        const flip = !isMobile && i % 2 === 1;
+        // Keep the existing projects on their original sides after adding the film.
+        const flip = !isMobile && i % 2 === 0;
+        if (project.id === 'mod-work') {
+          return (
+            <article key={project.id} id="case-mod-work" className={flip ? 'exhibit exhibit-flip' : 'exhibit'} aria-labelledby="exhibit-mod-work">
+              <ModWorkFilm project={project} caseNumber={caseNos.get(project.id)} onRead={() => open(project.id)} />
+            </article>
+          );
+        }
         return (
           <article
             key={project.id}
